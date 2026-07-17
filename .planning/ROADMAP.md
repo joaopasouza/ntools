@@ -40,7 +40,7 @@ Plans:
 
 - [x] 01-01-PLAN.md — Walking Skeleton: scaffold Next.js 15 + Biome + Turbopack, shadcn init, Vitest, dark mode no-FOUC (SHELL-03)
 - [x] 01-02-PLAN.md — Data + state foundation: Agent type, mock data, three Zustand stores (SHELL-01 data)
-- [ ] 01-03-PLAN.md — Navigation shell: persistent sidebar with active route + four platform route stubs (SHELL-02)
+- [x] 01-03-PLAN.md — Navigation shell: persistent sidebar with active route + four platform route stubs (SHELL-02)
 - [ ] 01-04-PLAN.md — Dashboard: agent cards from store inside the platform shell (SHELL-01)
 
 **UI hint**: yes
@@ -119,7 +119,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/4 | In Progress|  |
+| 1. Foundation | 3/4 | In Progress|  |
 | 2. Agent Editor | 0/TBD | Not started | - |
 | 3. Playground | 0/TBD | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
