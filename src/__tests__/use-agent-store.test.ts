@@ -1,6 +1,6 @@
-import { describe, it, expect, beforeEach } from 'vitest'
-import { useAgentStore } from '@/stores/use-agent-store'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { mockAgents } from '@/lib/mock'
+import { useAgentStore } from '@/stores/use-agent-store'
 
 describe('useAgentStore', () => {
   beforeEach(() => {
@@ -31,14 +31,12 @@ describe('useAgentStore', () => {
   })
 
   it('persist store name is ntools-agent-store', () => {
-    // The persist middleware stores the name in the store options;
-    // we verify it indirectly via the store's _hasHydrated key or
-    // by checking the partializedStore options exposed via getInitialState.
-    // Most reliably: the persist name is enforced by the source file pattern check.
-    // Here we validate the runtime name via the store's internal persist API.
-    const storeName = (
-      useAgentStore as unknown as { persist: { name: string } }
-    ).persist?.name
-    expect(storeName).toBe('ntools-agent-store')
+    // Zustand persist grava no localStorage usando o nome configurado como chave.
+    // Após qualquer mutação de estado, a chave 'ntools-agent-store' deve existir.
+    useAgentStore.getState().setAgents(mockAgents)
+    const persisted = localStorage.getItem('ntools-agent-store')
+    expect(persisted).not.toBeNull()
+    const parsed = JSON.parse(persisted as string)
+    expect(parsed?.version).toBeGreaterThanOrEqual(0)
   })
 })
