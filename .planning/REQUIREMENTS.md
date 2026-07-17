@@ -7,7 +7,7 @@
 
 ### Shell
 
-- [ ] **SHELL-01**: Dev vê dashboard com lista de agentes criados (cards com nome, modelo, status)
+- [x] **SHELL-01**: Dev vê dashboard com lista de agentes criados (cards com nome, modelo, status)
 - [ ] **SHELL-02**: Dev navega entre as 4 áreas da plataforma via sidebar persistente com estado ativo
 - [x] **SHELL-03**: UI carrega em dark mode sem flash de tela branca (sem FOUC)
 
@@ -84,7 +84,7 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SHELL-01 | Phase 1 | Pending |
+| SHELL-01 | Phase 1 | Complete |
 | SHELL-02 | Phase 1 | Pending |
 | SHELL-03 | Phase 1 | Complete |
 | EDITOR-01 | Phase 2 | Pending |

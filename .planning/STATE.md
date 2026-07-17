@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 1 context gathered
-last_updated: "2026-07-17T22:03:17.526Z"
+stopped_at: Phase 01-02 completed — Agent type + stores Zustand
+last_updated: "2026-07-17T22:18:01.981Z"
 last_activity: 2026-07-17 -- Phase 01 execution started
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 4
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-17)
 ## Current Position
 
 Phase: 01 (foundation) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 Status: Ready to execute
 Last activity: 2026-07-17 -- Phase 01 execution started
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Progress: [░░░░░░░░░░] 0%
 
 *Updated after each plan completion*
 | Phase 01-foundation P01 | 75min | 2 tasks | 34 files |
+| Phase 01-foundation P02 | 8min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,9 @@ Recent decisions affecting current work:
 - [Phase ?]: shadcn v4 CLI: base-nova preset replaces new-york style; zinc baseColor for UI-SPEC palette
 - [Phase ?]: Vitest passWithNoTests:true for empty-suite green exit (pre-test-file phase)
 - [Phase ?]: biome overrides for shadcn ui/ dir: noDocumentCookie off (sidebar cookie persistence intentional)
+- [Phase 01-02]: Store files sem "use client" — módulo, não componente; adicionar só em componentes consumidores
+- [Phase 01-02]: Mock localStorage em setup.ts global para Zustand persist no jsdom (setItem chamado imediatamente em setState)
+- [Phase 01-02]: Persist name verificado via localStorage.getItem em vez de .persist.name interno (API Zustand v5 não expõe esse campo)
 
 ### Pending Todos
 
@@ -87,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-17T22:03:17.494Z
+Last session: 2026-07-17T22:18:01.942Z
 Stopped at: Phase 1 context gathered
 Resume file: .planning/phases/01-foundation/01-CONTEXT.md
