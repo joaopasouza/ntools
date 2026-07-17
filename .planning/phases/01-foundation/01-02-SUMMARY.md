@@ -158,3 +158,27 @@ Nenhum — sem configuração de serviço externo.
 ---
 *Phase: 01-foundation*
 *Completed: 2026-07-17*
+
+## Self-Check: PASSED
+
+| Check | Result |
+|-------|--------|
+| src/types/agent.ts exists | FOUND |
+| src/lib/mock/agents.ts exists | FOUND |
+| src/lib/mock/index.ts exists | FOUND |
+| src/stores/use-agent-store.ts exists | FOUND |
+| src/stores/use-playground-store.ts exists | FOUND |
+| src/stores/use-mcp-store.ts exists | FOUND |
+| src/__tests__/mock-agents.test.ts exists | FOUND |
+| src/__tests__/use-agent-store.test.ts exists | FOUND |
+| .planning/phases/01-foundation/01-02-SUMMARY.md exists | FOUND |
+| commit 882a250 (RED mock-agents) | FOUND |
+| commit ed2d106 (GREEN types+mock) | FOUND |
+| commit 5e49bf3 (RED agent-store) | FOUND |
+| commit c8a1dad (GREEN stores) | FOUND |
+| commit 8fc6666 (docs) | FOUND |
+| AgentStatus in agent.ts | OK |
+| ntools-agent-store in use-agent-store.ts | OK |
+| sem "use client" em use-agent-store.ts | OK |
+| npx vitest run — 10/10 testes passam | OK |
+| npx biome check src/types src/lib src/stores | OK |
