@@ -31,7 +31,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Dashboard shows agent cards with name, model, and status badge drawn from mock data
   4. The same 3–4 named agents appear consistently in every view — no data divergence between pages
   5. Zustand agent store state survives route navigation — switching to another page and returning shows unchanged state
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 01-01-PLAN.md — Walking Skeleton: scaffold Next.js 15 + Biome + Turbopack, shadcn init, Vitest, dark mode no-FOUC (SHELL-03)
+- [ ] 01-02-PLAN.md — Data + state foundation: Agent type, mock data, three Zustand stores (SHELL-01 data)
+- [ ] 01-03-PLAN.md — Navigation shell: persistent sidebar with active route + four platform route stubs (SHELL-02)
+- [ ] 01-04-PLAN.md — Dashboard: agent cards from store inside the platform shell (SHELL-01)
 **UI hint**: yes
 
 ### Phase 2: Agent Editor
@@ -96,7 +101,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/TBD | Not started | - |
+| 1. Foundation | 0/4 | Not started | - |
 | 2. Agent Editor | 0/TBD | Not started | - |
 | 3. Playground | 0/TBD | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
