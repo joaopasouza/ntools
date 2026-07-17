@@ -1,0 +1,103 @@
+# Roadmap: ntools — Agent Platform Frontend
+
+## Overview
+
+Five phases that deliver a navigable prototype for creating and operating AI agents. Phase 1 builds the shell and shared state foundation that all feature areas depend on. Phases 2–5 add feature areas in user-journey order: create an agent (Editor), test it (Playground), manage its tools (MCP), then start from a template (Concierge). Every phase closes a coherent loop that can be demoed independently.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Foundation** - App shell, persistent sidebar, dark mode, Zustand stores, and mock data
+- [ ] **Phase 2: Agent Editor** - CodeMirror 6 YAML/JSON editor with live preview, save/publish, dirty flag
+- [ ] **Phase 3: Playground** - Chat interface with simulated streaming, trace panel, token metrics
+- [ ] **Phase 4: MCP Server Management** - Server catalog, tool inspection, add custom server, connect to agent
+- [ ] **Phase 5: Concierge Templates** - Template catalog with domain filter, YAML preview, create-from-template
+
+## Phase Details
+
+### Phase 1: Foundation
+**Goal**: App shell is navigable with dark mode, persistent sidebar, and coherent mock data shared across all routes
+**Mode:** mvp
+**Depends on**: Nothing (first phase)
+**Requirements**: SHELL-01, SHELL-02, SHELL-03
+**Success Criteria** (what must be TRUE):
+  1. Dev can navigate between all 4 platform areas via sidebar and the active route is visually highlighted
+  2. UI loads in dark mode on first load and hard refresh with no flash of white (no FOUC)
+  3. Dashboard shows agent cards with name, model, and status badge drawn from mock data
+  4. The same 3–4 named agents appear consistently in every view — no data divergence between pages
+  5. Zustand agent store state survives route navigation — switching to another page and returning shows unchanged state
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 2: Agent Editor
+**Goal**: Dev can author agent configuration in YAML/JSON and save a published agent to the store
+**Mode:** mvp
+**Depends on**: Phase 1
+**Requirements**: EDITOR-01, EDITOR-02, EDITOR-03, EDITOR-04, EDITOR-05, EDITOR-06
+**Success Criteria** (what must be TRUE):
+  1. Dev can edit agent YAML with syntax highlighting and line numbers in a CodeMirror 6 pane
+  2. Invalid YAML shows an inline error banner in real time; the live preview card does not go blank on a typo
+  3. Live preview card updates on every valid keystroke — name, model, system prompt excerpt, and tool count are all visible
+  4. Dev can toggle between YAML and JSON modes and the content round-trips without data loss
+  5. Saving/publishing an agent updates its status to Active in the store; an unsaved-changes indicator is visible whenever editor content differs from saved state
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 3: Playground
+**Goal**: Dev can send messages to an agent and inspect full execution trace with token metrics
+**Mode:** mvp
+**Depends on**: Phase 2
+**Requirements**: PLAY-01, PLAY-02, PLAY-03, PLAY-04, PLAY-05, PLAY-06
+**Success Criteria** (what must be TRUE):
+  1. Dev can send a message and see a simulated response arrive with realistic latency (1.5–3 s) rendered character by character
+  2. Trace panel appears alongside the chat and shows tool calls, arguments, and per-step latency
+  3. Trace steps reveal progressively as the response streams — not all at once after completion
+  4. Metrics section shows token count and cost estimate for each message exchange
+  5. Dev can clear the conversation and start a fresh session from the same page without a full reload
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 4: MCP Server Management
+**Goal**: Dev can browse the MCP server catalog, inspect tool schemas, add a custom server, and connect a server to an agent
+**Mode:** mvp
+**Depends on**: Phase 2
+**Requirements**: MCP-01, MCP-02, MCP-03, MCP-04, MCP-05
+**Success Criteria** (what must be TRUE):
+  1. Dev can see all available MCP servers each carrying a status badge (Connected / Error / Offline / Connecting)
+  2. Dev can inspect any server's tools in a formatted table showing name, description, and parameter list
+  3. Dev can add a custom MCP server by providing name, URL/command, and description — it appears in the catalog immediately
+  4. Dev can connect a server to an agent via a modal agent picker; the connection appears on the server detail page
+  5. Server detail page lists all agents currently connected to that server
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 5: Concierge Templates
+**Goal**: Dev can discover a template, preview its YAML, and launch the editor pre-populated in a single action
+**Mode:** mvp
+**Depends on**: Phase 4
+**Requirements**: TMPL-01, TMPL-02, TMPL-03, TMPL-04
+**Success Criteria** (what must be TRUE):
+  1. Dev can browse a catalog of agent templates labeled by domain tag (Suporte, Vendas, RH, Financeiro)
+  2. Dev can filter the catalog by domain tag and see only matching templates update in place
+  3. Dev can open a read-only YAML preview of any template before deciding to create an agent
+  4. Dev can create an agent from a template — editor opens with YAML pre-populated and navigation lands on the editor page
+**Plans**: TBD
+**UI hint**: yes
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation | 0/TBD | Not started | - |
+| 2. Agent Editor | 0/TBD | Not started | - |
+| 3. Playground | 0/TBD | Not started | - |
+| 4. MCP Server Management | 0/TBD | Not started | - |
+| 5. Concierge Templates | 0/TBD | Not started | - |
