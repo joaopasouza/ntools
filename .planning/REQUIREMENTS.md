@@ -1,0 +1,119 @@
+# Requirements: ntools — Agent Platform Frontend
+
+**Defined:** 2026-07-17
+**Core Value:** Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP conectadas) em uma única sessão, sem sair da plataforma.
+
+## v1 Requirements
+
+### Shell
+
+- [ ] **SHELL-01**: Dev vê dashboard com lista de agentes criados (cards com nome, modelo, status)
+- [ ] **SHELL-02**: Dev navega entre as 4 áreas da plataforma via sidebar persistente com estado ativo
+- [ ] **SHELL-03**: UI carrega em dark mode sem flash de tela branca (sem FOUC)
+
+### Editor
+
+- [ ] **EDITOR-01**: Dev edita configuração do agente em editor YAML com syntax highlighting e número de linha
+- [ ] **EDITOR-02**: Dev vê feedback inline quando o YAML é inválido (banner de erro, não falha silenciosa)
+- [ ] **EDITOR-03**: Dev vê preview ao vivo do agente (nome, modelo, trecho do system prompt, contagem de ferramentas) atualizado a cada keystroke válido
+- [ ] **EDITOR-04**: Dev alterna entre modo YAML e JSON com conversão round-trip
+- [ ] **EDITOR-05**: Dev salva/publica agente (muda status para Active, persiste no store)
+- [ ] **EDITOR-06**: Dev vê indicador de alterações não salvas (dirty flag)
+
+### Playground
+
+- [ ] **PLAY-01**: Dev envia mensagens para o agente e vê respostas simuladas com latência realista (1.5–3s)
+- [ ] **PLAY-02**: Dev vê resposta do agente sendo gerada caractere a caractere (streaming simulado)
+- [ ] **PLAY-03**: Dev vê painel lateral de trace com os tool calls executados, argumentos e latência por step
+- [ ] **PLAY-04**: Dev vê o trace se revelando progressivamente durante a geração da resposta
+- [ ] **PLAY-05**: Dev vê contagem de tokens e estimativa de custo por mensagem no painel de trace
+- [ ] **PLAY-06**: Dev limpa a conversa e começa uma nova sessão
+
+### MCP
+
+- [ ] **MCP-01**: Dev vê catálogo de servidores MCP disponíveis com badge de status (Connected/Error/Offline/Connecting)
+- [ ] **MCP-02**: Dev adiciona servidor MCP customizado informando nome, URL/comando e descrição
+- [ ] **MCP-03**: Dev inspeciona as ferramentas expostas por um servidor MCP (nome, descrição, parâmetros em tabela formatada)
+- [ ] **MCP-04**: Dev conecta um servidor MCP a um agente específico via modal com picker de agente
+- [ ] **MCP-05**: Dev vê lista de MCPs já conectados a um agente na página de detalhe do servidor
+
+### Templates
+
+- [ ] **TMPL-01**: Dev vê catálogo de templates de agente com tags de domínio (Suporte, Vendas, RH, Financeiro)
+- [ ] **TMPL-02**: Dev filtra templates por domínio/tag
+- [ ] **TMPL-03**: Dev visualiza o YAML do template antes de criar (preview read-only no editor)
+- [ ] **TMPL-04**: Dev cria agente a partir de template — YAML é pré-populado no editor e navegação vai para o editor
+
+## v2 Requirements
+
+### Editor Avançado
+
+- **EDIT-V2-01**: Dev vê diff entre versão salva e versão atual no editor
+- **EDIT-V2-02**: Dev acessa histórico de versões do agente (changelog)
+- **EDIT-V2-03**: Dev compara lado a lado dois modelos diferentes com o mesmo prompt
+
+### Playground Avançado
+
+- **PLAY-V2-01**: Dev testa mais de um agente conversando entre si (multi-agent)
+- **PLAY-V2-02**: Dev vê dashboard de uso histórico (tokens, latência, custo ao longo do tempo)
+
+### MCP Avançado
+
+- **MCP-V2-01**: Dev autentica servidor MCP com OAuth ou API key
+- **MCP-V2-02**: Dev vê logs de chamadas de ferramentas por servidor
+
+### Colaboração
+
+- **COLLAB-01**: Dev compartilha agente com outro usuário via link
+- **COLLAB-02**: Dev publica agente no catálogo da comunidade
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Autenticação / login | Prototipo — foco em fluxo, não em segurança |
+| Backend real / APIs de LLM | Dados mockados — evita complexidade prematura |
+| Deploy de agente para produção | Fora do escopo desta iteração |
+| Drag-and-drop visual flow builder | Contradiz o design YAML-first; semanas de trabalho |
+| Upload de documentos / RAG | Superfície de produto diferente, não está no escopo |
+| Analytics / dashboards históricos | Gráficos estáticos enganam; adicionam ruído |
+| RBAC / multi-tenancy / billing | Fora do escopo do protótipo |
+| Multi-usuário / colaboração em tempo real | Usuário único por sessão |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| SHELL-01 | Phase 1 | Pending |
+| SHELL-02 | Phase 1 | Pending |
+| SHELL-03 | Phase 1 | Pending |
+| EDITOR-01 | Phase 2 | Pending |
+| EDITOR-02 | Phase 2 | Pending |
+| EDITOR-03 | Phase 2 | Pending |
+| EDITOR-04 | Phase 2 | Pending |
+| EDITOR-05 | Phase 2 | Pending |
+| EDITOR-06 | Phase 2 | Pending |
+| PLAY-01 | Phase 3 | Pending |
+| PLAY-02 | Phase 3 | Pending |
+| PLAY-03 | Phase 3 | Pending |
+| PLAY-04 | Phase 3 | Pending |
+| PLAY-05 | Phase 3 | Pending |
+| PLAY-06 | Phase 3 | Pending |
+| MCP-01 | Phase 4 | Pending |
+| MCP-02 | Phase 4 | Pending |
+| MCP-03 | Phase 4 | Pending |
+| MCP-04 | Phase 4 | Pending |
+| MCP-05 | Phase 4 | Pending |
+| TMPL-01 | Phase 5 | Pending |
+| TMPL-02 | Phase 5 | Pending |
+| TMPL-03 | Phase 5 | Pending |
+| TMPL-04 | Phase 5 | Pending |
+
+**Coverage:**
+- v1 requirements: 24 total
+- Mapped to phases: 24
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-07-17*
+*Last updated: 2026-07-17 after initial definition*
