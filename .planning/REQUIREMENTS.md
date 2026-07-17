@@ -9,7 +9,7 @@
 
 - [ ] **SHELL-01**: Dev vê dashboard com lista de agentes criados (cards com nome, modelo, status)
 - [ ] **SHELL-02**: Dev navega entre as 4 áreas da plataforma via sidebar persistente com estado ativo
-- [ ] **SHELL-03**: UI carrega em dark mode sem flash de tela branca (sem FOUC)
+- [x] **SHELL-03**: UI carrega em dark mode sem flash de tela branca (sem FOUC)
 
 ### Editor
 
@@ -86,7 +86,7 @@
 |-------------|-------|--------|
 | SHELL-01 | Phase 1 | Pending |
 | SHELL-02 | Phase 1 | Pending |
-| SHELL-03 | Phase 1 | Pending |
+| SHELL-03 | Phase 1 | Complete |
 | EDITOR-01 | Phase 2 | Pending |
 | EDITOR-02 | Phase 2 | Pending |
 | EDITOR-03 | Phase 2 | Pending |
@@ -110,6 +110,7 @@
 | TMPL-04 | Phase 5 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 24 total
 - Mapped to phases: 24
 - Unmapped: 0 ✓
