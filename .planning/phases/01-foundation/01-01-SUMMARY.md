@@ -199,3 +199,27 @@ None — no external service configuration required. `npm run dev` starts the lo
 ---
 *Phase: 01-foundation*
 *Completed: 2026-07-17*
+
+## Self-Check: PASSED
+
+| Check | Result |
+|-------|--------|
+| package.json exists | FOUND |
+| biome.json exists | FOUND |
+| components.json exists | FOUND |
+| vitest.config.mts exists | FOUND |
+| src/app/globals.css exists | FOUND |
+| src/app/layout.tsx exists | FOUND |
+| src/lib/utils.ts exists | FOUND |
+| src/__tests__/setup.ts exists | FOUND |
+| src/components/ui/sidebar.tsx exists | FOUND |
+| .planning/phases/01-foundation/01-01-SUMMARY.md exists | FOUND |
+| commit f32dbe9 (scaffold) | FOUND |
+| commit 5cc14fe (dark mode) | FOUND |
+| commit c8416b7 (docs) | FOUND |
+| next 15.x in package.json | OK |
+| forcedTheme="dark" in layout.tsx | OK |
+| @theme inline in globals.css | OK |
+| UI-SPEC hex #111827 in globals.css | OK |
+| biome check src exits 0 | OK |
+| npx vitest run exits 0 | OK |
