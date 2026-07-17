@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 01-03 completed — AppSidebar + Platform Shell + Stub Routes (SHELL-02)
-last_updated: "2026-07-17T22:35:18.000Z"
-last_activity: 2026-07-17 -- Phase 01 execution Plan 03 completed
+stopped_at: Phase 01-04 completed — Dashboard (SHELL-01 completo)
+last_updated: "2026-07-17T22:46:00.000Z"
+last_activity: 2026-07-17 -- Phase 01 execution Plan 04 completed (Phase 01 foundation DONE)
 progress:
   total_phases: 5
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 4
-  completed_plans: 3
-  percent: 0
+  completed_plans: 4
+  percent: 20
 ---
 
 # Project State
@@ -21,40 +21,41 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-17)
 
 **Core value:** Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP conectadas) em uma única sessão, sem sair da plataforma.
-**Current focus:** Phase 01 — foundation
+**Current focus:** Phase 01 — foundation (COMPLETED)
 
 ## Current Position
 
-Phase: 01 (foundation) — EXECUTING
-Plan: 4 of 4 (last plan — dashboard)
-Status: Ready to execute
-Last activity: 2026-07-17 -- Plan 03 completed (SHELL-02 done)
+Phase: 01 (foundation) — COMPLETED
+Plan: 4 of 4 (todos concluídos)
+Status: Phase 01 complete — ready for Phase 02
+Last activity: 2026-07-17 -- Plan 04 completed (SHELL-01 done, Phase 01 foundation complete)
 
-Progress: [███████░░░] 75%
+Progress: [██░░░░░░░░] 20% (1/5 phases)
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 0
-- Average duration: —
-- Total execution time: —
+- Total plans completed: 4
+- Average duration: ~23min/plan
+- Total execution time: ~93min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-foundation | 4 | ~93min | ~23min |
 
 **Recent Trend:**
 
-- Last 5 plans: —
-- Trend: —
+- Last 5 plans: P01=75min, P02=8min, P03=6min, P04=3min
+- Trend: Acelerando (scaffold foi o mais lento; planos subsequentes ~5x mais rápidos)
 
 *Updated after each plan completion*
 | Phase 01-foundation P01 | 75min | 2 tasks | 34 files |
 | Phase 01-foundation P02 | 8min | 2 tasks | 9 files |
 | Phase 01-foundation P03 | 6min | 2 tasks | 9 files |
+| Phase 01-foundation P04 | 3min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -77,6 +78,9 @@ Recent decisions affecting current work:
 - [Phase 01-03]: SidebarMenuButton usa render prop (@base-ui/react) em vez de asChild (Radix) — shadcn v4 migrou internamente
 - [Phase 01-03]: collapsible="none" no Sidebar para protótipos sem comportamento de colapso (deferred v2)
 - [Phase 01-03]: @testing-library/dom instalado explicitamente — peer dep ausente por --legacy-peer-deps
+- [Phase 01-04]: AgentCard usa h2 direto para nome — role='heading' nos testes sem mock adicional (não CardTitle que é div)
+- [Phase 01-04]: MockDataBootstrap com guard agents.length === 0 — preserva estado Zustand persist no reload
+- [Phase 01-04]: src/app/page.tsx deletado — Next.js App Router não tolera dois page.tsx para a mesma rota (/)
 
 ### Pending Todos
 
@@ -95,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-17T22:35:18.000Z
-Stopped at: Phase 01-03 completed — SHELL-02 done, ready for Plan 04 (dashboard)
-Resume file: .planning/phases/01-foundation/01-03-SUMMARY.md
+Last session: 2026-07-17T22:46:00.000Z
+Stopped at: Phase 01-04 completed — Dashboard SHELL-01 complete, Phase 01 foundation done
+Resume file: .planning/phases/01-foundation/01-04-SUMMARY.md
