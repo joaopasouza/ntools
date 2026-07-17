@@ -2,7 +2,7 @@
 phase: 1
 slug: foundation
 status: draft
-nyquist_compliant: false
+nyquist_compliant: true
 wave_0_complete: false
 created: 2026-07-17
 ---
@@ -38,12 +38,15 @@ created: 2026-07-17
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 01-01-01 | 01 | 1 | SHELL-01 | — | N/A | unit | `npx vitest run src/__tests__/agent-grid.test.tsx` | ❌ W0 | ⬜ pending |
-| 01-01-02 | 01 | 1 | SHELL-01 | — | N/A | unit | `npx vitest run src/__tests__/agent-card.test.tsx` | ❌ W0 | ⬜ pending |
-| 01-01-03 | 01 | 1 | SHELL-01 | — | N/A | unit | `npx vitest run src/__tests__/mock-agents.test.ts` | ❌ W0 | ⬜ pending |
-| 01-01-04 | 01 | 1 | SHELL-01 | — | N/A | unit | `npx vitest run src/__tests__/use-agent-store.test.ts` | ❌ W0 | ⬜ pending |
-| 01-02-01 | 01 | 1 | SHELL-02 | — | N/A | unit | `npx vitest run src/__tests__/app-sidebar.test.tsx` | ❌ W0 | ⬜ pending |
-| 01-03-01 | 01 | 2 | SHELL-03 | — | N/A | manual | Visual inspection in browser (hard refresh, no FOUC) | Manual only | ⬜ pending |
+| 01-01-T1 | 01-01 | 1 | SHELL-03 | T-01-SC | Package legitimacy verified | human | Security gate — human review | Manual | ⬜ pending |
+| 01-01-T2 | 01-01 | 1 | SHELL-03 | — | N/A | unit | `npm run dev` exits 0 + `npx vitest run` exits 0 | ❌ W0 | ⬜ pending |
+| 01-01-T3 | 01-01 | 1 | SHELL-03 | — | N/A | manual | Hard refresh `localhost:3000` — no FOUC, `<html class="dark">` present | Manual | ⬜ pending |
+| 01-02-T1 | 01-02 | 2 | SHELL-01 | — | N/A | unit | `npx vitest run src/__tests__/mock-agents.test.ts src/__tests__/use-agent-store.test.ts` | ❌ W0 | ⬜ pending |
+| 01-02-T2 | 01-02 | 2 | SHELL-01 | — | N/A | unit | `npx vitest run src/__tests__/mock-agents.test.ts` | ❌ W0 | ⬜ pending |
+| 01-03-T1 | 01-03 | 2 | SHELL-02 | — | N/A | unit | `npx vitest run src/__tests__/app-sidebar.test.tsx` | ❌ W0 | ⬜ pending |
+| 01-03-T2 | 01-03 | 2 | SHELL-02 | — | N/A | unit | `npx vitest run src/__tests__/app-sidebar.test.tsx` | ❌ W0 | ⬜ pending |
+| 01-04-T1 | 01-04 | 3 | SHELL-01 | — | N/A | unit | `npx vitest run src/__tests__/agent-grid.test.tsx src/__tests__/agent-card.test.tsx` | ❌ W0 | ⬜ pending |
+| 01-04-T2 | 01-04 | 3 | SHELL-01 | — | N/A | unit | `npx vitest run src/__tests__/agent-grid.test.tsx` | ❌ W0 | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -51,13 +54,15 @@ created: 2026-07-17
 
 ## Wave 0 Requirements
 
-- [ ] `src/__tests__/agent-grid.test.tsx` — stubs for SHELL-01 (card rendering)
-- [ ] `src/__tests__/agent-card.test.tsx` — stubs for SHELL-01 (card content)
-- [ ] `src/__tests__/mock-agents.test.ts` — stubs for SHELL-01 (data contract)
-- [ ] `src/__tests__/use-agent-store.test.ts` — stubs for SHELL-01 (store seeding)
-- [ ] `src/__tests__/app-sidebar.test.tsx` — stubs for SHELL-02 (active state)
-- [ ] `vitest.config.mts` — framework config (Wave 0 creates this)
-- [ ] Framework install: `npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/jest-dom`
+Tests are created inline by TDD tasks in Plans 01-02, 01-03, 01-04 — no separate Wave 0 plan is needed. The test files below are created as part of plan execution:
+
+- [ ] `src/__tests__/mock-agents.test.ts` — created in Plan 01-02 T1 (SHELL-01 data contract)
+- [ ] `src/__tests__/use-agent-store.test.ts` — created in Plan 01-02 T2 (SHELL-01 store seeding)
+- [ ] `src/__tests__/app-sidebar.test.tsx` — created in Plan 01-03 T1 (SHELL-02 active state)
+- [ ] `src/__tests__/agent-grid.test.tsx` — created in Plan 01-04 T1 (SHELL-01 card rendering)
+- [ ] `src/__tests__/agent-card.test.tsx` — created in Plan 01-04 T1 (SHELL-01 card content)
+- [ ] `vitest.config.mts` — created in Plan 01-01 T2 (scaffold task)
+- [ ] Framework install: `npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/jest-dom` (Plan 01-01 T2)
 
 ---
 

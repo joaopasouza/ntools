@@ -605,17 +605,11 @@ export const mockAgents: Agent[] = [
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Next.js 15 vs 16 — Intentional or outdated?**
-   - What we know: Project spec says 15.x; npm `latest` is now 16.2.10
-   - What's unclear: Was 15.x chosen intentionally (LTS stability) or just the latest at spec time?
-   - Recommendation: Use `create-next-app@15` to honor the locked decision. Flag for user confirmation if 16.x APIs become relevant.
+1. RESOLVED: Use `create-next-app@15` to honor the locked stack decision (Next.js 15.x). Next.js 16.x is available on npm `latest` (16.2.10) but the CLAUDE.md spec locks 15.x — use `create-next-app@15` explicitly during scaffold.
 
-2. **Route naming for stub pages**
-   - What we know: D-04 says create stubs for Agent Editor, Playground, MCP Servers, Concierge; D-05 says use `(platform)/layout.tsx`
-   - What's unclear: Exact route paths (e.g., `/agents`, `/agents/editor`, `/playground`, `/mcp`, `/concierge`)
-   - Recommendation: Use `/agents`, `/playground`, `/mcp`, `/concierge` (short, predictable). Claude's discretion applies here per CONTEXT.md.
+2. RESOLVED: Stub page routes are `/agents`, `/playground`, `/mcp`, `/concierge` — short, predictable, matching the 4 platform areas. All routes live under `src/app/(platform)/` via the route group layout.
 
 ---
 
