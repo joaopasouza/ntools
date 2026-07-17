@@ -1,14 +1,7 @@
 'use client'
 
-// AppSidebar — persistent navigation sidebar (SHELL-02)
-// Uses usePathname() for active-route detection; each nav item carries
-// aria-current="page" when its href matches the current route.
-//
-// Note: SidebarMenuButton in shadcn v4 uses the base-ui `render` prop pattern
-// (not the Radix `asChild` pattern). We pass `render={<a href />}` to render
-// the nav items as semantic anchor elements.
-
 import { BookOpen, Bot, LayoutDashboard, Play, Server } from 'lucide-react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   Sidebar,
@@ -47,12 +40,14 @@ export function AppSidebar() {
             </SidebarGroupLabel>
             <SidebarMenu>
               {navItems.map((item) => {
-                const isActive = pathname === item.href
+                const isActive =
+                  item.href === '/' ? pathname === item.href : pathname.startsWith(item.href)
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
-                      // biome-ignore lint/a11y/useAnchorContent: content is provided via @base-ui/react render prop — children from SidebarMenuButton are merged into the <a> by useRender
-                      render={<a href={item.href} aria-current={isActive ? 'page' : undefined} />}
+                      render={
+                        <Link href={item.href} aria-current={isActive ? 'page' : undefined} />
+                      }
                       isActive={isActive}
                       className={
                         isActive

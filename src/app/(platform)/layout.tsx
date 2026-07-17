@@ -11,7 +11,7 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <main className="flex-1 overflow-y-auto h-screen">{children}</main>
+        <div className="flex-1 overflow-y-auto h-screen">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   )
