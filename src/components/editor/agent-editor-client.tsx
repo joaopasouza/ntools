@@ -160,7 +160,14 @@ export default function AgentEditorClient({ agentId }: AgentEditorClientProps) {
     // clicks Publish within the debounce window.
     const result = parseYaml(editorValue)
     if (!result.ok) return
-    updateAgent(agentId, { ...result.data, status: 'active' })
+    const saved = { ...result.data, status: 'active' as const }
+    updateAgent(agentId, saved)
+    // WR-03: normalize editorValue to what was actually saved so the dirty flag
+    // (editorValue !== savedYaml) clears after publish — otherwise the '•' dot
+    // and enabled Publish button persist even after a successful publish.
+    const normalizedYaml = agentToYaml({ ...saved })
+    setEditorValue(normalizedYaml)
+    setLastValidParsed(result.data)
     toast.success('Agent published successfully')
   }, [parseError, editorValue, updateAgent, agentId])
 
