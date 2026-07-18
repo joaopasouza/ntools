@@ -10,6 +10,8 @@ interface AgentState {
   setSelectedAgentId: (id: string | null) => void
   updateAgent: (id: string, updates: Partial<Agent>) => void
   addAgent: (agent: Agent) => void
+  _hasHydrated: boolean
+  setHasHydrated: (v: boolean) => void
 }
 
 export const useAgentStore = create<AgentState>()(
@@ -29,7 +31,14 @@ export const useAgentStore = create<AgentState>()(
         set((state) => ({
           agents: [...state.agents, agent],
         })),
+      _hasHydrated: false,
+      setHasHydrated: (v) => set({ _hasHydrated: v }),
     }),
-    { name: 'ntools-agent-store' }
+    {
+      name: 'ntools-agent-store',
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true)
+      },
+    }
   )
 )

@@ -43,13 +43,16 @@ export default function AgentEditorClient({ agentId }: AgentEditorClientProps) {
   // (agentId is stable for the lifetime of this page)
   const agent = useAgentStore((s) => s.agents.find((a) => a.id === agentId))
   const updateAgent = useAgentStore((s) => s.updateAgent)
+  const hasHydrated = useAgentStore((s) => s._hasHydrated)
 
   // D-07: silent redirect to /agents for unknown agent IDs — no toast, no 404
+  // CR-01: gate on hasHydrated so we don't redirect before localStorage rehydration
   useEffect(() => {
+    if (!hasHydrated) return
     if (!agent) {
       router.replace('/agents')
     }
-  }, [agent, router])
+  }, [hasHydrated, agent, router])
 
   // ────────────────────────────────────────────────────────────────────────────
   // Local editor state — MUST stay in useState, never in Zustand (Pitfall 3)
