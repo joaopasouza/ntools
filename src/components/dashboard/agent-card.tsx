@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import type { Agent } from '@/types/agent'
 
@@ -49,13 +49,9 @@ export function AgentCard({ agent }: AgentCardProps) {
         </Badge>
         <p className="text-sm text-muted-foreground line-clamp-2">{agent.systemPrompt}</p>
         <div className="mt-4 flex justify-end">
-          <Button
-            render={<Link href={`/agents/${agent.id}/edit`} />}
-            variant="ghost"
-            size="sm"
-          >
+          <Link href={`/agents/${agent.id}/edit`} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             Edit
-          </Button>
+          </Link>
         </div>
       </CardContent>
     </Card>

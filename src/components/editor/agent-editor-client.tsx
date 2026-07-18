@@ -20,7 +20,8 @@ import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { toast } from 'sonner'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { useAgentStore } from '@/stores/use-agent-store'
 import { agentToYaml, convertContent, parseYaml } from '@/lib/editor/yaml-parser'
 import type { EditorMode } from '@/lib/editor/yaml-parser'
@@ -202,16 +203,10 @@ export default function AgentEditorClient({ agentId }: AgentEditorClientProps) {
       ──────────────────────────────────────────────────────────────────────── */}
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-background px-4">
         <div className="flex items-center gap-3">
-          {/* Base UI Button uses render prop, not asChild (shadcn v4 migration) */}
-          <Button
-            variant="ghost"
-            size="sm"
-            render={<Link href="/agents" />}
-            className="flex items-center gap-1"
-          >
+          <Link href="/agents" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'flex items-center gap-1')}>
             <ChevronLeft size={16} aria-hidden="true" />
             Back
-          </Button>
+          </Link>
           {/* Dirty dot "•" — text-orange-500 ONLY here (UI-SPEC Color contract) */}
           <h1 className="text-lg font-semibold text-foreground">
             {agent.name}
