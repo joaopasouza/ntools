@@ -155,9 +155,14 @@ export default function AgentEditorClient({ agentId }: AgentEditorClientProps) {
 
   const handlePublish = useCallback(() => {
     if (parseError) return
-    updateAgent(agentId, { ...lastValidParsed, status: 'active' })
+    // WR-02: parse current editorValue synchronously instead of relying on the
+    // stale 300ms debounce — avoids committing previous valid state when user
+    // clicks Publish within the debounce window.
+    const result = parseYaml(editorValue)
+    if (!result.ok) return
+    updateAgent(agentId, { ...result.data, status: 'active' })
     toast.success('Agent published successfully')
-  }, [parseError, updateAgent, agentId, lastValidParsed])
+  }, [parseError, editorValue, updateAgent, agentId])
 
   // Cmd+S shortcut — mirrors Publish button (UI-SPEC Pattern 7)
   useEffect(() => {
