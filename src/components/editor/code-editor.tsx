@@ -1,0 +1,43 @@
+'use client'
+// src/components/editor/code-editor.tsx
+// Thin React wrapper around @uiw/react-codemirror controlled mode.
+// Extensions are memoized to prevent CodeMirror from reconfiguring on every
+// render (RESEARCH Pitfall 5 — inline array causes editor to flicker every keystroke).
+import { useMemo } from 'react'
+import CodeMirror from '@uiw/react-codemirror'
+import { yaml } from '@codemirror/lang-yaml'
+import { json } from '@codemirror/lang-json'
+import { oneDark } from '@codemirror/theme-one-dark'
+import type { EditorMode } from '@/lib/editor/yaml-parser'
+
+interface CodeEditorProps {
+  value: string
+  onChange: (val: string) => void
+  mode: EditorMode
+}
+
+export function CodeEditor({ value, onChange, mode }: CodeEditorProps) {
+  // RESEARCH Pitfall 5: extensions array must be memoized.
+  // A new array reference on every render forces CodeMirror to reconfigure,
+  // causing visible flicker and performance degradation.
+  const extensions = useMemo(
+    () => (mode === 'yaml' ? [yaml()] : [json()]),
+    [mode]
+  )
+
+  return (
+    <CodeMirror
+      value={value}
+      height="100%"
+      theme={oneDark}
+      extensions={extensions}
+      basicSetup={{
+        lineNumbers: true,
+        foldGutter: true,
+        bracketMatching: true,
+        closeBrackets: true,
+      }}
+      onChange={onChange}
+    />
+  )
+}
