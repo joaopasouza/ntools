@@ -63,7 +63,7 @@ Plans:
 Plans:
 
 - [x] 02-01-PLAN.md — Editor foundation: install pinned stack, pure YAML/JSON logic + dirty-flag, store updateAgent/addAgent, sonner Toaster (EDITOR-02/04/05/06)
-- [ ] 02-02-PLAN.md — Editor slice: /agents/[id]/edit route, CodeMirror split pane, live preview + error banner (EDITOR-01/02/03)
+- [x] 02-02-PLAN.md — Editor slice: /agents/[id]/edit route, CodeMirror split pane, live preview + error banner (EDITOR-01/02/03)
 - [ ] 02-03-PLAN.md — Publish loop: YAML/JSON toggle round-trip, dirty flag header, Publish + toast + Cmd+S (EDITOR-04/05/06)
 - [ ] 02-04-PLAN.md — Entry points: /agents list with Edit links + New Agent draft flow (EDITOR-01/05)
 
@@ -127,7 +127,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete    | 2026-07-17 |
-| 2. Agent Editor | 1/4 | In Progress|  |
+| 2. Agent Editor | 2/4 | In Progress|  |
 | 3. Playground | 0/TBD | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
 | 5. Concierge Templates | 0/TBD | Not started | - |

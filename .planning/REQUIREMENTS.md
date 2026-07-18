@@ -13,9 +13,9 @@
 
 ### Editor
 
-- [ ] **EDITOR-01**: Dev edita configuração do agente em editor YAML com syntax highlighting e número de linha
+- [x] **EDITOR-01**: Dev edita configuração do agente em editor YAML com syntax highlighting e número de linha
 - [x] **EDITOR-02**: Dev vê feedback inline quando o YAML é inválido (banner de erro, não falha silenciosa)
-- [ ] **EDITOR-03**: Dev vê preview ao vivo do agente (nome, modelo, trecho do system prompt, contagem de ferramentas) atualizado a cada keystroke válido
+- [x] **EDITOR-03**: Dev vê preview ao vivo do agente (nome, modelo, trecho do system prompt, contagem de ferramentas) atualizado a cada keystroke válido
 - [x] **EDITOR-04**: Dev alterna entre modo YAML e JSON com conversão round-trip
 - [x] **EDITOR-05**: Dev salva/publica agente (muda status para Active, persiste no store)
 - [x] **EDITOR-06**: Dev vê indicador de alterações não salvas (dirty flag)
@@ -87,9 +87,9 @@
 | SHELL-01 | Phase 1 | Complete |
 | SHELL-02 | Phase 1 | Complete |
 | SHELL-03 | Phase 1 | Complete |
-| EDITOR-01 | Phase 2 | Pending |
+| EDITOR-01 | Phase 2 | Complete |
 | EDITOR-02 | Phase 2 | Complete |
-| EDITOR-03 | Phase 2 | Pending |
+| EDITOR-03 | Phase 2 | Complete |
 | EDITOR-04 | Phase 2 | Complete |
 | EDITOR-05 | Phase 2 | Complete |
 | EDITOR-06 | Phase 2 | Complete |
