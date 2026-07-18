@@ -14,7 +14,7 @@ Five phases that deliver a navigable prototype for creating and operating AI age
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - App shell, persistent sidebar, dark mode, Zustand stores, and mock data *(Completed 2026-07-17)*
-- [ ] **Phase 2: Agent Editor** - CodeMirror 6 YAML/JSON editor with live preview, save/publish, dirty flag
+- [x] **Phase 2: Agent Editor** - CodeMirror 6 YAML/JSON editor with live preview, save/publish, dirty flag (completed 2026-07-18)
 - [ ] **Phase 3: Playground** - Chat interface with simulated streaming, trace panel, token metrics
 - [ ] **Phase 4: MCP Server Management** - Server catalog, tool inspection, add custom server, connect to agent
 - [ ] **Phase 5: Concierge Templates** - Template catalog with domain filter, YAML preview, create-from-template
@@ -64,7 +64,7 @@ Plans:
 
 - [x] 02-01-PLAN.md — Editor foundation: install pinned stack, pure YAML/JSON logic + dirty-flag, store updateAgent/addAgent, sonner Toaster (EDITOR-02/04/05/06)
 - [x] 02-02-PLAN.md — Editor slice: /agents/[id]/edit route, CodeMirror split pane, live preview + error banner (EDITOR-01/02/03)
-- [ ] 02-03-PLAN.md — Publish loop: YAML/JSON toggle round-trip, dirty flag header, Publish + toast + Cmd+S (EDITOR-04/05/06)
+- [x] 02-03-PLAN.md — Publish loop: YAML/JSON toggle round-trip, dirty flag header, Publish + toast + Cmd+S (EDITOR-04/05/06)
 - [x] 02-04-PLAN.md — Entry points: /agents list with Edit links + New Agent draft flow (EDITOR-01/05)
 
 **UI hint**: yes
@@ -127,7 +127,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete    | 2026-07-17 |
-| 2. Agent Editor | 3/4 | In Progress|  |
+| 2. Agent Editor | 4/4 | Complete   | 2026-07-18 |
 | 3. Playground | 0/TBD | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
 | 5. Concierge Templates | 0/TBD | Not started | - |
