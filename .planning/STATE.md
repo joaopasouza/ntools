@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Phase 2 context gathered
-last_updated: "2026-07-18T01:43:47.785Z"
-last_activity: 2026-07-17
+status: executing
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-07-18T04:21:59.472Z"
+last_activity: 2026-07-18 -- Phase 02 execution started
 progress:
   total_phases: 5
   completed_phases: 1
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 8
+  completed_plans: 5
   percent: 20
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-17)
 
 **Core value:** Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP conectadas) em uma única sessão, sem sair da plataforma.
-**Current focus:** Phase 01 — foundation (COMPLETED)
+**Current focus:** Phase 02 — agent-editor
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
-Status: Phase 01 complete — ready for Phase 02
-Last activity: 2026-07-17
+Phase: 02 (agent-editor) — EXECUTING
+Plan: 2 of 4
+Status: Ready to execute
+Last activity: 2026-07-18 -- Phase 02 execution started
 
 Progress: [██░░░░░░░░] 20% (1/5 phases)
 
@@ -57,6 +57,7 @@ Progress: [██░░░░░░░░] 20% (1/5 phases)
 | Phase 01-foundation P02 | 8min | 2 tasks | 9 files |
 | Phase 01-foundation P03 | 6min | 2 tasks | 9 files |
 | Phase 01-foundation P04 | 3min | 2 tasks | 7 files |
+| Phase 02-agent-editor P01 | 9min | 3 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,8 @@ Recent decisions affecting current work:
 - [Phase 01-04]: AgentCard usa h2 direto para nome — role='heading' nos testes sem mock adicional (não CardTitle que é div)
 - [Phase 01-04]: MockDataBootstrap com guard agents.length === 0 — preserva estado Zustand persist no reload
 - [Phase 01-04]: src/app/page.tsx deletado — Next.js App Router não tolera dois page.tsx para a mesma rota (/)
+- [Phase ?]: react-resizable-panels e js-yaml com pins exatos (sem ^) para prevenir resolução acidental para v4/v5 com breaking changes
+- [Phase ?]: computeIsDirtyFromAgent helper em dirty-flag.ts para satisfazer key_links contract (agentToYaml import) e reduzir boilerplate em componentes
 
 ### Pending Todos
 
@@ -100,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-18T01:43:47.745Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-agent-editor/02-CONTEXT.md
+Last session: 2026-07-18T04:21:59.447Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: None
