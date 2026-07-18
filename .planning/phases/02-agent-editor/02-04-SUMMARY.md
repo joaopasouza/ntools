@@ -121,3 +121,15 @@ None.
 - Plan 02-03 can proceed independently — it extends `AgentEditorClient` (not agents-list)
 - After Plan 02-03: the full create→edit→publish loop is complete
 - Phase 03 (playground) can reach the editor via Edit links on the agents list
+
+## Self-Check: PASSED
+
+| Check | Result |
+|-------|--------|
+| agents-list.tsx exists | FOUND |
+| agents/page.tsx exists | FOUND |
+| agents-list.test.tsx exists | FOUND |
+| 02-04-SUMMARY.md exists | FOUND |
+| Task commit 27136a0 | VERIFIED |
+| Task commit 8515198 | VERIFIED |
+| Metadata commit 6d586c5 | VERIFIED |
