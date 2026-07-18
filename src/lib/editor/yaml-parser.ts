@@ -67,6 +67,18 @@ export function convertContent(
     }
     if (from === 'yaml' && to === 'json') {
       const parsed = yaml.load(content)
+      // Guard: yaml.load('') returns undefined — JSON.stringify(undefined) also returns
+      // undefined (not a string), which would crash the CodeMirror value prop (CR-02).
+      if (parsed === null || parsed === undefined) {
+        return { ok: true, value: '{}' }
+      }
+      // Reject arrays and scalars — agent configs must be key-value maps (IN-02).
+      if (typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return {
+          ok: false,
+          error: 'YAML deve ser um objeto (chave: valor), não um array ou escalar',
+        }
+      }
       return { ok: true, value: JSON.stringify(parsed, null, 2) }
     }
     if (from === 'json' && to === 'yaml') {
