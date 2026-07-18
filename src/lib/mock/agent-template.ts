@@ -25,6 +25,7 @@ export function createDraftAgent(id: string): Agent {
  */
 export const DEFAULT_AGENT_YAML = `name: New Agent
 model: gpt-4o
+status: draft
 systemPrompt: You are a helpful assistant.
 tools: []
 `
