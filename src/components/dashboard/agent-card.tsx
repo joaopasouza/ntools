@@ -25,7 +25,13 @@ interface AgentCardProps {
 }
 
 export function AgentCard({ agent }: AgentCardProps) {
-  const status = statusConfig[agent.status]
+  // WR-04: cast to Record<string, ...> to allow runtime fallback for unknown status
+  // values (e.g. corrupted localStorage data) that are outside the typed union.
+  const status =
+    (statusConfig as Record<string, { label: string; className: string }>)[agent.status] ?? {
+      label: agent.status,
+      className: 'bg-slate-400/15 text-slate-400 hover:bg-slate-400/15',
+    }
 
   return (
     <Card className="bg-card border border-border rounded-lg p-6 hover:border-blue-500/40 transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500">
