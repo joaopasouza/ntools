@@ -765,17 +765,19 @@ export const useAgentStore = create<AgentState>()(
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Cmd+S keyboard shortcut (discretion de Claude)**
    - O que sabemos: Implementável com `useEffect` + `addEventListener('keydown')` no editor client
    - O que é incerto: Conflito com shortcuts do browser/OS em macOS
    - Recomendação: Implementar se o handler de keydown se encaixar naturalmente no `AgentEditorClient`; caso contrário, defer para v2
+   - **RESOLVED:** Implementado em Plan 02-03 Task 2 via `useEffect` com `addEventListener('keydown')` no `AgentEditorClient`; conflito macOS resolvido com `e.metaKey || e.ctrlKey`
 
 2. **Altura do editor CodeMirror dentro do PanelGroup**
    - O que sabemos: `height="100%"` no CodeMirror requer que o container tenha altura definida
    - O que é incerto: O PanelGroup precisa de `className="h-full"` e os pais devem ter `height` definido até o `<html>`
    - Recomendação: O platform layout já tem estrutura flex; verificar se `h-full` se propaga corretamente até o Panel
+   - **RESOLVED:** Cadeia `h-full`/`min-h-0` definida em Plan 02-02 Task 3; `PanelGroup className="h-full"` + `Panel className="min-h-0 overflow-hidden"` garante propagação correta
 
 ---
 
