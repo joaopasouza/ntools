@@ -1,10 +1,13 @@
 ---
 phase: 02-agent-editor
-verified: 2026-07-18T02:15:00Z
-status: human_needed
+verified: 2026-07-18T11:15:00Z
+status: passed
 score: 5/5 must-haves verified
 overrides_applied: 0
-re_verification: false
+re_verification: true
+playwright_verification: true
+playwright_results: "25/25 checks passed — T1(CodeMirror), T2(LivePreview), T3(ErrorBanner), T4(Toggle), T5(Publish), T6(CmdS), T7(Redirect), T8(NewAgent)"
+fix_applied: "WR-06 — ssr:false movido para AgentEditorDynamic (Client Component) por restrição do Next.js App Router"
 human_verification:
   - test: "Abrir /agents/agent-001/edit no browser"
     expected: "CodeMirror exibe o YAML do agente com syntax highlighting YAML (palavras-chave coloridas) e números de linha visíveis na margem esquerda; nenhum erro no console do servidor"
