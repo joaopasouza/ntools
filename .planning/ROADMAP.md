@@ -15,6 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - App shell, persistent sidebar, dark mode, Zustand stores, and mock data *(Completed 2026-07-17)*
 - [x] **Phase 2: Agent Editor** - CodeMirror 6 YAML/JSON editor with live preview, save/publish, dirty flag (completed 2026-07-18)
+- [ ] **Phase 2.1: Editor Form Redesign** *(INSERTED)* - Substituir editor YAML livre por formulário estruturado no painel esquerdo; painel direito exibe YAML/JSON gerado automaticamente (somente leitura)
 - [ ] **Phase 3: Playground** - Chat interface with simulated streaming, trace panel, token metrics
 - [ ] **Phase 4: MCP Server Management** - Server catalog, tool inspection, add custom server, connect to agent
 - [ ] **Phase 5: Concierge Templates** - Template catalog with domain filter, YAML preview, create-from-template
@@ -66,6 +67,29 @@ Plans:
 - [x] 02-02-PLAN.md — Editor slice: /agents/[id]/edit route, CodeMirror split pane, live preview + error banner (EDITOR-01/02/03)
 - [x] 02-03-PLAN.md — Publish loop: YAML/JSON toggle round-trip, dirty flag header, Publish + toast + Cmd+S (EDITOR-04/05/06)
 - [x] 02-04-PLAN.md — Entry points: /agents list with Edit links + New Agent draft flow (EDITOR-01/05)
+
+**UI hint**: yes
+
+### Phase 2.1: Editor Form Redesign *(INSERTED)*
+
+**Goal**: Substituir o editor YAML livre por um formulário estruturado (Name, Model, System Prompt, User Prompt, Tools, Status) no painel esquerdo (60%); painel direito (40%) exibe YAML/JSON gerado automaticamente do formulário, somente leitura, com toggle YAML↔JSON mantido
+**Mode:** mvp
+**Depends on**: Phase 2
+**Requirements**: EDITOR-FORM-01, EDITOR-FORM-02, EDITOR-FORM-03, EDITOR-FORM-04, EDITOR-FORM-05
+**Success Criteria** (what must be TRUE):
+
+  1. Dev pode preencher Name, Model, System Prompt, User Prompt, Tools e Status via campos de formulário no painel esquerdo
+  2. O painel direito exibe o YAML/JSON gerado automaticamente a partir dos valores do formulário, atualizado em tempo real ao digitar
+  3. O painel direito é somente leitura — o usuário não pode editar o código diretamente
+  4. O toggle YAML↔JSON no painel direito converte o conteúdo sem perda de dados
+  5. A tela funciona tanto para criação de novo agente quanto para edição de agente existente (campos pré-preenchidos)
+
+**Plans**: 3 plans
+Plans:
+
+- [ ] 02.1-01-PLAN.md — Fundação: shadcn textarea/select/label, CodeEditor readOnly, Agent.userPrompt, helpers puros agent-form (EDITOR-FORM-01/02/03/04)
+- [ ] 02.1-02-PLAN.md — Editor de formulário (fatia edição): reescrita do AgentEditorClient, painel direito read-only, dirty flag, publish edição/criação (EDITOR-FORM-01/02/03/04/05)
+- [ ] 02.1-03-PLAN.md — Modo criação (fatia): rota /agents/new, dynamic agentId opcional, New Agent → /agents/new (EDITOR-FORM-05)
 
 **UI hint**: yes
 
@@ -128,6 +152,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete    | 2026-07-17 |
 | 2. Agent Editor | 4/4 | Complete   | 2026-07-18 |
+| 2.1. Editor Form Redesign | 0/3 | Not started | - |
 | 3. Playground | 0/TBD | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
 | 5. Concierge Templates | 0/TBD | Not started | - |
