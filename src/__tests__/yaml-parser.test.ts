@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseYaml, convertContent } from '@/lib/editor/yaml-parser'
+import { parseYaml, convertContent, agentToYaml } from '@/lib/editor/yaml-parser'
 
 describe('parseYaml', () => {
   it('returns ok:true for valid YAML object', () => {
@@ -122,5 +122,44 @@ describe('convertContent', () => {
     if (result.ok) {
       expect(result.value).toBe(agentYaml)
     }
+  })
+})
+
+describe('agentToYaml com userPrompt', () => {
+  it('inclui userPrompt no YAML quando fornecido', () => {
+    const result = agentToYaml({
+      name: 'Test Agent',
+      model: 'gpt-4o',
+      systemPrompt: 'You are helpful.',
+      userPrompt: 'oi',
+      tools: [],
+      status: 'draft',
+    })
+    expect(result).toContain('userPrompt: oi')
+  })
+
+  it('round-trip YAML->JSON->YAML preserva userPrompt via convertContent', () => {
+    const yamlWithPrompt = agentToYaml({
+      name: 'Test Agent',
+      model: 'gpt-4o',
+      systemPrompt: 'You are helpful.',
+      userPrompt: 'Responda em português.',
+      tools: [],
+      status: 'draft',
+    })
+
+    const jsonResult = convertContent(yamlWithPrompt, 'yaml', 'json')
+    expect(jsonResult.ok).toBe(true)
+    if (!jsonResult.ok) return
+
+    const backResult = convertContent(jsonResult.value, 'json', 'yaml')
+    expect(backResult.ok).toBe(true)
+    if (!backResult.ok) return
+
+    const finalParsed = parseYaml(backResult.value)
+    expect(finalParsed.ok).toBe(true)
+    if (!finalParsed.ok) return
+
+    expect(finalParsed.data.userPrompt).toBe('Responda em português.')
   })
 })
