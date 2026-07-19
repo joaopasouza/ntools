@@ -13,6 +13,6 @@ const AgentEditorClient = dynamic(
   }
 )
 
-export default function AgentEditorDynamic({ agentId }: { agentId: string }) {
+export default function AgentEditorDynamic({ agentId }: { agentId?: string }) {
   return <AgentEditorClient agentId={agentId} />
 }

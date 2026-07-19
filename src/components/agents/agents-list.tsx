@@ -4,27 +4,19 @@
 //
 // Responsibilities:
 // - Lists all agents from the Zustand store using AgentCard (D-05)
-// - "New Agent" button: creates a draft via createDraftAgent + addAgent,
-//   then navigates to /agents/[id]/edit (D-06)
+// - "New Agent" button: navega para /agents/new (modo criação — sem draft fantasma no store)
 // - Empty state with UI-SPEC copy when the store has no agents
-// - crypto.randomUUID() for collision-resistant IDs (T-02-05)
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import { createDraftAgent } from '@/lib/mock/agent-template'
 import { useAgentStore } from '@/stores/use-agent-store'
 import { AgentCard } from '@/components/dashboard/agent-card'
 
 export function AgentsList() {
   const router = useRouter()
   const agents = useAgentStore((s) => s.agents)
-  const addAgent = useAgentStore((s) => s.addAgent)
 
   function handleNewAgent() {
-    // T-02-05: crypto.randomUUID() — collision-resistant, native browser API
-    const id = crypto.randomUUID()
-    // D-06: add draft to store first, then navigate to its editor
-    addAgent(createDraftAgent(id))
-    router.push(`/agents/${id}/edit`)
+    router.push('/agents/new')
   }
 
   return (
