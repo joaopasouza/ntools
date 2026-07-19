@@ -71,16 +71,20 @@ export function AgentsList() {
             <PopoverContent align="start">
               <div className="space-y-2">
                 {STATUS_OPTIONS.map((option) => (
-                  <label
-                    key={option.value}
-                    className="flex items-center gap-2 cursor-pointer"
-                  >
+                  <div key={option.value} className="flex items-center gap-2">
                     <Checkbox
+                      id={`filter-${option.value}`}
                       checked={selectedStatuses.includes(option.value)}
                       onCheckedChange={() => toggleStatus(option.value)}
+                      aria-label={option.label}
                     />
-                    <span className="text-sm">{option.label}</span>
-                  </label>
+                    <span
+                      className="text-sm cursor-pointer"
+                      onClick={() => toggleStatus(option.value)}
+                    >
+                      {option.label}
+                    </span>
+                  </div>
                 ))}
               </div>
             </PopoverContent>
