@@ -32,9 +32,10 @@ export function AppSidebar() {
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-violet-600 text-white shadow-sm">
             <Bot size={15} aria-hidden />
           </div>
-          <span className="truncate text-sm font-semibold text-foreground group-data-[collapsible=icon]:hidden">
-            Agent Platform
-          </span>
+          <div className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+            <span className="truncate text-sm font-semibold text-foreground">Agent Platform</span>
+            <span className="text-xs text-muted-foreground">v0.1.0</span>
+          </div>
         </div>
       </SidebarHeader>
       <SidebarContent>
