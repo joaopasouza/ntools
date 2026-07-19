@@ -26,7 +26,7 @@
 - [x] **EDITOR-FORM-02**: O painel direito exibe YAML/JSON gerado automaticamente dos valores do formulário, atualizado em tempo real
 - [x] **EDITOR-FORM-03**: O painel direito é somente leitura — o dev não pode editar o código diretamente
 - [x] **EDITOR-FORM-04**: O toggle YAML↔JSON no painel direito converte o conteúdo sem perda de dados
-- [ ] **EDITOR-FORM-05**: A tela funciona para criação de novo agente e para edição de agente existente (campos pré-preenchidos)
+- [x] **EDITOR-FORM-05**: A tela funciona para criação de novo agente e para edição de agente existente (campos pré-preenchidos)
 
 ### Playground
 
@@ -105,7 +105,7 @@
 | EDITOR-FORM-02 | Phase 2.1 | Complete |
 | EDITOR-FORM-03 | Phase 2.1 | Complete |
 | EDITOR-FORM-04 | Phase 2.1 | Complete |
-| EDITOR-FORM-05 | Phase 2.1 | Pending |
+| EDITOR-FORM-05 | Phase 2.1 | Complete |
 | PLAY-01 | Phase 3 | Pending |
 | PLAY-02 | Phase 3 | Pending |
 | PLAY-03 | Phase 3 | Pending |

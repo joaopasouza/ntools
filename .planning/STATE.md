@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02.1-01-PLAN.md
-last_updated: "2026-07-19T00:31:52.368Z"
-last_activity: 2026-07-19 -- Phase 02.1 execution started
+stopped_at: Completed 02.1-02-PLAN.md
+last_updated: "2026-07-19T00:52:00.000Z"
+last_activity: 2026-07-19 -- Phase 02.1 Plan 02 completed
 progress:
   total_phases: 6
   completed_phases: 2
   total_plans: 11
-  completed_plans: 9
+  completed_plans: 10
   percent: 33
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-07-17)
 ## Current Position
 
 Phase: 02.1 (editor-form-redesign-inserted) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-07-19 -- Phase 02.1 execution started
 
@@ -62,6 +62,7 @@ Progress: [██░░░░░░░░] 20% (1/5 phases)
 | Phase 02-agent-editor P04 | 8min | 2 tasks | 4 files |
 | Phase 02-agent-editor P03 | 3 | 2 tasks | 2 files |
 | Phase 02.1 P01 | 5min | 2 tasks | 10 files |
+| Phase 02.1 P02 | 8min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -94,6 +95,9 @@ Recent decisions affecting current work:
 - [Phase 02.1-01]: CodeEditor readOnly: editable={!readOnly} + onChange={readOnly ? undefined : onChange} (sem noop silencioso)
 - [Phase 02.1-01]: Agent.userPrompt?: string opcional; agentToYaml serializa via spread automaticamente sem modificação
 - [Phase 02.1-01]: agent-form.ts módulo puro sem "use client"; computeFormIsDirty modo criação = name.trim().length > 0
+- [Phase 02.1-02]: AgentEditorClient: formulário estruturado (6 campos) substitui editor YAML livre; YAML derivado do form em tempo real (sem debounce)
+- [Phase 02.1-02]: Base UI SelectValue fallback: serializeValue(value) exibe valor como string quando items não montados (popup fechado)
+- [Phase 02.1-02]: screen.getByText ambíguo quando texto aparece em Select E YAML gerado — usar [data-slot=select-value] para asserção específica
 
 ### Pending Todos
 
@@ -112,6 +116,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-19T00:31:52.330Z
-Stopped at: Completed 02-04-PLAN.md
+Last session: 2026-07-19T00:52:00Z
+Stopped at: Completed 02.1-02-PLAN.md
 Resume file: None
