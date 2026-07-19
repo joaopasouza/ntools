@@ -16,6 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - App shell, persistent sidebar, dark mode, Zustand stores, and mock data *(Completed 2026-07-17)*
 - [x] **Phase 2: Agent Editor** - CodeMirror 6 YAML/JSON editor with live preview, save/publish, dirty flag (completed 2026-07-18)
 - [x] **Phase 2.1: Editor Form Redesign** *(INSERTED)* - Substituir editor YAML livre por formulário estruturado no painel esquerdo; painel direito exibe YAML/JSON gerado automaticamente (somente leitura) (completed 2026-07-19)
+- [ ] **Phase 2.2: Agent List UX** *(INSERTED)* - Avatar com iniciais no card de agente; busca por nome e filtro por status na lista
 - [ ] **Phase 3: Playground** - Chat interface with simulated streaming, trace panel, token metrics
 - [ ] **Phase 4: MCP Server Management** - Server catalog, tool inspection, add custom server, connect to agent
 - [ ] **Phase 5: Concierge Templates** - Template catalog with domain filter, YAML preview, create-from-template
@@ -93,6 +94,26 @@ Plans:
 
 **UI hint**: yes
 
+### Phase 2.2: Agent List UX *(INSERTED)*
+
+**Goal**: Dev técnico identifica e encontra agentes rapidamente via avatar visual, busca por nome e filtro por status
+**Mode:** mvp
+**Depends on**: Phase 2.1
+**Requirements**: AGENT-LIST-01, AGENT-LIST-02, AGENT-LIST-03
+**Success Criteria** (what must be TRUE):
+
+  1. Cada card de agente exibe um avatar quadrado com iniciais de 2 letras e cor de fundo determinística à esquerda do nome
+  2. Campo de busca filtra a lista de agentes pelo nome em tempo real (case-insensitive)
+  3. Botão "Filters" abre popover com seleção de status (All / Active / Draft / Inactive); contagem de filtros ativos exibida no botão
+  4. Busca e filtro de status funcionam combinados; empty state informativo quando nenhum agente corresponde
+
+**Plans**: 1 plan
+Plans:
+
+- [ ] 02.2-01-PLAN.md — Avatar square + busca por nome + filtro por status (AGENT-LIST-01/02/03)
+
+**UI hint**: yes
+
 ### Phase 3: Playground
 
 **Goal**: Dev can send messages to an agent and inspect full execution trace with token metrics
@@ -153,6 +174,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Foundation | 4/4 | Complete    | 2026-07-17 |
 | 2. Agent Editor | 4/4 | Complete   | 2026-07-18 |
 | 2.1. Editor Form Redesign | 3/3 | Complete   | 2026-07-19 |
+| 2.2. Agent List UX | 0/1 | Not started | - |
 | 3. Playground | 0/TBD | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
 | 5. Concierge Templates | 0/TBD | Not started | - |
