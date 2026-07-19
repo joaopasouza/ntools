@@ -30,11 +30,12 @@ describe('AgentsList', () => {
     mockPush.mockClear()
   })
 
-  it('renders an Edit link pointing to /agents/{id}/edit for each agent (D-05)', () => {
+  it('renders a card link pointing to /agents/{id}/edit for each agent (D-05)', () => {
     useAgentStore.setState({ agents: [testAgent] })
     render(<AgentsList />)
-    const editLink = screen.getByRole('link', { name: 'Edit' })
-    expect(editLink).toHaveAttribute('href', `/agents/${testAgent.id}/edit`)
+    // The entire card is wrapped in a navigable link — no separate "Edit" button needed
+    const link = screen.getByRole('link')
+    expect(link).toHaveAttribute('href', `/agents/${testAgent.id}/edit`)
   })
 
   it('renders "No agents yet" heading when store is empty (empty state)', () => {
