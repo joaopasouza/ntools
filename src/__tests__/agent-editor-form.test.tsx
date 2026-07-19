@@ -35,7 +35,7 @@ describe('AgentEditorForm', () => {
 
   it('(1) modo edição pré-preenche campos a partir do agente salvo (EDITOR-FORM-01, EDITOR-FORM-05)', () => {
     useAgentStore.setState({ agents: [testAgent], _hasHydrated: true })
-    render(<EditorClient agentId="a1" />)
+    const { container } = render(<EditorClient agentId="a1" />)
 
     // Campos de texto — associados via Label htmlFor + Input/Textarea id
     expect(screen.getByLabelText('Name')).toHaveValue('Support Bot')
@@ -43,18 +43,22 @@ describe('AgentEditorForm', () => {
     expect(screen.getByLabelText('User Prompt')).toHaveValue('olá')
     expect(screen.getByLabelText('Tools')).toHaveValue('search_kb, escalate')
 
-    // Valores de Select aparecem no documento (renderizados pelo SelectValue no trigger)
-    expect(screen.getByText('gpt-4o')).toBeInTheDocument()
-    expect(screen.getByText('active')).toBeInTheDocument()
+    // Valores de Select via [data-slot="select-value"] — query específica para evitar
+    // ambiguidade com o YAML gerado no painel direito que também contém os mesmos valores
+    const selectValues = container.querySelectorAll('[data-slot="select-value"]')
+    expect(selectValues[0]?.textContent?.trim()).toBe('gpt-4o')  // Model select
+    expect(selectValues[1]?.textContent?.trim()).toBe('active')  // Status select
   })
 
   it('(2) modo criação usa defaults (name vazio, model gpt-4o, status draft) (EDITOR-FORM-05)', () => {
-    render(<EditorClient />)
+    const { container } = render(<EditorClient />)
 
     expect(screen.getByLabelText('Name')).toHaveValue('')
-    // Defaults de model e status aparecem nos Select triggers via SelectValue
-    expect(screen.getByText('gpt-4o')).toBeInTheDocument()
-    expect(screen.getByText('draft')).toBeInTheDocument()
+    // Defaults de model e status via [data-slot="select-value"] — query específica
+    // para evitar ambiguidade com o YAML do painel direito
+    const selectValues = container.querySelectorAll('[data-slot="select-value"]')
+    expect(selectValues[0]?.textContent?.trim()).toBe('gpt-4o')  // Model select default
+    expect(selectValues[1]?.textContent?.trim()).toBe('draft')   // Status select default
   })
 
   it('(3) painel direito somente leitura — cm-content tem contenteditable=false (EDITOR-FORM-03)', () => {
