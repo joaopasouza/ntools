@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - App shell, persistent sidebar, dark mode, Zustand stores, and mock data *(Completed 2026-07-17)*
 - [x] **Phase 2: Agent Editor** - CodeMirror 6 YAML/JSON editor with live preview, save/publish, dirty flag (completed 2026-07-18)
-- [ ] **Phase 2.1: Editor Form Redesign** *(INSERTED)* - Substituir editor YAML livre por formulário estruturado no painel esquerdo; painel direito exibe YAML/JSON gerado automaticamente (somente leitura)
+- [x] **Phase 2.1: Editor Form Redesign** *(INSERTED)* - Substituir editor YAML livre por formulário estruturado no painel esquerdo; painel direito exibe YAML/JSON gerado automaticamente (somente leitura) (completed 2026-07-19)
 - [ ] **Phase 3: Playground** - Chat interface with simulated streaming, trace panel, token metrics
 - [ ] **Phase 4: MCP Server Management** - Server catalog, tool inspection, add custom server, connect to agent
 - [ ] **Phase 5: Concierge Templates** - Template catalog with domain filter, YAML preview, create-from-template
@@ -89,7 +89,7 @@ Plans:
 
 - [x] 02.1-01-PLAN.md — Fundação: shadcn textarea/select/label, CodeEditor readOnly, Agent.userPrompt, helpers puros agent-form (EDITOR-FORM-01/02/03/04)
 - [x] 02.1-02-PLAN.md — Editor de formulário (fatia edição): reescrita do AgentEditorClient, painel direito read-only, dirty flag, publish edição/criação (EDITOR-FORM-01/02/03/04/05)
-- [ ] 02.1-03-PLAN.md — Modo criação (fatia): rota /agents/new, dynamic agentId opcional, New Agent → /agents/new (EDITOR-FORM-05)
+- [x] 02.1-03-PLAN.md — Modo criação (fatia): rota /agents/new, dynamic agentId opcional, New Agent → /agents/new (EDITOR-FORM-05)
 
 **UI hint**: yes
 
@@ -152,7 +152,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete    | 2026-07-17 |
 | 2. Agent Editor | 4/4 | Complete   | 2026-07-18 |
-| 2.1. Editor Form Redesign | 2/3 | In Progress|  |
+| 2.1. Editor Form Redesign | 3/3 | Complete   | 2026-07-19 |
 | 3. Playground | 0/TBD | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
 | 5. Concierge Templates | 0/TBD | Not started | - |
