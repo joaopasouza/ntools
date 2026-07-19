@@ -42,8 +42,8 @@ interface AgentCardProps {
 }
 
 export function AgentCard({ agent }: AgentCardProps) {
-  // WR-04: cast to Record<string, ...> to allow runtime fallback for unknown status
-  // values (e.g. corrupted localStorage data) that are outside the typed union.
+  // Runtime guard: typed union satisfies statusConfig, but persisted localStorage
+  // may contain unknown values after a status rename.
   const status =
     (statusConfig as Record<string, { label: string; className: string }>)[agent.status] ?? {
       label: agent.status,
