@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - App shell, persistent sidebar, dark mode, Zustand stores, and mock data *(Completed 2026-07-17)*
 - [x] **Phase 2: Agent Editor** - CodeMirror 6 YAML/JSON editor with live preview, save/publish, dirty flag (completed 2026-07-18)
 - [x] **Phase 2.1: Editor Form Redesign** *(INSERTED)* - Substituir editor YAML livre por formulário estruturado no painel esquerdo; painel direito exibe YAML/JSON gerado automaticamente (somente leitura) (completed 2026-07-19)
-- [ ] **Phase 2.2: Agent List UX** *(INSERTED)* - Avatar com iniciais no card de agente; busca por nome e filtro por status na lista
+- [x] **Phase 2.2: Agent List UX** *(INSERTED)* - Avatar com iniciais no card de agente; busca por nome e filtro por status na lista (completed 2026-07-19)
 - [ ] **Phase 3: Playground** - Chat interface with simulated streaming, trace panel, token metrics
 - [ ] **Phase 4: MCP Server Management** - Server catalog, tool inspection, add custom server, connect to agent
 - [ ] **Phase 5: Concierge Templates** - Template catalog with domain filter, YAML preview, create-from-template
@@ -110,7 +110,7 @@ Plans:
 **Plans**: 1 plan
 Plans:
 
-- [ ] 02.2-01-PLAN.md — Avatar square + busca por nome + filtro por status (AGENT-LIST-01/02/03)
+- [x] 02.2-01-PLAN.md — Avatar square + busca por nome + filtro por status (AGENT-LIST-01/02/03)
 
 **UI hint**: yes
 
@@ -174,7 +174,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Foundation | 4/4 | Complete    | 2026-07-17 |
 | 2. Agent Editor | 4/4 | Complete   | 2026-07-19 |
 | 2.1. Editor Form Redesign | 3/3 | Complete   | 2026-07-19 |
-| 2.2. Agent List UX | 0/1 | Not started | - |
+| 2.2. Agent List UX | 1/1 | Complete    | 2026-07-19 |
 | 3. Playground | 0/TBD | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
 | 5. Concierge Templates | 0/TBD | Not started | - |
