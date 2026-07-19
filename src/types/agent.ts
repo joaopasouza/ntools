@@ -6,6 +6,7 @@ export type Agent = {
   model: string
   status: AgentStatus
   systemPrompt: string
+  userPrompt?: string
   tools: string[]
   createdAt: string
 }
