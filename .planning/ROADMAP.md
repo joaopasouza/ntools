@@ -87,7 +87,7 @@ Plans:
 **Plans**: 3 plans
 Plans:
 
-- [ ] 02.1-01-PLAN.md — Fundação: shadcn textarea/select/label, CodeEditor readOnly, Agent.userPrompt, helpers puros agent-form (EDITOR-FORM-01/02/03/04)
+- [x] 02.1-01-PLAN.md — Fundação: shadcn textarea/select/label, CodeEditor readOnly, Agent.userPrompt, helpers puros agent-form (EDITOR-FORM-01/02/03/04)
 - [ ] 02.1-02-PLAN.md — Editor de formulário (fatia edição): reescrita do AgentEditorClient, painel direito read-only, dirty flag, publish edição/criação (EDITOR-FORM-01/02/03/04/05)
 - [ ] 02.1-03-PLAN.md — Modo criação (fatia): rota /agents/new, dynamic agentId opcional, New Agent → /agents/new (EDITOR-FORM-05)
 
@@ -152,7 +152,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete    | 2026-07-17 |
 | 2. Agent Editor | 4/4 | Complete   | 2026-07-18 |
-| 2.1. Editor Form Redesign | 0/3 | Not started | - |
+| 2.1. Editor Form Redesign | 1/3 | In Progress|  |
 | 3. Playground | 0/TBD | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
 | 5. Concierge Templates | 0/TBD | Not started | - |

@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 02-04-PLAN.md
-last_updated: "2026-07-18T04:50:46.623Z"
-last_activity: 2026-07-18 -- Phase 02 execution started
+status: executing
+stopped_at: Completed 02.1-01-PLAN.md
+last_updated: "2026-07-19T00:31:52.368Z"
+last_activity: 2026-07-19 -- Phase 02.1 execution started
 progress:
-  total_phases: 5
+  total_phases: 6
   completed_phases: 2
-  total_plans: 8
-  completed_plans: 8
-  percent: 40
+  total_plans: 11
+  completed_plans: 9
+  percent: 33
 ---
 
 # Project State
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-17)
 
 **Core value:** Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP conectadas) em uma única sessão, sem sair da plataforma.
-**Current focus:** Phase 02 — agent-editor
+**Current focus:** Phase 02.1 — editor-form-redesign-inserted
 
 ## Current Position
 
-Phase: 02 (agent-editor) — EXECUTING
-Plan: 4 of 4
-Status: Phase complete — ready for verification
-Last activity: 2026-07-18 -- Phase 02 execution started
+Phase: 02.1 (editor-form-redesign-inserted) — EXECUTING
+Plan: 2 of 3
+Status: Ready to execute
+Last activity: 2026-07-19 -- Phase 02.1 execution started
 
 Progress: [██░░░░░░░░] 20% (1/5 phases)
 
@@ -61,6 +61,7 @@ Progress: [██░░░░░░░░] 20% (1/5 phases)
 | Phase 02-agent-editor P02 | 15 | 3 tasks | 6 files |
 | Phase 02-agent-editor P04 | 8min | 2 tasks | 4 files |
 | Phase 02-agent-editor P03 | 3 | 2 tasks | 2 files |
+| Phase 02.1 P01 | 5min | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -89,6 +90,10 @@ Recent decisions affecting current work:
 - [Phase ?]: react-resizable-panels e js-yaml com pins exatos (sem ^) para prevenir resolução acidental para v4/v5 com breaking changes
 - [Phase ?]: computeIsDirtyFromAgent helper em dirty-flag.ts para satisfazer key_links contract (agentToYaml import) e reduzir boilerplate em componentes
 - [Phase ?]: AgentCard Edit link usa Button render prop (Base UI, shadcn v4)
+- [Phase 02.1-01]: shadcn base-nova: Textarea/Select/Label usam Base UI primitives (não Radix) — Select Root usa onValueChange
+- [Phase 02.1-01]: CodeEditor readOnly: editable={!readOnly} + onChange={readOnly ? undefined : onChange} (sem noop silencioso)
+- [Phase 02.1-01]: Agent.userPrompt?: string opcional; agentToYaml serializa via spread automaticamente sem modificação
+- [Phase 02.1-01]: agent-form.ts módulo puro sem "use client"; computeFormIsDirty modo criação = name.trim().length > 0
 
 ### Pending Todos
 
@@ -107,6 +112,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-18T04:50:46.583Z
+Last session: 2026-07-19T00:31:52.330Z
 Stopped at: Completed 02-04-PLAN.md
 Resume file: None
