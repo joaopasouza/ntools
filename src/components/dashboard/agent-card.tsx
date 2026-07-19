@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
+import { getAvatarColor, getAvatarInitials } from '@/lib/utils/agent-avatar'
 import type { Agent } from '@/types/agent'
 
 const statusConfig = {
@@ -19,6 +21,22 @@ const statusConfig = {
     className: 'bg-amber-500/15 text-amber-500 hover:bg-amber-500/15',
   },
 } satisfies Record<Agent['status'], { label: string; className: string }>
+
+function AvatarSquare({ name, id }: { name: string; id: string }) {
+  const initials = getAvatarInitials(name)
+  const color = getAvatarColor(id)
+  return (
+    <div
+      className={cn(
+        'flex size-9 items-center justify-center rounded-md text-sm font-bold shrink-0',
+        color.bg,
+        color.text
+      )}
+    >
+      {initials}
+    </div>
+  )
+}
 
 interface AgentCardProps {
   agent: Agent
@@ -37,7 +55,10 @@ export function AgentCard({ agent }: AgentCardProps) {
     <Card className="bg-card border border-border rounded-lg p-6 hover:border-blue-500/40 transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500">
       <CardHeader className="p-0 mb-3">
         <div className="flex items-start justify-between gap-2">
-          <h2 className="text-lg font-semibold text-foreground">{agent.name}</h2>
+          <div className="flex items-center gap-3">
+            <AvatarSquare name={agent.name} id={agent.id} />
+            <h2 className="text-lg font-semibold text-foreground">{agent.name}</h2>
+          </div>
           <Badge className={status.className} variant="secondary">
             {status.label}
           </Badge>

@@ -34,6 +34,18 @@ const inactiveAgent: Agent = {
 }
 
 describe('AgentCard', () => {
+  it('renders avatar with correct initials for "Support Bot" (AGENT-LIST-01)', () => {
+    render(<AgentCard agent={activeAgent} />)
+    // "Support Bot" → "SB"
+    expect(screen.getByText('SB')).toBeInTheDocument()
+  })
+
+  it('renders avatar with correct initials for "Code Reviewer" (AGENT-LIST-01)', () => {
+    render(<AgentCard agent={draftAgent} />)
+    // "Code Reviewer" → "CR"
+    expect(screen.getByText('CR')).toBeInTheDocument()
+  })
+
   it('renders the agent name as a heading', () => {
     render(<AgentCard agent={activeAgent} />)
     expect(screen.getByRole('heading', { name: 'Support Bot' })).toBeInTheDocument()
