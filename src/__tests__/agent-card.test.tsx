@@ -72,12 +72,11 @@ describe('AgentCard', () => {
   })
 
   it('status badge text is accessible real text (not color-only)', () => {
-    // Verifica que o texto do badge é renderizado diretamente no DOM (acessível),
-    // sem uso de dangerouslySetInnerHTML ou atributos que escondem o texto de screen readers
-    const { container } = render(<AgentCard agent={activeAgent} />)
-    expect(screen.getByText('Active')).toBeInTheDocument()
-    // Garante que não há dangerouslySetInnerHTML — não há forma de verificar via DOM,
-    // mas o próprio texto visível confirma acessibilidade
-    expect(container.querySelector('[aria-hidden="true"]')).toBeNull()
+    render(<AgentCard agent={activeAgent} />)
+    const badge = screen.getByText('Active')
+    // Badge itself is not hidden from assistive tech
+    expect(badge).not.toHaveAttribute('aria-hidden', 'true')
+    // Badge is not inside an aria-hidden container
+    expect(badge.closest('[aria-hidden="true"]')).toBeNull()
   })
 })
