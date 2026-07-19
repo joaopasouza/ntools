@@ -4,14 +4,14 @@ milestone: v1.0
 milestone_name: milestone
 status: verifying
 stopped_at: Completed 02.1-02-PLAN.md
-last_updated: "2026-07-19T01:01:18.429Z"
-last_activity: 2026-07-19 -- Phase 02.1 execution started
+last_updated: "2026-07-19T02:22:12.218Z"
+last_activity: 2026-07-19 -- Phase 02.2 execution started
 progress:
-  total_phases: 6
-  completed_phases: 3
-  total_plans: 11
-  completed_plans: 11
-  percent: 50
+  total_phases: 7
+  completed_phases: 4
+  total_plans: 12
+  completed_plans: 12
+  percent: 57
 ---
 
 # Project State
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-17)
 
 **Core value:** Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP conectadas) em uma única sessão, sem sair da plataforma.
-**Current focus:** Phase 02.1 — editor-form-redesign-inserted
+**Current focus:** Phase 02.2 — agent-list-ux
 
 ## Current Position
 
-Phase: 02.1 (editor-form-redesign-inserted) — EXECUTING
-Plan: 3 of 3
+Phase: 02.2 (agent-list-ux) — EXECUTING
+Plan: 1 of 1
 Status: Phase complete — ready for verification
-Last activity: 2026-07-19 -- Phase 02.1 execution started
+Last activity: 2026-07-19 -- Phase 02.2 execution started
 
 Progress: [██░░░░░░░░] 20% (1/5 phases)
 
@@ -64,6 +64,7 @@ Progress: [██░░░░░░░░] 20% (1/5 phases)
 | Phase 02.1 P01 | 5min | 2 tasks | 10 files |
 | Phase 02.1 P02 | 8min | 2 tasks | 2 files |
 | Phase 02.1 P03 | 5min | 2 tasks | 4 files |
+| Phase 02.2-agent-list-ux P01 | 5min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -102,6 +103,8 @@ Recent decisions affecting current work:
 - [Phase 02.1-03]: agentId?: string no wrapper dynamic — undefined aciona modo criação no AgentEditorClient
 - [Phase 02.1-03]: New Agent navega para /agents/new sem criar draft no store — elimina agentes fantasma
 - [Phase 02.1-03]: Rota /agents/new como Server Component estático sem params — Next.js prioriza estática sobre [id]
+- [Phase ?]: PopoverTrigger usa buttonVariants() diretamente (Base UI não tem asChild — padrão Radix)
+- [Phase ?]: 02.2-01: getAvatarColor usa hash djb2 determinístico; filterAgents é interseção query AND statuses
 
 ### Pending Todos
 
@@ -120,6 +123,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-19T01:01:18.400Z
+Last session: 2026-07-19T02:22:05.952Z
 Stopped at: Completed 02.1-02-PLAN.md
 Resume file: None
