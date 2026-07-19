@@ -14,9 +14,10 @@ interface CodeEditorProps {
   value: string
   onChange: (val: string) => void
   mode: EditorMode
+  readOnly?: boolean
 }
 
-export function CodeEditor({ value, onChange, mode }: CodeEditorProps) {
+export function CodeEditor({ value, onChange, mode, readOnly = false }: CodeEditorProps) {
   // RESEARCH Pitfall 5: extensions array must be memoized.
   // A new array reference on every render forces CodeMirror to reconfigure,
   // causing visible flicker and performance degradation.
@@ -37,7 +38,8 @@ export function CodeEditor({ value, onChange, mode }: CodeEditorProps) {
         bracketMatching: true,
         closeBrackets: true,
       }}
-      onChange={onChange}
+      editable={!readOnly}
+      onChange={readOnly ? undefined : onChange}
     />
   )
 }
