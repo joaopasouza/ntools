@@ -26,7 +26,7 @@ export function AppSidebar() {
   const pathname = usePathname()
 
   return (
-    <Sidebar collapsible="none" className="w-60 h-screen sticky top-0 border-r border-border">
+    <Sidebar collapsible="icon" className="w-60">
       <SidebarHeader>
         <div className="flex h-14 items-center px-4">
           <span className="text-sm font-semibold text-foreground">ntools</span>

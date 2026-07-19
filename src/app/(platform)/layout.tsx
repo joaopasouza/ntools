@@ -4,6 +4,7 @@
 // Collapse behaviour is deferred to v2 (UI-SPEC note).
 
 import { AppSidebar } from '@/components/layout/app-sidebar'
+import { Topbar } from '@/components/layout/topbar'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 
 export default function PlatformLayout({ children }: { children: React.ReactNode }) {
@@ -11,7 +12,8 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <div className="flex-1 overflow-y-auto h-screen">{children}</div>
+        <Topbar />
+        <div className="flex-1 overflow-y-auto">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   )
