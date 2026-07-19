@@ -1,6 +1,6 @@
 'use client'
 
-import { BookOpen, Bot, LayoutDashboard, Play, Server } from 'lucide-react'
+import { BookOpen, Bot, BrainCircuit, LayoutDashboard, Play, Server } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
@@ -26,10 +26,13 @@ export function AppSidebar() {
   const pathname = usePathname()
 
   return (
-    <Sidebar collapsible="icon" className="w-60">
-      <SidebarHeader>
-        <div className="flex h-14 items-center px-4">
-          <span className="text-sm font-semibold text-foreground">ntools</span>
+    <Sidebar collapsible="icon">
+      <SidebarHeader className="h-14 p-0 border-b border-border">
+        <div className="flex h-full items-center gap-2 px-3 group-data-[collapsible=icon]:justify-center">
+          <BrainCircuit size={18} aria-hidden className="shrink-0 text-foreground" />
+          <span className="truncate text-sm font-semibold text-foreground group-data-[collapsible=icon]:hidden">
+            Agent Platform
+          </span>
         </div>
       </SidebarHeader>
       <SidebarContent>
