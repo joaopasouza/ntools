@@ -20,6 +20,14 @@
 - [x] **EDITOR-05**: Dev salva/publica agente (muda status para Active, persiste no store)
 - [x] **EDITOR-06**: Dev vê indicador de alterações não salvas (dirty flag)
 
+### Editor Form Redesign (Phase 2.1)
+
+- [ ] **EDITOR-FORM-01**: Dev preenche Name, Model, System Prompt, User Prompt, Tools e Status via campos de formulário estruturado no painel esquerdo
+- [ ] **EDITOR-FORM-02**: O painel direito exibe YAML/JSON gerado automaticamente dos valores do formulário, atualizado em tempo real
+- [ ] **EDITOR-FORM-03**: O painel direito é somente leitura — o dev não pode editar o código diretamente
+- [ ] **EDITOR-FORM-04**: O toggle YAML↔JSON no painel direito converte o conteúdo sem perda de dados
+- [ ] **EDITOR-FORM-05**: A tela funciona para criação de novo agente e para edição de agente existente (campos pré-preenchidos)
+
 ### Playground
 
 - [ ] **PLAY-01**: Dev envia mensagens para o agente e vê respostas simuladas com latência realista (1.5–3s)
@@ -93,6 +101,11 @@
 | EDITOR-04 | Phase 2 | Complete |
 | EDITOR-05 | Phase 2 | Complete |
 | EDITOR-06 | Phase 2 | Complete |
+| EDITOR-FORM-01 | Phase 2.1 | Pending |
+| EDITOR-FORM-02 | Phase 2.1 | Pending |
+| EDITOR-FORM-03 | Phase 2.1 | Pending |
+| EDITOR-FORM-04 | Phase 2.1 | Pending |
+| EDITOR-FORM-05 | Phase 2.1 | Pending |
 | PLAY-01 | Phase 3 | Pending |
 | PLAY-02 | Phase 3 | Pending |
 | PLAY-03 | Phase 3 | Pending |
