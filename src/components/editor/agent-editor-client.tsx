@@ -152,7 +152,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       const newId = crypto.randomUUID()
       addAgent({ id: newId, ...fields, createdAt: new Date().toISOString() })
       toast.success('Agent created successfully')
-      router.replace(`/agents/${newId}/edit`)
+      router.replace(`/agents/edit?id=${newId}`)
     }
   }, [
     name,
@@ -215,7 +215,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
           {/* Botão Playground: disponível apenas em modo edição (agente já salvo) */}
           {!isCreateMode && (
             <Link
-              href={`/playground/agent/${agentId}`}
+              href={`/playground?agentId=${agentId}`}
               className={cn(
                 buttonVariants({ variant: 'outline', size: 'sm' }),
                 'flex items-center gap-1'

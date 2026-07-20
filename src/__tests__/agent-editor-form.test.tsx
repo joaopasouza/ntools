@@ -79,7 +79,7 @@ describe('AgentEditorForm', () => {
     expect(publishBtn).not.toBeDisabled()
   })
 
-  it('(5) Publish em criação chama addAgent e redireciona para /agents/{id}/edit', () => {
+  it('(5) Publish em criação chama addAgent e redireciona para /agents/edit?id=', () => {
     render(<EditorClient />)
 
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Novo' } })
@@ -88,6 +88,6 @@ describe('AgentEditorForm', () => {
     const agents = useAgentStore.getState().agents
     expect(agents).toHaveLength(1)
     expect(agents[0].name).toBe('Novo')
-    expect(mockReplace).toHaveBeenCalledWith(expect.stringMatching(/\/agents\/.+\/edit/))
+    expect(mockReplace).toHaveBeenCalledWith(expect.stringMatching(/\/agents\/edit\?id=.+/))
   })
 })

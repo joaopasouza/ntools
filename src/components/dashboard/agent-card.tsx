@@ -51,7 +51,7 @@ export function AgentCard({ agent }: AgentCardProps) {
     }
 
   return (
-    <Link href={`/agents/${agent.id}/edit`} className="group block">
+    <Link href={`/agents/edit?id=${agent.id}`} className="group block">
       <Card className="bg-card border border-border rounded-lg p-6 hover:border-blue-500/40 transition-colors duration-150 group-focus-visible:ring-2 group-focus-visible:ring-blue-500">
         <CardHeader className="p-0 mb-3">
           <div className="flex items-start justify-between gap-2">

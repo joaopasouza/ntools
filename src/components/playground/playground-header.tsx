@@ -48,7 +48,7 @@ export function PlaygroundHeader({ agent, onClear }: PlaygroundHeaderProps) {
         <div className="flex items-center gap-2">
           {/* Back to editor */}
           <Link
-            href={`/agents/${agent.id}/edit`}
+            href={`/agents/edit?id=${agent.id}`}
             className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
           >
             Back to editor
