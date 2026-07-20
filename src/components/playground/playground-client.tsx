@@ -148,6 +148,7 @@ export default function PlaygroundClient({ agentId }: { agentId?: string }) {
           <TracePanel
             isCollapsed={isTraceCollapsed}
             onToggleCollapse={toggleTrace}
+            agent={agent}
           />
         </Panel>
       </PanelGroup>
