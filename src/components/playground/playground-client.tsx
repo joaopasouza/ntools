@@ -18,6 +18,7 @@ import { usePlaygroundStore } from '@/stores/use-playground-store'
 import { useStreamingSimulation } from '@/hooks/use-streaming-simulation'
 import { mockPlaygroundResponses } from '@/lib/mock/playground-responses'
 import { PlaygroundHeader } from './playground-header'
+import { ChatPanel } from './chat-panel'
 
 export default function PlaygroundClient() {
   const searchParams = useSearchParams()
@@ -89,12 +90,14 @@ export default function PlaygroundClient() {
         autoSaveId="playground"
         className="flex-1 min-h-0"
       >
-        {/* Painel esquerdo: ChatPanel (placeholder — Task 2 substitui) */}
+        {/* Painel esquerdo: ChatPanel */}
         <Panel defaultSize={60} className="flex flex-col overflow-hidden min-h-0">
-          {/* Task 2: substitui este placeholder por <ChatPanel /> */}
-          <div className="flex-1 flex items-center justify-center text-muted-foreground text-sm">
-            Chat UI (Task 2)
-          </div>
+          <ChatPanel
+            messages={messages}
+            onSend={handleSend}
+            isStreaming={isStreaming}
+            hasAgent={!!agent}
+          />
         </Panel>
 
         {/* Handle de redimensionamento */}
