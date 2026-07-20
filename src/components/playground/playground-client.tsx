@@ -46,7 +46,14 @@ export default function PlaygroundClient() {
 
   // Estado local de streaming — não vai ao store
   const [isStreaming, setIsStreaming] = useState(false)
-  const { start } = useStreamingSimulation()
+  const { start, stop } = useStreamingSimulation()
+
+  // Cancela streaming ativo antes de limpar (WR-01: evita phantom metrics)
+  function handleClearRequest() {
+    stop()
+    setIsStreaming(false)
+    usePlaygroundStore.getState().clearConversation()
+  }
 
   // Refs e estado para o painel de trace (Pattern 4: ImperativePanelHandle)
   const tracePanelRef = useRef<ImperativePanelHandle>(null)
@@ -92,7 +99,7 @@ export default function PlaygroundClient() {
   return (
     <div className="flex h-full flex-col min-h-0">
       {/* Header fixo: nome do agente + badge de modelo + Clear + Back to editor */}
-      <PlaygroundHeader agent={agent} />
+      <PlaygroundHeader agent={agent} onClear={handleClearRequest} />
 
       {/* Barra de seleção de agente quando não há agentId na URL */}
       {!agentId && <AgentSelector />}

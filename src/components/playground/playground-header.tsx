@@ -17,17 +17,14 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
-import { usePlaygroundStore } from '@/stores/use-playground-store'
 import { cn } from '@/lib/utils'
 
 interface PlaygroundHeaderProps {
   agent: Agent | undefined | null
+  onClear: () => void
 }
 
-export function PlaygroundHeader({ agent }: PlaygroundHeaderProps) {
-  function handleClear() {
-    usePlaygroundStore.getState().clearConversation()
-  }
+export function PlaygroundHeader({ agent, onClear }: PlaygroundHeaderProps) {
 
   return (
     <header className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-4">
@@ -76,7 +73,7 @@ export function PlaygroundHeader({ agent }: PlaygroundHeaderProps) {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction variant="destructive" onClick={handleClear}>
+                <AlertDialogAction variant="destructive" onClick={onClear}>
                   Clear conversation
                 </AlertDialogAction>
               </AlertDialogFooter>
