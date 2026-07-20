@@ -28,13 +28,11 @@ export interface PlaygroundMetrics {
 }
 
 interface PlaygroundState {
-  agentId: string | null
   messages: PlaygroundMessage[]
   revealedSteps: PlaygroundTraceStep[]
   metrics: PlaygroundMetrics[]
   mockIndex: number // contador round-robin
 
-  setAgentId: (id: string | null) => void
   addMessage: (msg: PlaygroundMessage) => void
   updateLastAgentMessage: (content: string) => void
   revealStep: (step: PlaygroundTraceStep) => void
@@ -44,13 +42,10 @@ interface PlaygroundState {
 }
 
 export const usePlaygroundStore = create<PlaygroundState>()((set) => ({
-  agentId: null,
   messages: [],
   revealedSteps: [],
   metrics: [],
   mockIndex: 0,
-
-  setAgentId: (id) => set({ agentId: id }),
 
   addMessage: (msg) =>
     set((s) => ({ messages: [...s.messages, msg] })),

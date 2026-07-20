@@ -9,7 +9,6 @@ import type {
 describe('usePlaygroundStore', () => {
   beforeEach(() => {
     usePlaygroundStore.setState({
-      agentId: null,
       messages: [],
       revealedSteps: [],
       metrics: [],
@@ -18,11 +17,6 @@ describe('usePlaygroundStore', () => {
   })
 
   // Estado inicial
-  it('estado inicial: agentId é null', () => {
-    const state = usePlaygroundStore.getState()
-    expect(state.agentId).toBeNull()
-  })
-
   it('estado inicial: messages é array vazio', () => {
     const state = usePlaygroundStore.getState()
     expect(state.messages).toEqual([])
@@ -41,18 +35,6 @@ describe('usePlaygroundStore', () => {
   it('estado inicial: mockIndex é 0', () => {
     const state = usePlaygroundStore.getState()
     expect(state.mockIndex).toBe(0)
-  })
-
-  // setAgentId
-  it('setAgentId atualiza agentId para o valor informado', () => {
-    usePlaygroundStore.getState().setAgentId('agent-123')
-    expect(usePlaygroundStore.getState().agentId).toBe('agent-123')
-  })
-
-  it('setAgentId aceita null', () => {
-    usePlaygroundStore.getState().setAgentId('agent-123')
-    usePlaygroundStore.getState().setAgentId(null)
-    expect(usePlaygroundStore.getState().agentId).toBeNull()
   })
 
   // addMessage
@@ -162,12 +144,6 @@ describe('usePlaygroundStore', () => {
     expect(state.messages).toEqual([])
     expect(state.revealedSteps).toEqual([])
     expect(state.metrics).toEqual([])
-  })
-
-  it('clearConversation preserva agentId (PLAY-06)', () => {
-    usePlaygroundStore.getState().setAgentId('agent-abc')
-    usePlaygroundStore.getState().clearConversation()
-    expect(usePlaygroundStore.getState().agentId).toBe('agent-abc')
   })
 
   it('clearConversation preserva mockIndex (PLAY-06)', () => {
