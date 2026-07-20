@@ -128,7 +128,13 @@ Plans:
   4. Metrics section shows token count and cost estimate for each message exchange
   5. Dev can clear the conversation and start a fresh session from the same page without a full reload
 
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+
+- [ ] 03-01-PLAN.md — Streaming engine: usePlaygroundStore, useStreamingSimulation hook, mock response pool + Wave 0 test stubs (PLAY-01/02/04/06)
+- [ ] 03-02-PLAN.md — Chat vertical slice: Suspense page, PlaygroundClient split-pane, header, agent selector, streaming chat UI + editor Playground entry (PLAY-01/02/06)
+- [ ] 03-03-PLAN.md — Trace + Metrics slice: collapsible trace cards, metrics panel, tabbed/collapsible trace panel, Clear conversation dialog (PLAY-03/04/05/06)
+
 **UI hint**: yes
 
 ### Phase 4: MCP Server Management
@@ -175,6 +181,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Agent Editor | 4/4 | Complete   | 2026-07-19 |
 | 2.1. Editor Form Redesign | 3/3 | Complete   | 2026-07-19 |
 | 2.2. Agent List UX | 1/1 | Complete    | 2026-07-19 |
-| 3. Playground | 0/TBD | Not started | - |
+| 3. Playground | 0/3 | Not started | - |
 | 4. MCP Server Management | 0/TBD | Not started | - |
 | 5. Concierge Templates | 0/TBD | Not started | - |
