@@ -32,9 +32,9 @@
 
 - [x] **PLAY-01**: Dev envia mensagens para o agente e vê respostas simuladas com latência realista (1.5–3s)
 - [x] **PLAY-02**: Dev vê resposta do agente sendo gerada caractere a caractere (streaming simulado)
-- [ ] **PLAY-03**: Dev vê painel lateral de trace com os tool calls executados, argumentos e latência por step
+- [x] **PLAY-03**: Dev vê painel lateral de trace com os tool calls executados, argumentos e latência por step
 - [x] **PLAY-04**: Dev vê o trace se revelando progressivamente durante a geração da resposta
-- [ ] **PLAY-05**: Dev vê contagem de tokens e estimativa de custo por mensagem no painel de trace
+- [x] **PLAY-05**: Dev vê contagem de tokens e estimativa de custo por mensagem no painel de trace
 - [x] **PLAY-06**: Dev limpa a conversa e começa uma nova sessão
 
 ### MCP
@@ -108,9 +108,9 @@
 | EDITOR-FORM-05 | Phase 2.1 | Complete |
 | PLAY-01 | Phase 3 | Complete |
 | PLAY-02 | Phase 3 | Complete |
-| PLAY-03 | Phase 3 | Pending |
+| PLAY-03 | Phase 3 | Complete |
 | PLAY-04 | Phase 3 | Complete |
-| PLAY-05 | Phase 3 | Pending |
+| PLAY-05 | Phase 3 | Complete |
 | PLAY-06 | Phase 3 | Complete |
 | MCP-01 | Phase 4 | Pending |
 | MCP-02 | Phase 4 | Pending |
