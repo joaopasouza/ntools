@@ -423,6 +423,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
               mode={editorMode}
               onChange={() => {}}
               readOnly
+              lineWrapping
             />
           </div>
         </Panel>
