@@ -1,8 +1,10 @@
-// Playground stub — replaced by Phase 3
+import { Suspense } from 'react'
+import PlaygroundClient from '@/components/playground/playground-client'
+
 export default function PlaygroundPage() {
   return (
-    <div className="px-8 py-8">
-      <h1 className="text-2xl font-semibold text-foreground">Playground</h1>
-    </div>
+    <Suspense fallback={<div className="h-full bg-background" />}>
+      <PlaygroundClient />
+    </Suspense>
   )
 }
