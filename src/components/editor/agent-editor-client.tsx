@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronLeft, Copy, Download } from 'lucide-react'
+import { Check, ChevronLeft, Copy, Download } from 'lucide-react'
 import { toast } from 'sonner'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -72,6 +72,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const [toolsInput, setToolsInput] = useState('')
   const [status, setStatus] = useState<AgentStatus>('draft')
   const [editorMode, setEditorMode] = useState<EditorMode>('yaml')
+  const [copied, setCopied] = useState(false)
 
   // Inicialização única: em edição, preenche do agente salvo; em criação, mantém defaults
   const initialized = useRef(false)
@@ -165,6 +166,8 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(displayContent).then(() => {
       toast.success('Copied to clipboard')
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
     })
   }, [displayContent])
 
@@ -379,7 +382,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   title="Copy"
                   aria-label="Copy to clipboard"
                 >
-                  <Copy size={13} aria-hidden />
+                  {copied ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />}
                 </Button>
                 <Button
                   variant="ghost"
