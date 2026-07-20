@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, Copy, Download } from 'lucide-react'
 import { toast } from 'sonner'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -167,6 +167,25 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     addAgent,
     router,
   ])
+
+  const handleCopy = useCallback(() => {
+    navigator.clipboard.writeText(displayContent).then(() => {
+      toast.success('Copied to clipboard')
+    })
+  }, [displayContent])
+
+  const handleDownload = useCallback(() => {
+    const ext = editorMode === 'yaml' ? '.yaml' : '.json'
+    const slug = (name.trim() || 'agent').toLowerCase().replace(/\s+/g, '-')
+    const filename = `${slug}${ext}`
+    const blob = new Blob([displayContent], { type: 'text/plain' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = filename
+    a.click()
+    URL.revokeObjectURL(url)
+  }, [displayContent, editorMode, name])
 
   // Cmd+S / Ctrl+S — mesmo comportamento do botão Publish (UI-SPEC Pattern 7)
   useEffect(() => {
@@ -370,7 +389,34 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
             Geração derivada do formulário — sempre válida, sem banner de erro.
         ─────────────────────────────────────────────────────────────────────── */}
         <Panel defaultSize={40} minSize={20} className="flex flex-col overflow-hidden">
-          <YamlJsonToggle mode={editorMode} onModeChange={setEditorMode} />
+          <YamlJsonToggle
+            mode={editorMode}
+            onModeChange={setEditorMode}
+            actions={
+              <>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  onClick={handleCopy}
+                  title="Copy"
+                  aria-label="Copy to clipboard"
+                >
+                  <Copy size={13} aria-hidden />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  onClick={handleDownload}
+                  title="Download"
+                  aria-label="Download file"
+                >
+                  <Download size={13} aria-hidden />
+                </Button>
+              </>
+            }
+          />
           <div className="flex-1 overflow-hidden min-h-0">
             <CodeEditor
               value={displayContent}
