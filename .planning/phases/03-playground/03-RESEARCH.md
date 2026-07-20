@@ -817,22 +817,13 @@ export function AgentSelector() {
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **shadcn Tabs API in base-nova preset**
-   - What we know: All other shadcn components in this project use Base UI. The `tabs` component should follow suit.
-   - What's unclear: Exact Base UI Tabs API (prop names, value/defaultValue, onValueChange vs onChange).
-   - Recommendation: Run `npx shadcn add tabs` first in Wave 0 of the plan, inspect the generated file, document the API before writing component tasks. Base UI docs at base-ui.com/react/components/tabs.
+1. **shadcn Tabs API in base-nova preset** — RESOLVED: Run `npx shadcn add tabs` in Wave 0 (Plan 01 Task 1) and document the actual Base UI exports + props in 03-01-SUMMARY.md before Plans 02/03 consume it. Plan 03 Task 3 explicitly reads that summary before wiring the Tabs component.
 
-2. **Platform layout height chain**
-   - What we know: `agent-editor-client.tsx` uses `flex h-full flex-col min-h-0` and it works within the platform layout.
-   - What's unclear: Whether the playground's additional internal scroll area (messages) will behave identically.
-   - Recommendation: Test h-full behavior early (Wave 0 skeleton task); if messages container doesn't scroll, add `overflow-hidden` to PanelGroup and verify `flex-1 overflow-y-auto` on the messages list.
+2. **Platform layout height chain** — RESOLVED: Follow `agent-editor-client.tsx` pattern exactly (`flex h-full flex-col min-h-0` on PanelGroup; `flex-1 overflow-y-auto` on messages list). Plan 02 Task 1 validates height chain early via `npx tsc --noEmit` after scaffolding. If messages container doesn't scroll, add `overflow-hidden` to PanelGroup.
 
-3. **TracePanel scroll**
-   - What we know: Steps are added dynamically; the panel has fixed height (40% of viewport).
-   - What's unclear: Whether to auto-scroll the trace panel as steps appear, or let the user control it.
-   - Recommendation: Auto-scroll trace panel to bottom on each new step reveal (same `scrollIntoView` pattern as chat). Add a `traceEndRef` at the bottom of the steps list.
+3. **TracePanel scroll** — RESOLVED: Auto-scroll to bottom on each new step reveal using `scrollIntoView` (same pattern as chat). `traceEndRef` added in Plan 03 Task 3 at the bottom of the steps list.
 
 ---
 
