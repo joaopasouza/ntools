@@ -34,10 +34,10 @@ import type { EditorMode } from '@/lib/editor/yaml-parser'
 import {
   formToAgentFields,
   computeFormIsDirty,
-  toolsToInput,
 } from '@/lib/editor/agent-form'
 import type { AgentFormValues } from '@/lib/editor/agent-form'
 import type { AgentStatus } from '@/types/agent'
+import { TagInput } from '@/components/ui/tag-input'
 import { CodeEditor } from './code-editor'
 import { YamlJsonToggle } from './yaml-json-toggle'
 
@@ -69,7 +69,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const [name, setName] = useState('')
   const [model, setModel] = useState('gpt-4o')
   const [systemPrompt, setSystemPrompt] = useState('')
-  const [toolsInput, setToolsInput] = useState('')
+  const [toolsInput, setToolsInput] = useState<string[]>([])
   const [status, setStatus] = useState<AgentStatus>('draft')
   const [editorMode, setEditorMode] = useState<EditorMode>('yaml')
   const [copied, setCopied] = useState(false)
@@ -87,7 +87,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     setName(agent.name)
     setModel(agent.model)
     setSystemPrompt(agent.systemPrompt)
-    setToolsInput(toolsToInput(agent.tools))
+    setToolsInput(agent.tools)
     setStatus(agent.status)
   }, [isCreateMode, agent])
 
@@ -101,7 +101,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       name,
       model,
       systemPrompt,
-      toolsInput,
+      toolsInput: toolsInput.join(', '),
       status,
     }
     return computeFormIsDirty(values, agent ?? null)
@@ -116,7 +116,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       name,
       model,
       systemPrompt,
-      toolsInput,
+      toolsInput: toolsInput.join(', '),
       status,
     }
     const generatedYaml = agentToYaml(formToAgentFields(values))
@@ -136,7 +136,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       name,
       model,
       systemPrompt,
-      toolsInput,
+      toolsInput: toolsInput.join(', '),
       status,
     }
     const fields = formToAgentFields(values)
@@ -328,11 +328,11 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                 >
                   Tools
                 </Label>
-                <Input
-                  id="agent-tools"
+                <TagInput
+                  inputId="agent-tools"
                   value={toolsInput}
-                  onChange={(e) => setToolsInput(e.target.value)}
-                  placeholder="search_kb, escalate (comma-separated)"
+                  onChange={setToolsInput}
+                  placeholder="search_kb, escalate..."
                 />
               </div>
 

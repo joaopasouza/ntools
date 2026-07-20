@@ -40,7 +40,8 @@ describe('AgentEditorForm', () => {
     // Campos de texto — associados via Label htmlFor + Input/Textarea id
     expect(screen.getByLabelText('Name')).toHaveValue('Support Bot')
     expect(screen.getByLabelText('System Prompt')).toHaveValue('You help.')
-    expect(screen.getByLabelText('Tools')).toHaveValue('search_kb, escalate')
+    expect(screen.getByRole('button', { name: 'Remove search_kb' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Remove escalate' })).toBeInTheDocument()
 
     // Valores de Select via [data-slot="select-value"] — query específica para evitar
     // ambiguidade com o YAML gerado no painel direito que também contém os mesmos valores
