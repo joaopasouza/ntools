@@ -1,8 +1,14 @@
 import type { Agent } from '@/types/agent'
 
+export const MOCK_AGENT_IDS = {
+  SUPPORT_BOT: '550e8400-e29b-41d4-a716-446655440001',
+  CODE_REVIEWER: '550e8400-e29b-41d4-a716-446655440002',
+  DATA_ANALYST: '550e8400-e29b-41d4-a716-446655440003',
+} as const
+
 export const mockAgents: Agent[] = [
   {
-    id: 'agent-001',
+    id: MOCK_AGENT_IDS.SUPPORT_BOT,
     name: 'Support Bot',
     model: 'gpt-4o',
     status: 'active',
@@ -11,7 +17,7 @@ export const mockAgents: Agent[] = [
     createdAt: '2026-07-01T10:00:00Z',
   },
   {
-    id: 'agent-002',
+    id: MOCK_AGENT_IDS.CODE_REVIEWER,
     name: 'Code Reviewer',
     model: 'claude-3-5-sonnet',
     status: 'draft',
@@ -20,7 +26,7 @@ export const mockAgents: Agent[] = [
     createdAt: '2026-07-10T14:30:00Z',
   },
   {
-    id: 'agent-003',
+    id: MOCK_AGENT_IDS.DATA_ANALYST,
     name: 'Data Analyst',
     model: 'gemini-2.0-flash',
     status: 'inactive',

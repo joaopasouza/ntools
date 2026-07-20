@@ -1,16 +1,15 @@
 'use client'
 // src/components/playground/playground-client.tsx
-// Root client do playground: resolve o agente (URL param ou store), implementa
+// Root client do playground: resolve o agente (prop agentId ou store), implementa
 // handleSend que conecta o hook de streaming ao store, e monta o split-pane.
 //
 // Architecture:
-// - agentId via useSearchParams (Suspense boundary no RSC pai é obrigatório)
+// - agentId via prop (rota /playground/agent/[agentId] passa via params)
 // - Agent resolvido do useAgentStore (persist via localStorage)
 // - handleSend: addMessage(user) → addMessage(agent vazio) → start(response, callbacks)
 // - Painel esquerdo (60%): ChatPanel
 // - Painel direito (40%): TracePanel — TraceStepCard + MetricsPanel (Plan 03)
 import { useRef, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import type { ImperativePanelHandle } from 'react-resizable-panels'
 import { ChevronLeft } from 'lucide-react'
@@ -24,10 +23,7 @@ import { ChatPanel } from './chat-panel'
 import { AgentSelector } from './agent-selector'
 import { TracePanel } from './trace-panel'
 
-export default function PlaygroundClient() {
-  const searchParams = useSearchParams()
-  const agentId = searchParams.get('agentId')
-
+export default function PlaygroundClient({ agentId }: { agentId?: string }) {
   // Resolve o agente do store (persist)
   const agents = useAgentStore((s) => s.agents)
   const _hasHydrated = useAgentStore((s) => s._hasHydrated)
