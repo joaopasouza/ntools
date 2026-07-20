@@ -211,10 +211,24 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
             <span className={isDirty ? 'text-orange-500 ml-1' : 'hidden'}>•</span>
           </h1>
         </div>
-        {/* Publish button: disabled quando !isDirty */}
-        <Button disabled={!isDirty} onClick={handlePublish}>
-          Publish
-        </Button>
+        <div className="flex items-center gap-2">
+          {/* Botão Playground: disponível apenas em modo edição (agente já salvo) */}
+          {!isCreateMode && (
+            <Link
+              href={`/playground?agentId=${agentId}`}
+              className={cn(
+                buttonVariants({ variant: 'outline', size: 'sm' }),
+                'flex items-center gap-1'
+              )}
+            >
+              Playground
+            </Link>
+          )}
+          {/* Publish button: disabled quando !isDirty */}
+          <Button disabled={!isDirty} onClick={handlePublish}>
+            Publish
+          </Button>
+        </div>
       </header>
 
       {/* ── Split pane ──────────────────────────────────────────────────────────

@@ -19,6 +19,7 @@ import { useStreamingSimulation } from '@/hooks/use-streaming-simulation'
 import { mockPlaygroundResponses } from '@/lib/mock/playground-responses'
 import { PlaygroundHeader } from './playground-header'
 import { ChatPanel } from './chat-panel'
+import { AgentSelector } from './agent-selector'
 
 export default function PlaygroundClient() {
   const searchParams = useSearchParams()
@@ -81,8 +82,8 @@ export default function PlaygroundClient() {
       {/* Header fixo: nome do agente + badge de modelo */}
       <PlaygroundHeader agent={agent} />
 
-      {/* Barra de seleção de agente quando não há agentId na URL — Task 3 cria AgentSelector */}
-      {/* AgentSelector renderizado em Task 3 */}
+      {/* Barra de seleção de agente quando não há agentId na URL */}
+      {!agentId && <AgentSelector />}
 
       {/* Split pane horizontal */}
       <PanelGroup
