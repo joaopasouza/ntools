@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tarballs locais
+*.tgz
+
+# cache de pesquisa GSD
+.planning/research/.cache/
