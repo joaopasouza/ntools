@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom'
+import { vi } from 'vitest'
 
 // Mock localStorage para compatibilidade com Zustand persist middleware no jsdom
 const localStorageMock = (() => {
@@ -25,3 +26,5 @@ Object.defineProperty(globalThis, 'localStorage', {
   value: localStorageMock,
   writable: true,
 })
+
+window.HTMLElement.prototype.scrollIntoView = vi.fn()
