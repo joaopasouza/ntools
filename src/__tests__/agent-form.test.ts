@@ -12,7 +12,6 @@ const baseValues: AgentFormValues = {
   name: 'Test Agent',
   model: 'gpt-4o',
   systemPrompt: 'You are helpful.',
-  userPrompt: '',
   toolsInput: '',
   status: 'draft',
 }
@@ -65,18 +64,8 @@ describe('formToAgentFields', () => {
     expect(result.name).toBe('Test Agent')
     expect(result.model).toBe('gpt-4o')
     expect(result.systemPrompt).toBe('You are helpful.')
-    expect(result.userPrompt).toBe('')
     expect(result.tools).toEqual(['search_kb', 'create_ticket'])
     expect(result.status).toBe('draft')
-  })
-
-  it('retorna userPrompt quando fornecido', () => {
-    const values: AgentFormValues = {
-      ...baseValues,
-      userPrompt: 'Responda em português.',
-    }
-    const result = formToAgentFields(values)
-    expect(result.userPrompt).toBe('Responda em português.')
   })
 })
 
@@ -110,15 +99,4 @@ describe('computeFormIsDirty', () => {
     expect(computeFormIsDirty(values, savedAgent)).toBe(true)
   })
 
-  it('modo edição: trata userPrompt ausente no agente salvo como ""', () => {
-    // savedAgent não tem userPrompt — deve ser tratado como ''
-    const values: AgentFormValues = { ...baseValues, userPrompt: '' }
-    expect(computeFormIsDirty(values, savedAgent)).toBe(false)
-  })
-
-  it('modo edição: retorna true quando userPrompt difere do agente salvo', () => {
-    const agentWithPrompt: Agent = { ...savedAgent, userPrompt: 'Responda em inglês.' }
-    const values: AgentFormValues = { ...baseValues, userPrompt: 'Responda em português.' }
-    expect(computeFormIsDirty(values, agentWithPrompt)).toBe(true)
-  })
 })

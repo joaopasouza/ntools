@@ -12,7 +12,6 @@ export interface AgentFormValues {
   name: string
   model: string
   systemPrompt: string
-  userPrompt: string
   toolsInput: string
   status: AgentStatus
 }
@@ -48,12 +47,11 @@ export function toolsToInput(tools: string[]): string {
  */
 export function formToAgentFields(
   values: AgentFormValues
-): Pick<Agent, 'name' | 'model' | 'systemPrompt' | 'userPrompt' | 'tools' | 'status'> {
+): Pick<Agent, 'name' | 'model' | 'systemPrompt' | 'tools' | 'status'> {
   return {
     name: values.name,
     model: values.model,
     systemPrompt: values.systemPrompt,
-    userPrompt: values.userPrompt,
     tools: inputToTools(values.toolsInput),
     status: values.status,
   }
@@ -67,7 +65,6 @@ export function formToAgentFields(
  *
  * Modo edição (savedAgent fornecido):
  *   Compara os campos editáveis do form com os campos do agente salvo via JSON.stringify.
- *   userPrompt ausente no agente salvo é tratado como '' (campo opcional com default vazio).
  */
 export function computeFormIsDirty(
   values: AgentFormValues,
@@ -82,7 +79,6 @@ export function computeFormIsDirty(
     name: savedAgent.name,
     model: savedAgent.model,
     systemPrompt: savedAgent.systemPrompt,
-    userPrompt: savedAgent.userPrompt ?? '',
     tools: savedAgent.tools,
     status: savedAgent.status,
   }

@@ -125,9 +125,7 @@ export function TracePanel({ isCollapsed, onToggleCollapse, agent }: TracePanelP
                 <Field label="Tools" value={agent.tools.join(', ')} mono />
               )}
               <Field label="System Prompt" value={agent.systemPrompt} multiline />
-              {agent.userPrompt && (
-                <Field label="User Prompt" value={agent.userPrompt} multiline />
-              )}
+
             </div>
           )}
         </TabsContent>

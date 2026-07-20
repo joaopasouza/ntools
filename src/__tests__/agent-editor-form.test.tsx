@@ -16,7 +16,7 @@ const testAgent: Agent = {
   name: 'Support Bot',
   model: 'gpt-4o',
   systemPrompt: 'You help.',
-  userPrompt: 'olá',
+
   tools: ['search_kb', 'escalate'],
   status: 'active',
   createdAt: '2026-07-01T10:00:00Z',
@@ -40,7 +40,6 @@ describe('AgentEditorForm', () => {
     // Campos de texto — associados via Label htmlFor + Input/Textarea id
     expect(screen.getByLabelText('Name')).toHaveValue('Support Bot')
     expect(screen.getByLabelText('System Prompt')).toHaveValue('You help.')
-    expect(screen.getByLabelText('User Prompt')).toHaveValue('olá')
     expect(screen.getByLabelText('Tools')).toHaveValue('search_kb, escalate')
 
     // Valores de Select via [data-slot="select-value"] — query específica para evitar

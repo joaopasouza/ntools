@@ -13,7 +13,6 @@ export function createDraftAgent(id: string): Agent {
     model: 'gpt-4o',
     status: 'draft',
     systemPrompt: 'You are a helpful assistant.',
-    userPrompt: '',
     tools: [],
     createdAt: new Date().toISOString(),
   }
@@ -28,6 +27,5 @@ export const DEFAULT_AGENT_YAML = `name: New Agent
 model: gpt-4o
 status: draft
 systemPrompt: You are a helpful assistant.
-userPrompt: ''
 tools: []
 `

@@ -5,7 +5,7 @@
 // Architecture:
 // - Props: { agentId?: string } — undefined = modo criação, string = modo edição
 // - Estado local do formulário em useState (NUNCA Zustand — Anti-Pattern/Pitfall 3)
-// - Painel esquerdo (60%): campos Name, Model, System Prompt, User Prompt, Tools, Status
+// - Painel esquerdo (60%): campos Name, Model, System Prompt, Tools, Status
 // - Painel direito (40%): CodeEditor readOnly com YAML/JSON gerado do formulário em tempo real
 // - Dirty flag via computeFormIsDirty (comparação de campos, não diff de string)
 // - Publish: modo edição → updateAgent; modo criação → addAgent + redirect
@@ -69,7 +69,6 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const [name, setName] = useState('')
   const [model, setModel] = useState('gpt-4o')
   const [systemPrompt, setSystemPrompt] = useState('')
-  const [userPrompt, setUserPrompt] = useState('')
   const [toolsInput, setToolsInput] = useState('')
   const [status, setStatus] = useState<AgentStatus>('draft')
   const [editorMode, setEditorMode] = useState<EditorMode>('yaml')
@@ -87,7 +86,6 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     setName(agent.name)
     setModel(agent.model)
     setSystemPrompt(agent.systemPrompt)
-    setUserPrompt(agent.userPrompt ?? '')
     setToolsInput(toolsToInput(agent.tools))
     setStatus(agent.status)
   }, [isCreateMode, agent])
@@ -102,12 +100,11 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       name,
       model,
       systemPrompt,
-      userPrompt,
       toolsInput,
       status,
     }
     return computeFormIsDirty(values, agent ?? null)
-  }, [name, model, systemPrompt, userPrompt, toolsInput, status, agent])
+  }, [name, model, systemPrompt, toolsInput, status, agent])
 
   // ────────────────────────────────────────────────────────────────────────────
   // Conteúdo do painel direito — YAML/JSON gerado em tempo real (sem debounce)
@@ -118,7 +115,6 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       name,
       model,
       systemPrompt,
-      userPrompt,
       toolsInput,
       status,
     }
@@ -126,7 +122,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     if (editorMode === 'yaml') return generatedYaml
     const jsonResult = convertContent(generatedYaml, 'yaml', 'json')
     return jsonResult.ok ? jsonResult.value : generatedYaml
-  }, [name, model, systemPrompt, userPrompt, toolsInput, status, editorMode])
+  }, [name, model, systemPrompt, toolsInput, status, editorMode])
 
   // ────────────────────────────────────────────────────────────────────────────
   // Publish handler
@@ -139,7 +135,6 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       name,
       model,
       systemPrompt,
-      userPrompt,
       toolsInput,
       status,
     }
@@ -158,7 +153,6 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     name,
     model,
     systemPrompt,
-    userPrompt,
     toolsInput,
     status,
     isCreateMode,
@@ -261,7 +255,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       >
         {/* ── Painel esquerdo — formulário estruturado (60%) ──────────────────
             overflow-y-auto no container interno para scroll quando ultrapassar altura.
-            Campos na ordem obrigatória: Name, Model, System Prompt, User Prompt, Tools, Status.
+            Campos na ordem obrigatória: Name, Model, System Prompt, Tools, Status.
         ─────────────────────────────────────────────────────────────────────── */}
         <Panel defaultSize={60} className="flex flex-col overflow-hidden">
           <div className="flex-1 overflow-y-auto p-4">
@@ -320,23 +314,6 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   onChange={(e) => setSystemPrompt(e.target.value)}
                   placeholder="You are a helpful assistant..."
                   rows={4}
-                />
-              </div>
-
-              {/* User Prompt */}
-              <div className="flex flex-col gap-1">
-                <Label
-                  htmlFor="agent-user-prompt"
-                  className="text-sm font-medium text-foreground"
-                >
-                  User Prompt
-                </Label>
-                <Textarea
-                  id="agent-user-prompt"
-                  value={userPrompt}
-                  onChange={(e) => setUserPrompt(e.target.value)}
-                  placeholder="Optional initial user message..."
-                  rows={3}
                 />
               </div>
 
