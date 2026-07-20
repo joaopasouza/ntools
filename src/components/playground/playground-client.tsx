@@ -7,19 +7,22 @@
 // - agentId via useSearchParams (Suspense boundary no RSC pai é obrigatório)
 // - Agent resolvido do useAgentStore (persist via localStorage)
 // - handleSend: addMessage(user) → addMessage(agent vazio) → start(response, callbacks)
-// - Painel esquerdo (60%): ChatPanel (placeholder em Task 1, wired em Task 2)
-// - Painel direito (40%): placeholder de Trace/Metrics (Plan 03 adiciona TracePanel)
+// - Painel esquerdo (60%): ChatPanel
+// - Painel direito (40%): TracePanel — TraceStepCard + MetricsPanel (Plan 03)
 import { useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import type { ImperativePanelHandle } from 'react-resizable-panels'
+import { ChevronLeft } from 'lucide-react'
 import { useAgentStore } from '@/stores/use-agent-store'
 import { usePlaygroundStore } from '@/stores/use-playground-store'
 import { useStreamingSimulation } from '@/hooks/use-streaming-simulation'
 import { mockPlaygroundResponses } from '@/lib/mock/playground-responses'
+import { Button } from '@/components/ui/button'
 import { PlaygroundHeader } from './playground-header'
 import { ChatPanel } from './chat-panel'
 import { AgentSelector } from './agent-selector'
+import { TracePanel } from './trace-panel'
 
 export default function PlaygroundClient() {
   const searchParams = useSearchParams()
@@ -45,9 +48,18 @@ export default function PlaygroundClient() {
   const [isStreaming, setIsStreaming] = useState(false)
   const { start } = useStreamingSimulation()
 
-  // Refs para o painel de trace (Plan 03 wira o toggle)
+  // Refs e estado para o painel de trace (Pattern 4: ImperativePanelHandle)
   const tracePanelRef = useRef<ImperativePanelHandle>(null)
   const [isTraceCollapsed, setIsTraceCollapsed] = useState(false)
+
+  // Toggle do trace panel via ImperativePanelHandle (RESEARCH Pattern 4)
+  function toggleTrace() {
+    if (isTraceCollapsed) {
+      tracePanelRef.current?.expand()
+    } else {
+      tracePanelRef.current?.collapse()
+    }
+  }
 
   // handleSend: adiciona msg do usuário, msg de agente vazia e inicia streaming
   function handleSend(text: string) {
@@ -79,7 +91,7 @@ export default function PlaygroundClient() {
 
   return (
     <div className="flex h-full flex-col min-h-0">
-      {/* Header fixo: nome do agente + badge de modelo */}
+      {/* Header fixo: nome do agente + badge de modelo + Clear + Back to editor */}
       <PlaygroundHeader agent={agent} />
 
       {/* Barra de seleção de agente quando não há agentId na URL */}
@@ -92,13 +104,26 @@ export default function PlaygroundClient() {
         className="flex-1 min-h-0"
       >
         {/* Painel esquerdo: ChatPanel */}
-        <Panel defaultSize={60} className="flex flex-col overflow-hidden min-h-0">
+        <Panel defaultSize={60} className="relative flex flex-col overflow-hidden min-h-0">
           <ChatPanel
             messages={messages}
             onSend={handleSend}
             isStreaming={isStreaming}
             hasAgent={!!agent}
           />
+          {/* Botão flutuante para expandir o trace quando colapsado */}
+          {isTraceCollapsed && (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-card border border-border shadow-sm z-10"
+              onClick={toggleTrace}
+              title="Expand trace panel"
+              aria-label="Expand trace panel"
+            >
+              <ChevronLeft className="size-4" />
+            </Button>
+          )}
         </Panel>
 
         {/* Handle de redimensionamento */}
@@ -106,7 +131,7 @@ export default function PlaygroundClient() {
           <div className="w-0.5 h-8 rounded-full bg-muted-foreground/30 group-hover:bg-blue-500/50" />
         </PanelResizeHandle>
 
-        {/* Painel direito: placeholder de Trace/Metrics — Plan 03 adiciona TracePanel */}
+        {/* Painel direito: TracePanel (Trace + Metrics tabs) */}
         <Panel
           ref={tracePanelRef}
           defaultSize={40}
@@ -117,20 +142,12 @@ export default function PlaygroundClient() {
           onExpand={() => setIsTraceCollapsed(false)}
           className="flex flex-col overflow-hidden min-h-0"
         >
-          <div className="flex-1 flex items-center justify-center p-4">
-            <p className="text-sm text-muted-foreground text-center">
-              Trace &amp; Metrics (coming in this phase)
-            </p>
-          </div>
+          <TracePanel
+            isCollapsed={isTraceCollapsed}
+            onToggleCollapse={toggleTrace}
+          />
         </Panel>
       </PanelGroup>
     </div>
   )
 }
-
-// Expõe o estado de colapso do trace para Plan 03 via ref/callbacks já wired acima.
-// Plan 03 deve:
-//   1. Importar AgentSelector e renderizá-lo quando !agentId (slot marcado acima)
-//   2. Substituir o placeholder do painel esquerdo por <ChatPanel />
-//   3. Substituir o placeholder do painel direito por <TracePanel />
-//   4. Adicionar Clear + Back-to-editor ao PlaygroundHeader via props
