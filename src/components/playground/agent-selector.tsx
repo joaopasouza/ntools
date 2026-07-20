@@ -20,7 +20,7 @@ export function AgentSelector() {
   return (
     <div className="sticky top-0 z-10 bg-secondary border-b border-border px-4 py-2">
       <Select
-        onValueChange={(id) => router.replace(`/playground?agentId=${id}`)}
+        onValueChange={(id) => router.replace(`/playground/agent/${id}`)}
       >
         <SelectTrigger className="w-full max-w-sm">
           <SelectValue placeholder="Select an agent…" />

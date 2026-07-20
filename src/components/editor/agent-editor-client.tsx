@@ -215,7 +215,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
           {/* Botão Playground: disponível apenas em modo edição (agente já salvo) */}
           {!isCreateMode && (
             <Link
-              href={`/playground?agentId=${agentId}`}
+              href={`/playground/agent/${agentId}`}
               className={cn(
                 buttonVariants({ variant: 'outline', size: 'sm' }),
                 'flex items-center gap-1'
