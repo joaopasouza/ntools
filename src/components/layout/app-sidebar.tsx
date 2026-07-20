@@ -1,6 +1,6 @@
 'use client'
 
-import { BookOpen, Bot, LayoutDashboard, Play, Server } from 'lucide-react'
+import { Bot, LayoutDashboard, Play, Server } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
@@ -19,7 +19,6 @@ const navItems = [
   { label: 'Agent Editor', href: '/agents', icon: Bot },
   { label: 'Playground', href: '/playground', icon: Play },
   { label: 'MCP Servers', href: '/mcp', icon: Server },
-  { label: 'Concierge', href: '/concierge', icon: BookOpen },
 ] as const
 
 export function AppSidebar() {

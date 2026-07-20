@@ -28,14 +28,14 @@ describe('AppSidebar', () => {
     vi.resetAllMocks()
   })
 
-  it('renders all five nav labels', () => {
+  it('renders all four nav labels', () => {
     vi.mocked(usePathname).mockReturnValue('/')
     renderSidebar()
     expect(screen.getByText('Dashboard')).toBeInTheDocument()
     expect(screen.getByText('Agent Editor')).toBeInTheDocument()
     expect(screen.getByText('Playground')).toBeInTheDocument()
     expect(screen.getByText('MCP Servers')).toBeInTheDocument()
-    expect(screen.getByText('Concierge')).toBeInTheDocument()
+    expect(screen.queryByText('Concierge')).not.toBeInTheDocument()
   })
 
   it('marks Dashboard active (aria-current="page") when pathname is "/" and no other item is active', () => {
