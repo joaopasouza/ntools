@@ -2,56 +2,70 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 1 context gathered
-last_updated: "2026-07-17T20:33:14.102Z"
-last_activity: 2026-07-17 — Roadmap created (5 phases, 24 requirements mapped)
+status: "Phase 02.2 shipped — PR #1"
+stopped_at: Phase 02.2 complete — UAT 5/5 passou, ready to plan Phase 3 (Playground)
+last_updated: "2026-07-20T01:25:17.139Z"
+last_activity: 2026-07-19
 progress:
-  total_phases: 5
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  total_phases: 7
+  completed_phases: 4
+  total_plans: 12
+  completed_plans: 12
+  percent: 57
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-07-17)
+See: .planning/PROJECT.md (updated 2026-07-19)
 
 **Core value:** Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP conectadas) em uma única sessão, sem sair da plataforma.
-**Current focus:** Phase 1 — Foundation
+**Current focus:** Phase 3 — playground
 
 ## Current Position
 
-Phase: 1 of 5 (Foundation)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-07-17 — Roadmap created (5 phases, 24 requirements mapped)
+Phase: 3
+Plan: Not started
+Status: Phase 02.2 shipped — PR #1
+Last activity: 2026-07-19
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [██░░░░░░░░] 20% (1/5 phases)
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 0
-- Average duration: —
-- Total execution time: —
+- Total plans completed: 9
+- Average duration: ~23min/plan
+- Total execution time: ~93min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-foundation | 4 | ~93min | ~23min |
+| 01 | 4 | - | - |
+| 02.2 | 1 | - | - |
 
 **Recent Trend:**
 
-- Last 5 plans: —
-- Trend: —
+- Last 5 plans: P01=75min, P02=8min, P03=6min, P04=3min
+- Trend: Acelerando (scaffold foi o mais lento; planos subsequentes ~5x mais rápidos)
 
 *Updated after each plan completion*
+| Phase 01-foundation P01 | 75min | 2 tasks | 34 files |
+| Phase 01-foundation P02 | 8min | 2 tasks | 9 files |
+| Phase 01-foundation P03 | 6min | 2 tasks | 9 files |
+| Phase 01-foundation P04 | 3min | 2 tasks | 7 files |
+| Phase 02-agent-editor P01 | 9min | 3 tasks | 10 files |
+| Phase 02-agent-editor P02 | 15 | 3 tasks | 6 files |
+| Phase 02-agent-editor P04 | 8min | 2 tasks | 4 files |
+| Phase 02-agent-editor P03 | 3 | 2 tasks | 2 files |
+| Phase 02.1 P01 | 5min | 2 tasks | 10 files |
+| Phase 02.1 P02 | 8min | 2 tasks | 2 files |
+| Phase 02.1 P03 | 5min | 2 tasks | 4 files |
+| Phase 02.2-agent-list-ux P01 | 5min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -65,6 +79,33 @@ Recent decisions affecting current work:
 - Dark mode: next-themes forcedTheme="dark" + suppressHydrationWarning on html element to prevent FOUC
 - Mock data: lib/mock/ as single source of truth seeded via MockDataBootstrap client component in dashboard layout
 - State shape: three focused Zustand stores (useAgentStore, usePlaygroundStore, useMcpStore) — never one giant store
+- [Phase ?]: shadcn v4 CLI: base-nova preset replaces new-york style; zinc baseColor for UI-SPEC palette
+- [Phase ?]: Vitest passWithNoTests:true for empty-suite green exit (pre-test-file phase)
+- [Phase ?]: biome overrides for shadcn ui/ dir: noDocumentCookie off (sidebar cookie persistence intentional)
+- [Phase 01-02]: Store files sem "use client" — módulo, não componente; adicionar só em componentes consumidores
+- [Phase 01-02]: Mock localStorage em setup.ts global para Zustand persist no jsdom (setItem chamado imediatamente em setState)
+- [Phase 01-02]: Persist name verificado via localStorage.getItem em vez de .persist.name interno (API Zustand v5 não expõe esse campo)
+- [Phase 01-03]: SidebarMenuButton usa render prop (@base-ui/react) em vez de asChild (Radix) — shadcn v4 migrou internamente
+- [Phase 01-03]: collapsible="none" no Sidebar para protótipos sem comportamento de colapso (deferred v2)
+- [Phase 01-03]: @testing-library/dom instalado explicitamente — peer dep ausente por --legacy-peer-deps
+- [Phase 01-04]: AgentCard usa h2 direto para nome — role='heading' nos testes sem mock adicional (não CardTitle que é div)
+- [Phase 01-04]: MockDataBootstrap com guard agents.length === 0 — preserva estado Zustand persist no reload
+- [Phase 01-04]: src/app/page.tsx deletado — Next.js App Router não tolera dois page.tsx para a mesma rota (/)
+- [Phase ?]: react-resizable-panels e js-yaml com pins exatos (sem ^) para prevenir resolução acidental para v4/v5 com breaking changes
+- [Phase ?]: computeIsDirtyFromAgent helper em dirty-flag.ts para satisfazer key_links contract (agentToYaml import) e reduzir boilerplate em componentes
+- [Phase ?]: AgentCard Edit link usa Button render prop (Base UI, shadcn v4)
+- [Phase 02.1-01]: shadcn base-nova: Textarea/Select/Label usam Base UI primitives (não Radix) — Select Root usa onValueChange
+- [Phase 02.1-01]: CodeEditor readOnly: editable={!readOnly} + onChange={readOnly ? undefined : onChange} (sem noop silencioso)
+- [Phase 02.1-01]: Agent.userPrompt?: string opcional; agentToYaml serializa via spread automaticamente sem modificação
+- [Phase 02.1-01]: agent-form.ts módulo puro sem "use client"; computeFormIsDirty modo criação = name.trim().length > 0
+- [Phase 02.1-02]: AgentEditorClient: formulário estruturado (6 campos) substitui editor YAML livre; YAML derivado do form em tempo real (sem debounce)
+- [Phase 02.1-02]: Base UI SelectValue fallback: serializeValue(value) exibe valor como string quando items não montados (popup fechado)
+- [Phase 02.1-02]: screen.getByText ambíguo quando texto aparece em Select E YAML gerado — usar [data-slot=select-value] para asserção específica
+- [Phase 02.1-03]: agentId?: string no wrapper dynamic — undefined aciona modo criação no AgentEditorClient
+- [Phase 02.1-03]: New Agent navega para /agents/new sem criar draft no store — elimina agentes fantasma
+- [Phase 02.1-03]: Rota /agents/new como Server Component estático sem params — Next.js prioriza estática sobre [id]
+- [Phase ?]: PopoverTrigger usa buttonVariants() diretamente (Base UI não tem asChild — padrão Radix)
+- [Phase ?]: 02.2-01: getAvatarColor usa hash djb2 determinístico; filterAgents é interseção query AND statuses
 
 ### Pending Todos
 
@@ -83,6 +124,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-17T20:33:14.071Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-foundation/01-CONTEXT.md
+Last session: 2026-07-19
+Stopped at: Phase 02.2 complete — UAT 5/5 passou, ready to plan Phase 3 (Playground)
+Resume file: None

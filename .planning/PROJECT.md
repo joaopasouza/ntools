@@ -12,13 +12,18 @@ Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP 
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Dashboard principal com visão geral dos agentes criados — Phase 1 (SHELL-01)
+- ✓ Navegação persistente entre áreas com active-state — Phase 1 (SHELL-02)
+- ✓ Dark mode sem FOUC como padrão — Phase 1 (SHELL-03)
+- ✓ Estado de agentes compartilhado (Zustand persist) sobrevive à navegação — Phase 1
+- ✓ Editor de agente: formulário estruturado com YAML/JSON gerado em tempo real (painel direito somente-leitura) — Phase 2.1 (EDITOR-FORM-01/02/03/04/05)
+- ✓ Publicar/salvar agente criado no editor — Phase 2 (EDITOR-04/05/06)
+- ✓ Criar novo agente via /agents/new — Phase 2.1 (EDITOR-FORM-05)
+- ✓ Lista de agentes com avatar visual, busca por nome e filtro por status — Phase 2.2 (AGENT-LIST-01/02/03)
 
 ### Active
 
-- [ ] Dashboard principal com visão geral dos agentes criados
-- [ ] Editor de agente: YAML/JSON com preview ao vivo (nome, modelo, system prompt, ferramentas)
-- [ ] Publicar/salvar agente criado no editor
+- [ ] Listagem de servidores MCP disponíveis (catálogo)
 - [ ] Listagem de servidores MCP disponíveis (catálogo)
 - [ ] Adicionar servidor MCP customizado (URL/comando)
 - [ ] Inspecionar ferramentas (tools/prompts) de um servidor MCP
@@ -54,10 +59,15 @@ Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP 
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Editor YAML/JSON + preview ao vivo | Dev técnico prefere controle direto sobre o config em vez de wizard | — Pending |
+| Formulário estruturado substitui editor YAML livre | YAML direto é difícil de validar; form + YAML gerado preserva controle com UX mais segura | Adotado — Phase 2.1 |
+| Avatar determinístico via djb2 hash | Identidade visual consistente entre sessões sem banco de dados; 8-cor paleta garante legibilidade | Adotado — Phase 2.2 |
+| Card de agente como Link navegável | Todo o card clicável reduz zona de precisão exigida; Edit link redundante removido | Adotado — Phase 2.2 |
 | Playground com trace lateral | Debug de tool calls é crítico para devs — não basta só ver a resposta | — Pending |
-| Next.js App Router | Padrão moderno, roteamento por pastas facilita separação das 4 áreas | — Pending |
-| Dados mockados | Foco em UX/fluxo antes de backend — evita complexidade prematura | — Pending |
+| Next.js App Router | Padrão moderno, roteamento por pastas facilita separação das 4 áreas | Adotado — Phase 1 |
+| Dados mockados | Foco em UX/fluxo antes de backend — evita complexidade prematura | Adotado — Phase 1 |
+| shadcn/ui v4 `base-nova` | CLI v4 removeu estilo `new-york`; `base-nova` preserva a intenção visual | Adotado — Phase 1 |
+| `next/link` em vez de `<a>` no sidebar | `<a>` causa full-page reload; `<Link>` mantém SPA sem FOUC | Adotado — Phase 1 |
+| Zustand persist com `ntools-agent-store` | Estado de agentes sobrevive a navegação e reload sem infraestrutura de server | Adotado — Phase 1 |
 
 ## Evolution
 
@@ -77,4 +87,4 @@ Este documento evolui a cada transição de fase e milestone.
 4. Atualizar Context com estado atual
 
 ---
-*Last updated: 2026-07-17 after initialization*
+*Last updated: 2026-07-19 after Phase 2.2 (Agent List UX)*

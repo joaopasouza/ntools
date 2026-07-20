@@ -7,18 +7,26 @@
 
 ### Shell
 
-- [ ] **SHELL-01**: Dev vê dashboard com lista de agentes criados (cards com nome, modelo, status)
-- [ ] **SHELL-02**: Dev navega entre as 4 áreas da plataforma via sidebar persistente com estado ativo
-- [ ] **SHELL-03**: UI carrega em dark mode sem flash de tela branca (sem FOUC)
+- [x] **SHELL-01**: Dev vê dashboard com lista de agentes criados (cards com nome, modelo, status)
+- [x] **SHELL-02**: Dev navega entre as 4 áreas da plataforma via sidebar persistente com estado ativo
+- [x] **SHELL-03**: UI carrega em dark mode sem flash de tela branca (sem FOUC)
 
 ### Editor
 
-- [ ] **EDITOR-01**: Dev edita configuração do agente em editor YAML com syntax highlighting e número de linha
-- [ ] **EDITOR-02**: Dev vê feedback inline quando o YAML é inválido (banner de erro, não falha silenciosa)
-- [ ] **EDITOR-03**: Dev vê preview ao vivo do agente (nome, modelo, trecho do system prompt, contagem de ferramentas) atualizado a cada keystroke válido
-- [ ] **EDITOR-04**: Dev alterna entre modo YAML e JSON com conversão round-trip
-- [ ] **EDITOR-05**: Dev salva/publica agente (muda status para Active, persiste no store)
-- [ ] **EDITOR-06**: Dev vê indicador de alterações não salvas (dirty flag)
+- [x] **EDITOR-01**: Dev edita configuração do agente em editor YAML com syntax highlighting e número de linha
+- [x] **EDITOR-02**: Dev vê feedback inline quando o YAML é inválido (banner de erro, não falha silenciosa)
+- [x] **EDITOR-03**: Dev vê preview ao vivo do agente (nome, modelo, trecho do system prompt, contagem de ferramentas) atualizado a cada keystroke válido
+- [x] **EDITOR-04**: Dev alterna entre modo YAML e JSON com conversão round-trip
+- [x] **EDITOR-05**: Dev salva/publica agente (muda status para Active, persiste no store)
+- [x] **EDITOR-06**: Dev vê indicador de alterações não salvas (dirty flag)
+
+### Editor Form Redesign (Phase 2.1)
+
+- [x] **EDITOR-FORM-01**: Dev preenche Name, Model, System Prompt, User Prompt, Tools e Status via campos de formulário estruturado no painel esquerdo
+- [x] **EDITOR-FORM-02**: O painel direito exibe YAML/JSON gerado automaticamente dos valores do formulário, atualizado em tempo real
+- [x] **EDITOR-FORM-03**: O painel direito é somente leitura — o dev não pode editar o código diretamente
+- [x] **EDITOR-FORM-04**: O toggle YAML↔JSON no painel direito converte o conteúdo sem perda de dados
+- [x] **EDITOR-FORM-05**: A tela funciona para criação de novo agente e para edição de agente existente (campos pré-preenchidos)
 
 ### Playground
 
@@ -84,15 +92,20 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SHELL-01 | Phase 1 | Pending |
-| SHELL-02 | Phase 1 | Pending |
-| SHELL-03 | Phase 1 | Pending |
-| EDITOR-01 | Phase 2 | Pending |
-| EDITOR-02 | Phase 2 | Pending |
-| EDITOR-03 | Phase 2 | Pending |
-| EDITOR-04 | Phase 2 | Pending |
-| EDITOR-05 | Phase 2 | Pending |
-| EDITOR-06 | Phase 2 | Pending |
+| SHELL-01 | Phase 1 | Complete |
+| SHELL-02 | Phase 1 | Complete |
+| SHELL-03 | Phase 1 | Complete |
+| EDITOR-01 | Phase 2 | Complete |
+| EDITOR-02 | Phase 2 | Complete |
+| EDITOR-03 | Phase 2 | Complete |
+| EDITOR-04 | Phase 2 | Complete |
+| EDITOR-05 | Phase 2 | Complete |
+| EDITOR-06 | Phase 2 | Complete |
+| EDITOR-FORM-01 | Phase 2.1 | Complete |
+| EDITOR-FORM-02 | Phase 2.1 | Complete |
+| EDITOR-FORM-03 | Phase 2.1 | Complete |
+| EDITOR-FORM-04 | Phase 2.1 | Complete |
+| EDITOR-FORM-05 | Phase 2.1 | Complete |
 | PLAY-01 | Phase 3 | Pending |
 | PLAY-02 | Phase 3 | Pending |
 | PLAY-03 | Phase 3 | Pending |
@@ -110,6 +123,7 @@
 | TMPL-04 | Phase 5 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 24 total
 - Mapped to phases: 24
 - Unmapped: 0 ✓
