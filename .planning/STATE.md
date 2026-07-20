@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: "Phase 02.2 shipped — PR #1"
-stopped_at: Phase 3 UI-SPEC aprovado
-last_updated: "2026-07-20T02:32:25.635Z"
-last_activity: 2026-07-19
+status: executing
+stopped_at: Phase 03 Plan 01 complete
+last_updated: "2026-07-20T12:27:13Z"
+last_activity: 2026-07-20 -- Phase 03-01 completed (usePlaygroundStore + useStreamingSimulation + mock pool)
 progress:
   total_phases: 7
   completed_phases: 4
-  total_plans: 12
-  completed_plans: 12
-  percent: 57
+  total_plans: 15
+  completed_plans: 13
+  percent: 60
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-19)
 
 **Core value:** Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP conectadas) em uma única sessão, sem sair da plataforma.
-**Current focus:** Phase 3 — playground
+**Current focus:** Phase 03 — playground
 
 ## Current Position
 
-Phase: 3
-Plan: Not started
-Status: Phase 02.2 shipped — PR #1
-Last activity: 2026-07-19
+Phase: 03 (playground) — EXECUTING
+Plan: 2 of 3
+Status: Executing Phase 03 (Plan 01 completo)
+Last activity: 2026-07-20 -- Phase 03-01 completed
 
-Progress: [██░░░░░░░░] 20% (1/5 phases)
+Progress: [██░░░░░░░░] 20% (1/5 phases — 03-01 done, 03-02 next)
 
 ## Performance Metrics
 
@@ -66,6 +66,7 @@ Progress: [██░░░░░░░░] 20% (1/5 phases)
 | Phase 02.1 P02 | 8min | 2 tasks | 2 files |
 | Phase 02.1 P03 | 5min | 2 tasks | 4 files |
 | Phase 02.2-agent-list-ux P01 | 5min | 2 tasks | 8 files |
+| Phase 03-playground P01 | 11min | 3 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -106,6 +107,11 @@ Recent decisions affecting current work:
 - [Phase 02.1-03]: Rota /agents/new como Server Component estático sem params — Next.js prioriza estática sobre [id]
 - [Phase ?]: PopoverTrigger usa buttonVariants() diretamente (Base UI não tem asChild — padrão Radix)
 - [Phase ?]: 02.2-01: getAvatarColor usa hash djb2 determinístico; filterAgents é interseção query AND statuses
+- [Phase 03-01]: usePlaygroundStore sem persist — playground state reseta no reload por design
+- [Phase 03-01]: charIndex como let em closure de setInterval (não useState) — evita stale closure; useRef para intervalRef
+- [Phase 03-01]: onStepReveal recebe MockTraceStep (sem id); Plan 02 adiciona crypto.randomUUID() ao chamar store.revealStep()
+- [Phase 03-01]: Tabs base-nova usa data-active (não data-state=active do Radix) — testes devem usar seletor data-active
+- [Phase 03-01]: AlertDialogCancel usa render={<Button />} (Base UI pattern), não asChild
 
 ### Pending Todos
 
@@ -124,6 +130,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-20T02:32:25.582Z
-Stopped at: Phase 3 UI-SPEC aprovado
-Resume file: .planning/phases/03-playground/03-UI-SPEC.md
+Last session: 2026-07-20T12:27:13Z
+Stopped at: Phase 03 Plan 01 complete
+Resume file: .planning/phases/03-playground/03-02-PLAN.md

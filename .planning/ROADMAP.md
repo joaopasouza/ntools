@@ -131,7 +131,7 @@ Plans:
 **Plans**: 3 plans
 Plans:
 
-- [ ] 03-01-PLAN.md — Streaming engine: usePlaygroundStore, useStreamingSimulation hook, mock response pool + Wave 0 test stubs (PLAY-01/02/04/06)
+- [x] 03-01-PLAN.md — Streaming engine: usePlaygroundStore, useStreamingSimulation hook, mock response pool + Wave 0 test stubs (PLAY-01/02/04/06)
 - [ ] 03-02-PLAN.md — Chat vertical slice: Suspense page, PlaygroundClient split-pane, header, agent selector, streaming chat UI + editor Playground entry (PLAY-01/02/06)
 - [ ] 03-03-PLAN.md — Trace + Metrics slice: collapsible trace cards, metrics panel, tabbed/collapsible trace panel, Clear conversation dialog (PLAY-03/04/05/06)
 
