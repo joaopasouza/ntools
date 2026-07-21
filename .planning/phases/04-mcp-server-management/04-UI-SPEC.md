@@ -42,7 +42,7 @@ Declared values (must be multiples of 4):
 | 3xl | 64px | Not used in this phase |
 
 Exceptions:
-- Header height: 56px (`h-14`) — matches existing topbar/playground-header pattern (not on 8-point scale but preserves cross-phase consistency)
+- Header height: 56px (`h-14`) — inherited from the platform header height constant shared across topbar and playground-header. Not available for new spacing decisions in this phase; do not repurpose this value.
 - Minimum touch targets: 44px (applied automatically by button size variants)
 
 ---
@@ -54,7 +54,9 @@ Exceptions:
 | Display (page title) | 24px (`text-2xl`) | 600 (`font-semibold`) | 1.2 | "MCP Servers" page heading, matches agents-list H1 |
 | Heading (card/section) | 18px (`text-lg`) | 600 (`font-semibold`) | 1.2 | Server name in card, section headings in detail page |
 | Body | 14px (`text-sm`) | 400 (default) | 1.5 | Server description excerpt, tool descriptions, agent names in connected list |
-| Label / Badge | 12px (`text-xs`) | 500 (`font-medium`) | 1.4 | Status badges, model badges, tool parameter tags, endpoint display |
+| Label / Badge | 12px (`text-xs`) | 400 (default) | 1.4 | Status badges, model badges, tool parameter tags, endpoint display — readability at 12px maintained by background color contrast, not weight bump |
+
+Two weights only: 400 (Body and Label/Badge) and 600 (Display and Heading). Weight 500 is not used in this phase.
 
 Font stack: `font-sans` (Geist Sans) for all text. `font-mono` (Geist Mono) for endpoint/command display in server detail header.
 
@@ -102,11 +104,11 @@ Muted foreground (`#9ca3af` / `--muted-foreground`): tool count metadata on card
 | Dialog title (Add Server) | `Add MCP Server` |
 | Dialog description (Add Server) | `Register a new MCP server. It will start in Connecting status while tools are discovered.` |
 | Dialog submit (Add Server) | `Add Server` |
-| Dialog cancel (Add Server) | `Cancel` |
+| Dialog cancel (Add Server) | `Discard` |
 | Dialog title (Connect to Agent) | `Connect to Agent` |
 | Dialog description (Connect to Agent) | `Select an agent to connect this server to.` |
 | Dialog submit (Connect to Agent) | `Connect` |
-| Dialog cancel (Connect to Agent) | `Cancel` |
+| Dialog cancel (Connect to Agent) | `Discard` |
 | Form validation: Name empty | `Server name is required` |
 | Form validation: Endpoint empty | `Endpoint or command is required` |
 | Toast success (Add Server) | `Server added and connecting` |
@@ -151,6 +153,7 @@ Destructive actions: None in Phase 4. No delete server, no disconnect — those 
 
 ### Pattern 1: MCP Server Catalog (/mcp)
 
+- Primary focal point: the status badge grid communicates system health at a glance; secondary anchor: the `+ Add Server` CTA in the page header.
 - Layout: `px-8 py-8` container. Matches `/agents` page layout exactly.
 - Page header: `flex items-center justify-between mb-8` — title `"MCP Servers"` left, `"+ Add Server"` primary Button right.
 - Search toolbar (shown when servers exist): `flex items-center gap-3 mb-6` — Input `placeholder="Search servers..."` max-w-xs.
@@ -176,7 +179,7 @@ Destructive actions: None in Phase 4. No delete server, no disconnect — those 
   2. Endpoint / Command — `Input` with `Label`, required, full width, `placeholder="https://... or /path/to/server"`
   3. Description — `Textarea` with `Label`, optional, rows 3
   4. Type — `Select` with `Label`, options: `HTTP` (value `http`) and `STDIO` (value `stdio`), default `http`
-- Footer: `DialogFooter` with `Cancel` (outline/ghost variant) left, `Add Server` (default primary variant) right.
+- Footer: `DialogFooter` with `Discard` (outline/ghost variant) left, `Add Server` (default primary variant) right.
 - On submit: add to MCP store with status `"connecting"` and `tools: []`, close dialog, fire `toast.success("Server added and connecting")`.
 - Validation: inline error message below field using `text-xs text-destructive` — no toast for validation errors.
 
@@ -194,7 +197,7 @@ Destructive actions: None in Phase 4. No delete server, no disconnect — those 
 
 - Use shadcn `Table` (`Table`, `TableHeader`, `TableRow`, `TableHead`, `TableBody`, `TableCell`).
 - Columns: `Name` (40%), `Description` (50%), `▶` expand toggle (10%).
-- Each row has a `ChevronDown` icon button (right-aligned). Click toggles `isOpen` via local `useState` (never Zustand — matches TraceStepCard pattern).
+- Each row has a `ChevronDown` icon button (right-aligned) with `aria-label="Expand {toolName} parameters"`. Click toggles `isOpen` via local `useState` (never Zustand — matches TraceStepCard pattern).
 - Expanded sub-row: a `TableRow` with `colSpan={3}` containing a nested parameter list.
 - Parameter list: `<ul>` of `<li>` items — each shows `name: type` in `font-mono text-xs` + required badge (`bg-orange-500/15 text-orange-500` if required).
 - ChevronDown: `transition-transform duration-150` + `rotate-180` when open (matches TraceStepCard pattern).
@@ -206,7 +209,7 @@ Destructive actions: None in Phase 4. No delete server, no disconnect — those 
 - Modal: shadcn `Dialog` — `DialogContent` with `max-w-sm`.
 - Content: `ScrollArea` wrapping a list of agent items — each item is a `button` with agent avatar (AvatarSquare size-7) + agent name + status badge, selected state with `bg-secondary ring-1 ring-primary` highlight.
 - Single-select: selected agentId in local `useState`, one item highlighted at a time.
-- Footer: `DialogFooter` — `Cancel` (ghost) + `Connect` (default, disabled until selection made).
+- Footer: `DialogFooter` — `Discard` (ghost) + `Connect` (default, disabled until selection made).
 - On submit: add agentId to `server.connectedAgents[]` in MCP store, close dialog, fire `toast.success("Server connected to {agentName}")`.
 - Already-connected agents: rendered with a check icon and dimmed — `opacity-50 cursor-not-allowed` — with tooltip `"Already connected"`.
 
