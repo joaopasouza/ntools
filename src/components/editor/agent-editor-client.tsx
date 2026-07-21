@@ -145,11 +145,16 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       toolsInput: toolsInput.join(', '),
       status,
     }
-    const generatedYaml = agentToYaml(formToAgentFields(values))
+    const fields = formToAgentFields(values)
+    const extended: Record<string, unknown> = { ...fields }
+    if (connectedServers.length > 0) {
+      extended.mcp = connectedServers.map((s) => s.name)
+    }
+    const generatedYaml = agentToYaml(extended)
     if (editorMode === 'yaml') return generatedYaml
     const jsonResult = convertContent(generatedYaml, 'yaml', 'json')
     return jsonResult.ok ? jsonResult.value : generatedYaml
-  }, [name, model, systemPrompt, toolsInput, status, editorMode])
+  }, [name, model, systemPrompt, toolsInput, status, editorMode, connectedServers])
 
   // ────────────────────────────────────────────────────────────────────────────
   // Publish handler

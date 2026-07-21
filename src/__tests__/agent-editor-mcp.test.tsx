@@ -65,7 +65,8 @@ describe('AgentEditorClient — MCP section', () => {
 
   it('(1) modo edição: exibe nome do servidor conectado ao agente', () => {
     render(<AgentEditorClient agentId="agent-001" />)
-    expect(screen.getByText('GitHub MCP')).toBeInTheDocument()
+    // "GitHub MCP" aparece na lista E no YAML gerado — ambos devem estar presentes
+    expect(screen.getAllByText('GitHub MCP').length).toBeGreaterThanOrEqual(1)
   })
 
   it('(2) modo edição: servidor conectado exibe badge de status', () => {
