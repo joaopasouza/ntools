@@ -189,5 +189,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2.1. Editor Form Redesign | 3/3 | Complete   | 2026-07-19 |
 | 2.2. Agent List UX | 1/1 | Complete    | 2026-07-19 |
 | 3. Playground | 3/3 | Complete   | 2026-07-20 |
-| 4. MCP Server Management | 1/4 | Executing | - |
+| 4. MCP Server Management | 1/4 | In Progress|  |
 | 5. Concierge Templates | 0/TBD | Not started | - |
