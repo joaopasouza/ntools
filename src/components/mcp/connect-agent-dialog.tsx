@@ -73,6 +73,11 @@ export function ConnectAgentDialog({ serverId, connectedAgents }: ConnectAgentDi
 
         {/* Lista de agentes com scroll — conectados ficam dimmed e disabled */}
         <ScrollArea className="max-h-64">
+          {agents.length === 0 ? (
+            <p className="px-3 py-4 text-sm text-muted-foreground text-center">
+              No agents available. Create an agent first.
+            </p>
+          ) : (
           <div className="flex flex-col gap-1 py-1">
             {agents.map((agent) => {
               const isConnected = connectedAgents.includes(agent.id)
@@ -109,6 +114,7 @@ export function ConnectAgentDialog({ serverId, connectedAgents }: ConnectAgentDi
               )
             })}
           </div>
+          )}
         </ScrollArea>
 
         <DialogFooter>
