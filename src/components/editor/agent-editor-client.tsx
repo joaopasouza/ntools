@@ -63,13 +63,18 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   // Seletor retorna referência estável (o próprio array do store); filtragem em useMemo
   // para evitar re-render infinito (Zustand v5 usa Object.is — filter sempre cria novo array).
   const mcpServers = useMcpStore((s) => s.servers)
+  const connectAgentToServer = useMcpStore((s) => s.connectAgentToServer)
   const disconnectAgentFromServer = useMcpStore((s) => s.disconnectAgentFromServer)
+
+  // Servidores pendentes em create mode — conectados ao agente após addAgent
+  const [pendingServerIds, setPendingServerIds] = useState<string[]>([])
+
   const connectedServers = useMemo(
     () =>
       isCreateMode
-        ? []
+        ? mcpServers.filter((s) => pendingServerIds.includes(s.id))
         : mcpServers.filter((server) => server.connectedAgents.includes(agentId!)),
-    [isCreateMode, mcpServers, agentId]
+    [isCreateMode, mcpServers, agentId, pendingServerIds]
   )
   const connectedServerIds = useMemo(
     () => connectedServers.map((s) => s.id),
@@ -168,6 +173,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     } else {
       const newId = crypto.randomUUID()
       addAgent({ id: newId, ...fields, createdAt: new Date().toISOString() })
+      pendingServerIds.forEach((sId) => connectAgentToServer(sId, newId))
       toast.success('Agent created successfully')
       router.replace(`/agents/edit?id=${newId}`)
     }
@@ -182,6 +188,8 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     updateAgent,
     addAgent,
     router,
+    pendingServerIds,
+    connectAgentToServer,
   ])
 
   const handleCopy = useCallback(() => {
@@ -390,12 +398,16 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   <h2 className="text-sm font-semibold text-foreground">
                     Connected MCP Servers
                   </h2>
-                  {!isCreateMode && (
-                    <ConnectServerDialog
-                      agentId={agentId!}
-                      connectedServerIds={connectedServerIds}
-                    />
-                  )}
+                  <ConnectServerDialog
+                    connectedServerIds={connectedServerIds}
+                    onConnect={(serverId) => {
+                      if (isCreateMode) {
+                        setPendingServerIds((prev) => [...prev, serverId])
+                      } else {
+                        connectAgentToServer(serverId, agentId!)
+                      }
+                    }}
+                  />
                 </div>
                 {connectedServers.length === 0 ? (
                   <p className="text-xs text-muted-foreground">
@@ -420,7 +432,13 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                           variant="ghost"
                           size="sm"
                           aria-label={`Disconnect ${server.name}`}
-                          onClick={() => disconnectAgentFromServer(server.id, agentId!)}
+                          onClick={() => {
+                            if (isCreateMode) {
+                              setPendingServerIds((prev) => prev.filter((id) => id !== server.id))
+                            } else {
+                              disconnectAgentFromServer(server.id, agentId!)
+                            }
+                          }}
                         >
                           <Trash2 size={14} aria-hidden />
                         </Button>

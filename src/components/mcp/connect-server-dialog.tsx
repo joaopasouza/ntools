@@ -25,13 +25,12 @@ import { useMcpStore } from '@/stores/use-mcp-store'
 import { McpStatusBadge } from '@/components/mcp/mcp-status-badge'
 
 interface ConnectServerDialogProps {
-  agentId: string
   connectedServerIds: string[]
+  onConnect: (serverId: string, serverName: string) => void
 }
 
-export function ConnectServerDialog({ agentId, connectedServerIds }: ConnectServerDialogProps) {
+export function ConnectServerDialog({ connectedServerIds, onConnect }: ConnectServerDialogProps) {
   const servers = useMcpStore((s) => s.servers)
-  const connectAgentToServer = useMcpStore((s) => s.connectAgentToServer)
 
   const [open, setOpen] = useState(false)
   const [selectedServerId, setSelectedServerId] = useState<string | null>(null)
@@ -41,7 +40,7 @@ export function ConnectServerDialog({ agentId, connectedServerIds }: ConnectServ
     const server = servers.find((s) => s.id === selectedServerId)
     if (!server) return
 
-    connectAgentToServer(selectedServerId, agentId)
+    onConnect(selectedServerId, server.name)
     setOpen(false)
     setSelectedServerId(null)
     toast.success(`Agent connected to ${server.name}`)

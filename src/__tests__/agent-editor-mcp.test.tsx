@@ -101,9 +101,9 @@ describe('AgentEditorClient — MCP section', () => {
     expect(screen.getByRole('button', { name: 'Connect Server' })).toBeInTheDocument()
   })
 
-  it('(7) modo criação: NÃO exibe botão "Connect Server"', () => {
+  it('(7) modo criação: exibe botão "Connect Server"', () => {
     render(<AgentEditorClient />)
-    expect(screen.queryByRole('button', { name: 'Connect Server' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Connect Server' })).toBeInTheDocument()
   })
 
   it('(8) modo edição com server conectado: exibe botão Disconnect para o server', () => {

@@ -4,7 +4,6 @@ import { ConnectServerDialog } from '@/components/mcp/connect-server-dialog'
 import { useMcpStore } from '@/stores/use-mcp-store'
 import type { McpServer } from '@/types/mcp'
 
-// Mock sonner para capturar toast.success
 vi.mock('sonner', () => ({
   toast: {
     success: vi.fn(),
@@ -44,19 +43,19 @@ describe('ConnectServerDialog', () => {
   }
 
   it('renderiza o botão trigger "Connect Server"', () => {
-    render(<ConnectServerDialog agentId="agent-001" connectedServerIds={[]} />)
+    render(<ConnectServerDialog connectedServerIds={[]} onConnect={vi.fn()} />)
     expect(screen.getByRole('button', { name: 'Connect Server' })).toBeInTheDocument()
   })
 
   it('ao abrir, lista todos os servers do useMcpStore', () => {
-    render(<ConnectServerDialog agentId="agent-001" connectedServerIds={[]} />)
+    render(<ConnectServerDialog connectedServerIds={[]} onConnect={vi.fn()} />)
     openDialog()
     expect(screen.getByText('GitHub MCP')).toBeInTheDocument()
     expect(screen.getByText('Slack MCP')).toBeInTheDocument()
   })
 
   it('server já conectado aparece com opacity-50 e disabled', () => {
-    render(<ConnectServerDialog agentId="agent-001" connectedServerIds={['server-001']} />)
+    render(<ConnectServerDialog connectedServerIds={['server-001']} onConnect={vi.fn()} />)
     openDialog()
     const serverButtons = screen.getAllByRole('button')
     const githubBtn = serverButtons.find((btn) => btn.textContent?.includes('GitHub MCP'))
@@ -66,32 +65,32 @@ describe('ConnectServerDialog', () => {
   })
 
   it('botão "Connect" fica disabled enquanto nenhum server está selecionado', () => {
-    render(<ConnectServerDialog agentId="agent-001" connectedServerIds={[]} />)
+    render(<ConnectServerDialog connectedServerIds={[]} onConnect={vi.fn()} />)
     openDialog()
     const connectBtn = screen.getByRole('button', { name: 'Connect' })
     expect(connectBtn).toBeDisabled()
   })
 
   it('selecionar um server habilita o botão "Connect"', () => {
-    render(<ConnectServerDialog agentId="agent-001" connectedServerIds={[]} />)
+    render(<ConnectServerDialog connectedServerIds={[]} onConnect={vi.fn()} />)
     openDialog()
     fireEvent.click(screen.getByText('GitHub MCP'))
     const connectBtn = screen.getByRole('button', { name: 'Connect' })
     expect(connectBtn).not.toBeDisabled()
   })
 
-  it('clicar "Connect" com server selecionado chama connectAgentToServer com args corretos', () => {
-    render(<ConnectServerDialog agentId="agent-001" connectedServerIds={[]} />)
-    const connectAgentSpy = vi.spyOn(useMcpStore.getState(), 'connectAgentToServer')
+  it('clicar "Connect" chama onConnect com serverId e serverName corretos', () => {
+    const onConnect = vi.fn()
+    render(<ConnectServerDialog connectedServerIds={[]} onConnect={onConnect} />)
     openDialog()
     fireEvent.click(screen.getByText('GitHub MCP'))
     fireEvent.click(screen.getByRole('button', { name: 'Connect' }))
-    expect(connectAgentSpy).toHaveBeenCalledWith('server-001', 'agent-001')
+    expect(onConnect).toHaveBeenCalledWith('server-001', 'GitHub MCP')
   })
 
   it('dispara toast.success com nome do server ao conectar', async () => {
     const { toast } = await import('sonner')
-    render(<ConnectServerDialog agentId="agent-001" connectedServerIds={[]} />)
+    render(<ConnectServerDialog connectedServerIds={[]} onConnect={vi.fn()} />)
     openDialog()
     fireEvent.click(screen.getByText('GitHub MCP'))
     fireEvent.click(screen.getByRole('button', { name: 'Connect' }))
@@ -100,7 +99,7 @@ describe('ConnectServerDialog', () => {
 
   it('sem servers disponíveis: exibe "No MCP servers available."', () => {
     useMcpStore.setState({ servers: [] })
-    render(<ConnectServerDialog agentId="agent-001" connectedServerIds={[]} />)
+    render(<ConnectServerDialog connectedServerIds={[]} onConnect={vi.fn()} />)
     openDialog()
     expect(screen.getByText('No MCP servers available.')).toBeInTheDocument()
   })
