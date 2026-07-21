@@ -2,8 +2,7 @@
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { cn } from '@/lib/utils'
-import { getAvatarColor, getAvatarInitials } from '@/lib/utils/agent-avatar'
+import { AvatarSquare } from '@/components/ui/avatar-square'
 import type { Agent } from '@/types/agent'
 
 const statusConfig = {
@@ -20,22 +19,6 @@ const statusConfig = {
     className: 'bg-amber-500/15 text-amber-500 hover:bg-amber-500/15',
   },
 } satisfies Record<Agent['status'], { label: string; className: string }>
-
-function AvatarSquare({ name, id }: { name: string; id: string }) {
-  const initials = getAvatarInitials(name)
-  const color = getAvatarColor(id)
-  return (
-    <div
-      className={cn(
-        'flex size-9 items-center justify-center rounded-md text-sm font-bold shrink-0',
-        color.bg,
-        color.text
-      )}
-    >
-      {initials}
-    </div>
-  )
-}
 
 interface AgentCardProps {
   agent: Agent
