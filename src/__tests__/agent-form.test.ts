@@ -14,6 +14,7 @@ const baseValues: AgentFormValues = {
   systemPrompt: 'You are helpful.',
   toolsInput: '',
   status: 'draft',
+  guardrailsInput: [],
 }
 
 const savedAgent: Agent = {

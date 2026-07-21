@@ -8,5 +8,6 @@ export type Agent = {
   systemPrompt: string
 
   tools: string[]
+  guardrails?: string[]
   createdAt: string
 }

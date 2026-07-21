@@ -106,6 +106,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const [model, setModel] = useState('gpt-4o')
   const [systemPrompt, setSystemPrompt] = useState('')
   const [toolsInput, setToolsInput] = useState<string[]>([])
+  const [guardrailsInput, setGuardrailsInput] = useState<string[]>([])
   const [status, setStatus] = useState<AgentStatus>('draft')
   const [editorMode, setEditorMode] = useState<EditorMode>('yaml')
   const [copied, setCopied] = useState(false)
@@ -126,6 +127,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     setModel(agent.model)
     setSystemPrompt(agent.systemPrompt)
     setToolsInput(agent.tools)
+    setGuardrailsInput(agent.guardrails ?? [])
     setStatus(agent.status)
   }, [isCreateMode, agent])
 
@@ -141,9 +143,10 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       systemPrompt,
       toolsInput: toolsInput.join(', '),
       status,
+      guardrailsInput,
     }
     return computeFormIsDirty(values, agent ?? null)
-  }, [name, model, systemPrompt, toolsInput, status, agent])
+  }, [name, model, systemPrompt, toolsInput, status, guardrailsInput, agent])
 
   // ────────────────────────────────────────────────────────────────────────────
   // Conteúdo do painel direito — YAML/JSON gerado em tempo real (sem debounce)
@@ -156,9 +159,15 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       systemPrompt,
       toolsInput: toolsInput.join(', '),
       status,
+      guardrailsInput,
     }
     const fields = formToAgentFields(values)
-    const extended: Record<string, unknown> = { ...fields }
+    // Exclude guardrails from base spread — add it conditionally below
+    const { guardrails: _guardrails, ...baseFields } = fields
+    const extended: Record<string, unknown> = { ...baseFields }
+    if (guardrailsInput.length > 0) {
+      extended.guardrails = guardrailsInput
+    }
     if (connectedServers.length > 0) {
       extended.mcp = connectedServers.map((s) => s.endpoint)
     }
@@ -166,7 +175,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     if (editorMode === 'yaml') return generatedYaml
     const jsonResult = convertContent(generatedYaml, 'yaml', 'json')
     return jsonResult.ok ? jsonResult.value : generatedYaml
-  }, [name, model, systemPrompt, toolsInput, status, editorMode, connectedServers])
+  }, [name, model, systemPrompt, toolsInput, status, guardrailsInput, editorMode, connectedServers])
 
   // ────────────────────────────────────────────────────────────────────────────
   // Publish handler
@@ -181,6 +190,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       systemPrompt,
       toolsInput: toolsInput.join(', '),
       status,
+      guardrailsInput,
     }
     const fields = formToAgentFields(values)
 
@@ -200,6 +210,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     systemPrompt,
     toolsInput,
     status,
+    guardrailsInput,
     isCreateMode,
     agentId,
     updateAgent,
@@ -446,6 +457,25 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   onChange={setToolsInput}
                   placeholder="search_kb, escalate..."
                 />
+              </div>
+
+              {/* Guardrails */}
+              <div className="flex flex-col gap-1">
+                <Label
+                  htmlFor="agent-guardrails"
+                  className="text-sm font-medium text-foreground"
+                >
+                  Guardrails
+                </Label>
+                <TagInput
+                  inputId="agent-guardrails"
+                  value={guardrailsInput}
+                  onChange={setGuardrailsInput}
+                  placeholder="No harmful content, Respond in English..."
+                />
+                <p className="text-xs text-muted-foreground">
+                  Restrições de comportamento e segurança do agente.
+                </p>
               </div>
 
               {/* Status */}

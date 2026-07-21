@@ -14,6 +14,7 @@ export interface AgentFormValues {
   systemPrompt: string
   toolsInput: string
   status: AgentStatus
+  guardrailsInput: string[]
 }
 
 /**
@@ -47,13 +48,14 @@ export function toolsToInput(tools: string[]): string {
  */
 export function formToAgentFields(
   values: AgentFormValues
-): Pick<Agent, 'name' | 'model' | 'systemPrompt' | 'tools' | 'status'> {
+): Pick<Agent, 'name' | 'model' | 'systemPrompt' | 'tools' | 'status'> & { guardrails: string[] } {
   return {
     name: values.name,
     model: values.model,
     systemPrompt: values.systemPrompt,
     tools: inputToTools(values.toolsInput),
     status: values.status,
+    guardrails: values.guardrailsInput,
   }
 }
 
@@ -81,6 +83,7 @@ export function computeFormIsDirty(
     systemPrompt: savedAgent.systemPrompt,
     tools: savedAgent.tools,
     status: savedAgent.status,
+    guardrails: savedAgent.guardrails ?? [],
   }
 
   return JSON.stringify(current) !== JSON.stringify(saved)
