@@ -30,6 +30,7 @@ import {
 import { cn } from '@/lib/utils'
 import { useAgentStore } from '@/stores/use-agent-store'
 import { useMcpStore } from '@/stores/use-mcp-store'
+import { useGuardrailsStore } from '@/stores/use-guardrails-store'
 import { agentToYaml, convertContent } from '@/lib/editor/yaml-parser'
 import type { EditorMode } from '@/lib/editor/yaml-parser'
 import {
@@ -42,6 +43,8 @@ import { TagInput } from '@/components/ui/tag-input'
 import { Separator } from '@/components/ui/separator'
 import { McpStatusBadge } from '@/components/mcp/mcp-status-badge'
 import { ConnectServerDialog } from '@/components/mcp/connect-server-dialog'
+import { ConnectGuardrailDialog } from '@/components/guardrails/connect-guardrail-dialog'
+import { GuardrailCategoryBadge } from '@/components/guardrails/guardrail-category-badge'
 import { CodeEditor } from './code-editor'
 import { YamlJsonToggle } from './yaml-json-toggle'
 
@@ -79,6 +82,12 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   // Servidores pendentes em create mode — conectados ao agente após addAgent
   const [pendingServerIds, setPendingServerIds] = useState<string[]>([])
 
+  // Guardrails store selectors
+  const guardrailsFromStore = useGuardrailsStore((s) => s.guardrails)
+  const connectAgentToGuardrail = useGuardrailsStore((s) => s.connectAgentToGuardrail)
+  const disconnectAgentFromGuardrail = useGuardrailsStore((s) => s.disconnectAgentFromGuardrail)
+  const [pendingGuardrailIds, setPendingGuardrailIds] = useState<string[]>([])
+
   const connectedServers = useMemo(
     () =>
       isCreateMode
@@ -89,6 +98,18 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const connectedServerIds = useMemo(
     () => connectedServers.map((s) => s.id),
     [connectedServers]
+  )
+
+  const connectedGuardrails = useMemo(
+    () =>
+      isCreateMode
+        ? guardrailsFromStore.filter((g) => pendingGuardrailIds.includes(g.id))
+        : guardrailsFromStore.filter((g) => g.connectedAgents.includes(agentId!)),
+    [isCreateMode, guardrailsFromStore, agentId, pendingGuardrailIds]
+  )
+  const connectedGuardrailIds = useMemo(
+    () => connectedGuardrails.map((g) => g.id),
+    [connectedGuardrails]
   )
 
   // D-07: redirect silencioso para /agents quando agente não encontrado (apenas modo edição)
@@ -159,6 +180,9 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     }
     const fields = formToAgentFields(values)
     const extended: Record<string, unknown> = { ...fields }
+    if (connectedGuardrails.length > 0) {
+      extended.guardrails = connectedGuardrails.map((g) => g.rule)
+    }
     if (connectedServers.length > 0) {
       extended.mcp = connectedServers.map((s) => s.endpoint)
     }
@@ -166,7 +190,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     if (editorMode === 'yaml') return generatedYaml
     const jsonResult = convertContent(generatedYaml, 'yaml', 'json')
     return jsonResult.ok ? jsonResult.value : generatedYaml
-  }, [name, model, systemPrompt, toolsInput, status, editorMode, connectedServers])
+  }, [name, model, systemPrompt, toolsInput, status, editorMode, connectedServers, connectedGuardrails])
 
   // ────────────────────────────────────────────────────────────────────────────
   // Publish handler
@@ -191,6 +215,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       const newId = crypto.randomUUID()
       addAgent({ id: newId, ...fields, createdAt: new Date().toISOString() })
       pendingServerIds.forEach((sId) => connectAgentToServer(sId, newId))
+      pendingGuardrailIds.forEach((gId) => connectAgentToGuardrail(gId, newId))
       toast.success('Agent created successfully')
       router.replace(`/agents/edit?id=${newId}`)
     }
@@ -207,6 +232,8 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     router,
     pendingServerIds,
     connectAgentToServer,
+    pendingGuardrailIds,
+    connectAgentToGuardrail,
   ])
 
   const handleCopy = useCallback(() => {
@@ -514,6 +541,55 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                               setPendingServerIds((prev) => prev.filter((id) => id !== server.id))
                             } else {
                               disconnectAgentFromServer(server.id, agentId!)
+                            }
+                          }}
+                        >
+                          <Trash2 size={14} aria-hidden />
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              {/* Guardrails */}
+              <Separator className="my-4" />
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="text-sm font-semibold text-foreground">
+                    Guardrails
+                  </h2>
+                  <ConnectGuardrailDialog
+                    connectedGuardrailIds={connectedGuardrailIds}
+                    onConnect={(guardrailId) => {
+                      if (isCreateMode) {
+                        setPendingGuardrailIds((prev) => [...prev, guardrailId])
+                      } else {
+                        connectAgentToGuardrail(guardrailId, agentId!)
+                      }
+                    }}
+                  />
+                </div>
+                {connectedGuardrails.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">No guardrails applied.</p>
+                ) : (
+                  <ul>
+                    {connectedGuardrails.map((guardrail) => (
+                      <li key={guardrail.id} className="flex items-center gap-2 py-2">
+                        <span className="text-sm">{guardrail.name}</span>
+                        <GuardrailCategoryBadge category={guardrail.category} />
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="ml-auto"
+                          aria-label={`Remove ${guardrail.name}`}
+                          onClick={() => {
+                            if (isCreateMode) {
+                              setPendingGuardrailIds((prev) =>
+                                prev.filter((id) => id !== guardrail.id)
+                              )
+                            } else {
+                              disconnectAgentFromGuardrail(guardrail.id, agentId!)
                             }
                           }}
                         >
