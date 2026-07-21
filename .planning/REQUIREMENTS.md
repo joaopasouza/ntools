@@ -112,10 +112,10 @@
 | PLAY-04 | Phase 3 | Complete |
 | PLAY-05 | Phase 3 | Complete |
 | PLAY-06 | Phase 3 | Complete |
-| MCP-01 | Phase 4 | Pending |
-| MCP-02 | Phase 4 | Pending |
+| MCP-01 | Phase 4 Plan 01-02 | In Progress (store done, UI Plan 02) |
+| MCP-02 | Phase 4 Plan 01-02 | In Progress (addServer done, dialog Plan 02) |
 | MCP-03 | Phase 4 | Pending |
-| MCP-04 | Phase 4 | Pending |
+| MCP-04 | Phase 4 Plan 01-03 | In Progress (connectAgentToServer done, dialog Plan 03) |
 | MCP-05 | Phase 4 | Pending |
 | TMPL-01 | Phase 5 | Pending |
 | TMPL-02 | Phase 5 | Pending |

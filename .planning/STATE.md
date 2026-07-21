@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Phase 4 UI-SPEC approved
-last_updated: "2026-07-21T02:38:07.127Z"
-last_activity: 2026-07-20 -- Phase 03-03 completed
+status: executing
+stopped_at: Phase 04-01 complete
+last_updated: "2026-07-21T00:45:00Z"
+last_activity: 2026-07-21 -- Phase 04 Plan 01 concluído
 progress:
   total_phases: 7
   completed_phases: 5
-  total_plans: 15
+  total_plans: 19
   completed_plans: 15
   percent: 71
 ---
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-19)
 
 **Core value:** Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP conectadas) em uma única sessão, sem sair da plataforma.
-**Current focus:** Phase 03 — playground
+**Current focus:** Phase 04 — mcp-server-management
 
 ## Current Position
 
-Phase: 03 (playground) — COMPLETE
-Plan: 3 of 3 (todos os planos concluídos)
-Status: Phase complete — ready for verification
-Last activity: 2026-07-20 -- Phase 03-03 completed
+Phase: 04 (mcp-server-management) — EXECUTING
+Plan: 2 of 4
+Status: Executing Phase 04
+Last activity: 2026-07-21 -- Phase 04 Plan 01 concluído (tipos MCP, useMcpStore, mock catalog, status badge, seeding)
 
-Progress: [██████████] 100% (15/15 planos — fase playground finalizada)
+Progress: [██████████] 84% (16/19 planos — fase MCP Plan 01 completo)
 
 ## Performance Metrics
 
@@ -117,6 +117,11 @@ Recent decisions affecting current work:
 - [Phase 03-03]: TraceStepCard usa local useState para isOpen — nunca Zustand (Pitfall 6: re-renders de streaming não resetam cards individuais)
 - [Phase 03-03]: AlertDialogTrigger sem asChild — Base UI usa className com buttonVariants() direto para estilizar como botão
 - [Phase 03-03]: clearConversation chamada diretamente no header via usePlaygroundStore.getState() — sem prop drilling
+- [Phase 04-01]: Dialog shadcn usa @base-ui/react/dialog (não Radix) — Assumption A1 confirmada pela CLI
+- [Phase 04-01]: useMcpStore sem "use client": módulo puro, mesmo padrão use-agent-store
+- [Phase 04-01]: connectAgentToServer dedup inline: !s.connectedAgents.includes(agentId) antes de append (D-09/Pitfall 5)
+- [Phase 04-01]: MockDataBootstrap dois useEffect independentes (agents + servers) com guard .length === 0
+- [Phase 04-01]: McpStatusBadge runtime guard: lookup indexado + fallback slate (T-04-01), animate-pulse via span wrapper para connecting
 
 ### Pending Todos
 
@@ -135,6 +140,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-21T02:38:07.105Z
-Stopped at: Phase 4 UI-SPEC approved
-Resume file: .planning/phases/04-mcp-server-management/04-UI-SPEC.md
+Last session: 2026-07-21T00:45:00Z
+Stopped at: Phase 04-01 complete — próxima: 04-02 (catalog /mcp)
+Resume file: .planning/phases/04-mcp-server-management/04-02-PLAN.md

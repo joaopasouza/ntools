@@ -154,7 +154,7 @@ Plans:
 **Plans**: 4 plans
 Plans:
 
-- [ ] 04-01-PLAN.md — Foundation (Wave 1): shadcn dialog, MCP types, mock catalog (D-02), useMcpStore, shared status badge, platform-layout seeding + store tests (MCP-01/02/04)
+- [x] 04-01-PLAN.md — Foundation (Wave 1): shadcn dialog, MCP types, mock catalog (D-02), useMcpStore, shared status badge, platform-layout seeding + store tests (MCP-01/02/04)
 - [ ] 04-02-PLAN.md — Catalog slice /mcp (Wave 2): card grid + search + empty states + Add Server dialog (MCP-01/02, D-01/03/07/08)
 - [ ] 04-03-PLAN.md — Detail slice /mcp/[id] (Wave 2): expandable tools table, Connect to Agent dialog, detail page + AvatarSquare extraction (MCP-03/04/05, D-05/06/10)
 - [ ] 04-04-PLAN.md — Editor section (Wave 2): read-only Connected MCP Servers list in the agent editor (MCP-05, D-11)
@@ -189,5 +189,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2.1. Editor Form Redesign | 3/3 | Complete   | 2026-07-19 |
 | 2.2. Agent List UX | 1/1 | Complete    | 2026-07-19 |
 | 3. Playground | 3/3 | Complete   | 2026-07-20 |
-| 4. MCP Server Management | 0/4 | Planned | - |
+| 4. MCP Server Management | 1/4 | Executing | - |
 | 5. Concierge Templates | 0/TBD | Not started | - |
