@@ -141,6 +141,12 @@ None yet.
 - Phase 3: Verify @assistant-ui/react current mock runtime API before planning (research flags confidence as MEDIUM-HIGH)
 - Phase 2: Confirm @uiw/react-codemirror v4.25.x + @codemirror/lang-yaml compatibility before wiring the editor
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260721-gl1 | Seção MCP interativa no editor de agente (connect/disconnect) | 2026-07-21 | 60377b6 | [260721-gl1-adicionar-conex-o-de-mcp-servers-diretam](./quick/260721-gl1-adicionar-conex-o-de-mcp-servers-diretam/) |
+
 ## Deferred Items
 
 | Category | Item | Status | Deferred At |
