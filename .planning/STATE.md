@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 04-01 complete
-last_updated: "2026-07-21T00:45:00Z"
-last_activity: 2026-07-21 -- Phase 04 Plan 01 concluído
+stopped_at: "Phase 04-02 complete — próxima: 04-03 (detail page)"
+last_updated: "2026-07-21T03:38:49.710Z"
+last_activity: 2026-07-21 -- Phase 04 Plan 01 concluído (tipos MCP, useMcpStore, mock catalog, status badge, seeding)
 progress:
   total_phases: 7
   completed_phases: 5
   total_plans: 19
-  completed_plans: 15
+  completed_plans: 17
   percent: 71
 ---
 
@@ -26,8 +26,8 @@ See: .planning/PROJECT.md (updated 2026-07-19)
 ## Current Position
 
 Phase: 04 (mcp-server-management) — EXECUTING
-Plan: 2 of 4
-Status: Executing Phase 04
+Plan: 3 of 4
+Status: Ready to execute
 Last activity: 2026-07-21 -- Phase 04 Plan 01 concluído (tipos MCP, useMcpStore, mock catalog, status badge, seeding)
 
 Progress: [██████████] 84% (16/19 planos — fase MCP Plan 01 completo)
@@ -69,6 +69,7 @@ Progress: [██████████] 84% (16/19 planos — fase MCP Plan 0
 | Phase 03-playground P01 | 11min | 3 tasks | 12 files |
 | Phase 03-playground P02 | 10min | 3 tasks | 8 files |
 | Phase 03-playground P03 | 11 | 3 tasks | 7 files |
+| Phase 04-mcp-server-management P02 | 18 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -122,6 +123,7 @@ Recent decisions affecting current work:
 - [Phase 04-01]: connectAgentToServer dedup inline: !s.connectedAgents.includes(agentId) antes de append (D-09/Pitfall 5)
 - [Phase 04-01]: MockDataBootstrap dois useEffect independentes (agents + servers) com guard .length === 0
 - [Phase 04-01]: McpStatusBadge runtime guard: lookup indexado + fallback slate (T-04-01), animate-pulse via span wrapper para connecting
+- [Phase ?]: Dialog portal em testes: document.querySelectorAll para [data-slot=select-value] em vez de container — portal renderiza fora do container React Testing Library
 
 ### Pending Todos
 
@@ -140,6 +142,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-21T00:45:00Z
-Stopped at: Phase 04-01 complete — próxima: 04-02 (catalog /mcp)
-Resume file: .planning/phases/04-mcp-server-management/04-02-PLAN.md
+Last session: 2026-07-21T03:38:49.681Z
+Stopped at: Phase 04-02 complete — próxima: 04-03 (detail page)
+Resume file: .planning/phases/04-mcp-server-management/04-03-PLAN.md

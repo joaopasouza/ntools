@@ -39,8 +39,8 @@
 
 ### MCP
 
-- [ ] **MCP-01**: Dev vê catálogo de servidores MCP disponíveis com badge de status (Connected/Error/Offline/Connecting)
-- [ ] **MCP-02**: Dev adiciona servidor MCP customizado informando nome, URL/comando e descrição
+- [x] **MCP-01**: Dev vê catálogo de servidores MCP disponíveis com badge de status (Connected/Error/Offline/Connecting)
+- [x] **MCP-02**: Dev adiciona servidor MCP customizado informando nome, URL/comando e descrição
 - [ ] **MCP-03**: Dev inspeciona as ferramentas expostas por um servidor MCP (nome, descrição, parâmetros em tabela formatada)
 - [ ] **MCP-04**: Dev conecta um servidor MCP a um agente específico via modal com picker de agente
 - [ ] **MCP-05**: Dev vê lista de MCPs já conectados a um agente na página de detalhe do servidor
