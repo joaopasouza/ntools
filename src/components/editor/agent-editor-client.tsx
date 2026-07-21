@@ -29,6 +29,7 @@ import {
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import { useAgentStore } from '@/stores/use-agent-store'
+import { useMcpStore } from '@/stores/use-mcp-store'
 import { agentToYaml, convertContent } from '@/lib/editor/yaml-parser'
 import type { EditorMode } from '@/lib/editor/yaml-parser'
 import {
@@ -38,6 +39,8 @@ import {
 import type { AgentFormValues } from '@/lib/editor/agent-form'
 import type { AgentStatus } from '@/types/agent'
 import { TagInput } from '@/components/ui/tag-input'
+import { Separator } from '@/components/ui/separator'
+import { McpStatusBadge } from '@/components/mcp/mcp-status-badge'
 import { CodeEditor } from './code-editor'
 import { YamlJsonToggle } from './yaml-json-toggle'
 
@@ -54,6 +57,18 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const updateAgent = useAgentStore((s) => s.updateAgent)
   const addAgent = useAgentStore((s) => s.addAgent)
   const hasHydrated = useAgentStore((s) => s._hasHydrated)
+
+  // Cross-store read (MCP-05, D-11): servidores MCP conectados ao agente sendo editado.
+  // Seletor retorna referência estável (o próprio array do store); filtragem em useMemo
+  // para evitar re-render infinito (Zustand v5 usa Object.is — filter sempre cria novo array).
+  const mcpServers = useMcpStore((s) => s.servers)
+  const connectedServers = useMemo(
+    () =>
+      isCreateMode
+        ? []
+        : mcpServers.filter((server) => server.connectedAgents.includes(agentId!)),
+    [isCreateMode, mcpServers, agentId]
+  )
 
   // D-07: redirect silencioso para /agents quando agente não encontrado (apenas modo edição)
   useEffect(() => {
@@ -355,6 +370,40 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   </SelectContent>
                 </Select>
               </div>
+
+              {/* Connected MCP Servers — read-only (MCP-05, D-11) */}
+              <Separator className="my-4" />
+              <div>
+                <h2 className="text-sm font-semibold text-foreground mb-1">
+                  Connected MCP Servers
+                </h2>
+                <p className="text-xs text-muted-foreground mb-3">
+                  Read-only. Manage connections from the MCP catalog.
+                </p>
+                {connectedServers.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">
+                    No MCP servers connected.
+                  </p>
+                ) : (
+                  <ul>
+                    {connectedServers.map((server) => (
+                      <li
+                        key={server.id}
+                        className="flex items-center gap-2 py-2"
+                      >
+                        <span className="text-sm">{server.name}</span>
+                        <McpStatusBadge status={server.status} />
+                        <Link
+                          href={`/mcp/${server.id}`}
+                          className="text-xs text-primary hover:underline ml-auto"
+                        >
+                          View details
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
           </div>
         </Panel>
@@ -381,6 +430,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   onClick={handleCopy}
                   title="Copy"
                   aria-label="Copy to clipboard"
+                  disabled={isCreateMode || isDirty}
                 >
                   {copied ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />}
                 </Button>
@@ -391,6 +441,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   onClick={handleDownload}
                   title="Download"
                   aria-label="Download file"
+                  disabled={isCreateMode || isDirty}
                 >
                   <Download size={13} aria-hidden />
                 </Button>
