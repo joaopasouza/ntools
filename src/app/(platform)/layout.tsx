@@ -5,6 +5,7 @@
 
 import { AppSidebar } from '@/components/layout/app-sidebar'
 import { Topbar } from '@/components/layout/topbar'
+import { MockDataBootstrap } from '@/components/dashboard/mock-data-bootstrap'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 
 export default function PlatformLayout({ children }: { children: React.ReactNode }) {
@@ -12,6 +13,7 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
+        <MockDataBootstrap />
         <Topbar />
         <div className="flex-1 overflow-y-auto">{children}</div>
       </SidebarInset>
