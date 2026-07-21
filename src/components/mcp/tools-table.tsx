@@ -95,7 +95,7 @@ export function ToolsTable({ tools }: ToolsTableProps) {
             </TableCell>
           </TableRow>
         ) : (
-          tools.map((tool) => <ToolRow key={tool.name} tool={tool} />)
+          tools.map((tool, i) => <ToolRow key={`${tool.name}-${i}`} tool={tool} />)
         )}
       </TableBody>
     </Table>
