@@ -11,6 +11,21 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn(), replace: mockReplace }),
 }))
 
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
+vi.mock('@/components/mcp/connect-server-dialog', () => ({
+  ConnectServerDialog: () => <button type="button">Connect Server</button>,
+}))
+vi.mock('@/components/guardrails/connect-guardrail-dialog', () => ({
+  ConnectGuardrailDialog: () => <button type="button">Add Guardrail</button>,
+}))
+vi.mock('@/components/editor/markdown-editor', () => ({
+  MarkdownEditor: ({ id, value, onChange, placeholder }: {
+    id?: string; value: string; onChange: (v: string) => void; placeholder?: string
+  }) => (
+    <textarea id={id} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+  ),
+}))
+
 const testAgent: Agent = {
   id: 'a1',
   name: 'Support Bot',

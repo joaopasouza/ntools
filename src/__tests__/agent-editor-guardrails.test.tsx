@@ -24,6 +24,14 @@ vi.mock('@/components/guardrails/connect-guardrail-dialog', () => ({
   ConnectGuardrailDialog: () => <button type="button">Add Guardrail</button>,
 }))
 
+vi.mock('@/components/editor/markdown-editor', () => ({
+  MarkdownEditor: ({ id, value, onChange, placeholder }: {
+    id?: string; value: string; onChange: (v: string) => void; placeholder?: string
+  }) => (
+    <textarea id={id} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+  ),
+}))
+
 const testAgent: Agent = {
   id: 'agent-001',
   name: 'Code Reviewer',

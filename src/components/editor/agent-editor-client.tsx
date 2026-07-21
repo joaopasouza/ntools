@@ -18,7 +18,7 @@ import { toast } from 'sonner'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
+import { MarkdownEditor } from './markdown-editor'
 import { Label } from '@/components/ui/label'
 import {
   Select,
@@ -397,12 +397,11 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                 >
                   System Prompt
                 </Label>
-                <Textarea
+                <MarkdownEditor
                   id="agent-system-prompt"
                   value={systemPrompt}
-                  onChange={(e) => setSystemPrompt(e.target.value)}
+                  onChange={setSystemPrompt}
                   placeholder="You are a helpful assistant..."
-                  rows={4}
                 />
                 {systemPrompt.trim() !== '' && (
                   <Button

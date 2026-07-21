@@ -17,6 +17,18 @@ vi.mock('@/components/mcp/connect-server-dialog', () => ({
   ConnectServerDialog: () => <button type="button">Connect Server</button>,
 }))
 
+vi.mock('@/components/guardrails/connect-guardrail-dialog', () => ({
+  ConnectGuardrailDialog: () => <button type="button">Add Guardrail</button>,
+}))
+
+vi.mock('@/components/editor/markdown-editor', () => ({
+  MarkdownEditor: ({ id, value, onChange, placeholder }: {
+    id?: string; value: string; onChange: (v: string) => void; placeholder?: string
+  }) => (
+    <textarea id={id} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+  ),
+}))
+
 describe('AgentEditorClient — Melhorar prompt', () => {
   beforeEach(() => {
     useAgentStore.setState({ agents: [], _hasHydrated: true })
