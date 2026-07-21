@@ -102,4 +102,33 @@ describe('useMcpStore', () => {
     const parsed = JSON.parse(persisted as string)
     expect(parsed?.version).toBeGreaterThanOrEqual(0)
   })
+
+  describe('disconnectAgentFromServer', () => {
+    it('remove agentId do connectedAgents do servidor', () => {
+      useMcpStore.getState().setServers(mockMcpServers)
+      const serverId = MOCK_MCP_IDS.GITHUB
+      useMcpStore.getState().connectAgentToServer(serverId, 'agent-xyz')
+      useMcpStore.getState().disconnectAgentFromServer(serverId, 'agent-xyz')
+      const { servers } = useMcpStore.getState()
+      const server = servers.find((s) => s.id === serverId)
+      expect(server?.connectedAgents).not.toContain('agent-xyz')
+    })
+
+    it('é idempotente: desconectar agentId ausente não muda o estado', () => {
+      useMcpStore.getState().setServers(mockMcpServers)
+      const serverId = MOCK_MCP_IDS.SLACK
+      const before = useMcpStore.getState().servers.find((s) => s.id === serverId)?.connectedAgents.length ?? 0
+      useMcpStore.getState().disconnectAgentFromServer(serverId, 'agent-nao-existe')
+      const after = useMcpStore.getState().servers.find((s) => s.id === serverId)?.connectedAgents.length ?? 0
+      expect(after).toBe(before)
+    })
+
+    it('desconectar em servidor inexistente é noop silencioso', () => {
+      useMcpStore.getState().setServers(mockMcpServers)
+      const lengthBefore = useMcpStore.getState().servers.length
+      useMcpStore.getState().disconnectAgentFromServer('servidor-inexistente', 'agent-xyz')
+      const lengthAfter = useMcpStore.getState().servers.length
+      expect(lengthAfter).toBe(lengthBefore)
+    })
+  })
 })

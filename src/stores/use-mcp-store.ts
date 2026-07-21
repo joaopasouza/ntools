@@ -8,6 +8,7 @@ interface McpState {
   setServers: (servers: McpServer[]) => void
   addServer: (server: McpServer) => void
   connectAgentToServer: (serverId: string, agentId: string) => void
+  disconnectAgentFromServer: (serverId: string, agentId: string) => void
   _hasHydrated: boolean
   setHasHydrated: (v: boolean) => void
 }
@@ -26,6 +27,14 @@ export const useMcpStore = create<McpState>()(
           servers: state.servers.map((s) =>
             s.id === serverId && !s.connectedAgents.includes(agentId)
               ? { ...s, connectedAgents: [...s.connectedAgents, agentId] }
+              : s
+          ),
+        })),
+      disconnectAgentFromServer: (serverId, agentId) =>
+        set((state) => ({
+          servers: state.servers.map((s) =>
+            s.id === serverId
+              ? { ...s, connectedAgents: s.connectedAgents.filter((id) => id !== agentId) }
               : s
           ),
         })),
