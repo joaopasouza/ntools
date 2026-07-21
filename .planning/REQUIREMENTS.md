@@ -41,9 +41,9 @@
 
 - [x] **MCP-01**: Dev vê catálogo de servidores MCP disponíveis com badge de status (Connected/Error/Offline/Connecting)
 - [x] **MCP-02**: Dev adiciona servidor MCP customizado informando nome, URL/comando e descrição
-- [ ] **MCP-03**: Dev inspeciona as ferramentas expostas por um servidor MCP (nome, descrição, parâmetros em tabela formatada)
-- [ ] **MCP-04**: Dev conecta um servidor MCP a um agente específico via modal com picker de agente
-- [ ] **MCP-05**: Dev vê lista de MCPs já conectados a um agente na página de detalhe do servidor
+- [x] **MCP-03**: Dev inspeciona as ferramentas expostas por um servidor MCP (nome, descrição, parâmetros em tabela formatada)
+- [x] **MCP-04**: Dev conecta um servidor MCP a um agente específico via modal com picker de agente
+- [x] **MCP-05**: Dev vê lista de MCPs já conectados a um agente na página de detalhe do servidor
 
 ### Templates
 
@@ -114,9 +114,9 @@
 | PLAY-06 | Phase 3 | Complete |
 | MCP-01 | Phase 4 Plan 01-02 | In Progress (store done, UI Plan 02) |
 | MCP-02 | Phase 4 Plan 01-02 | In Progress (addServer done, dialog Plan 02) |
-| MCP-03 | Phase 4 | Pending |
+| MCP-03 | Phase 4 | Complete |
 | MCP-04 | Phase 4 Plan 01-03 | In Progress (connectAgentToServer done, dialog Plan 03) |
-| MCP-05 | Phase 4 | Pending |
+| MCP-05 | Phase 4 | Complete |
 | TMPL-01 | Phase 5 | Pending |
 | TMPL-02 | Phase 5 | Pending |
 | TMPL-03 | Phase 5 | Pending |
