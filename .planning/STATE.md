@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: "Phase 04-03 complete — próxima: 04-04 (editor section)"
-last_updated: "2026-07-21T03:50:00.000Z"
+status: verifying
+stopped_at: "Phase 04-03 complete — próxima: 04-04 (editor section MCP)"
+last_updated: "2026-07-21T03:58:58.561Z"
 last_activity: 2026-07-21 -- Phase 04 Plan 03 concluído (tabela ferramentas, ConnectAgentDialog, McpDetail, /mcp/[id])
 progress:
   total_phases: 7
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 19
-  completed_plans: 18
-  percent: 71
+  completed_plans: 19
+  percent: 86
 ---
 
 # Project State
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-07-19)
 
 Phase: 04 (mcp-server-management) — EXECUTING
 Plan: 4 of 4
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-07-21 -- Phase 04 Plan 03 concluído (tabela ferramentas, ConnectAgentDialog, McpDetail, /mcp/[id])
 
 Progress: [██████████] 84% (16/19 planos — fase MCP Plan 01 completo)
@@ -71,6 +71,7 @@ Progress: [██████████] 84% (16/19 planos — fase MCP Plan 0
 | Phase 03-playground P03 | 11 | 3 tasks | 7 files |
 | Phase 04-mcp-server-management P02 | 18 | 2 tasks | 7 files |
 | Phase 04-mcp-server-management P03 | 25 | 3 tasks | 10 files |
+| Phase 04-mcp-server-management P04 | 5 | 1 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -129,6 +130,7 @@ Recent decisions affecting current work:
 - [Phase 04-03]: AvatarSquare extraído para /components/ui/ — componente de UI puro compartilhado; agent-card.tsx importa sem regressão
 - [Phase 04-03]: McpDetail recebe serverId como prop (não useParams) — testável sem mock adicional
 - [Phase 04-03]: getAllByText para badges McpStatusBadge: badge aparece no header E no info grid (duas ocorrências corretas)
+- [Phase ?]: [Phase 04-04]: Cross-store filter via useMemo — seletor retorna s.servers (ref estável); filtro em useMemo evita re-render infinito Object.is com arrays do filter no Zustand v5
 
 ### Pending Todos
 
@@ -147,6 +149,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-21T03:50:00.000Z
+Last session: 2026-07-21T03:58:30.698Z
 Stopped at: Phase 04-03 complete — próxima: 04-04 (editor section MCP)
 Resume file: .planning/phases/04-mcp-server-management/04-04-PLAN.md
