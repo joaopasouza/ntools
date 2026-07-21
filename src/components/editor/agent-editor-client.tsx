@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Check, ChevronLeft, Copy, Download, Trash2 } from 'lucide-react'
+import { Check, ChevronLeft, Copy, Download, Loader2, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -44,6 +44,16 @@ import { McpStatusBadge } from '@/components/mcp/mcp-status-badge'
 import { ConnectServerDialog } from '@/components/mcp/connect-server-dialog'
 import { CodeEditor } from './code-editor'
 import { YamlJsonToggle } from './yaml-json-toggle'
+
+async function mockImprovePrompt(text: string): Promise<string> {
+  await new Promise((resolve) => setTimeout(resolve, 1500))
+  const role =
+    text
+      .split('\n')[0]
+      .replace(/^(you are|act as|you're)\s+/i, '')
+      .trim() || 'an AI assistant'
+  return `# Role\nYou are ${role}.\n\n## Core Responsibilities\n- ${text.slice(0, 80).replace(/\n/g, ' ')}...\n- Provide accurate, helpful, and contextually appropriate responses\n- Maintain consistency and professionalism in all interactions\n\n## Guidelines\n- Always verify information before providing answers\n- Ask clarifying questions when the request is ambiguous\n- Adapt communication style to the user's level of expertise\n\n## Constraints\n- Do not make up information or hallucinate facts\n- Stay within your defined scope and capabilities\n- Maintain user privacy and data confidentiality`
+}
 
 export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const router = useRouter()
@@ -99,6 +109,8 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const [status, setStatus] = useState<AgentStatus>('draft')
   const [editorMode, setEditorMode] = useState<EditorMode>('yaml')
   const [copied, setCopied] = useState(false)
+  const [isImproving, setIsImproving] = useState(false)
+  const [promptSuggestion, setPromptSuggestion] = useState<string | null>(null)
 
   // Inicialização única: em edição, preenche do agente salvo; em criação, mantém defaults
   const initialized = useRef(false)
@@ -148,7 +160,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     const fields = formToAgentFields(values)
     const extended: Record<string, unknown> = { ...fields }
     if (connectedServers.length > 0) {
-      extended.mcp = connectedServers.map((s) => s.name)
+      extended.mcp = connectedServers.map((s) => s.endpoint)
     }
     const generatedYaml = agentToYaml(extended)
     if (editorMode === 'yaml') return generatedYaml
@@ -223,6 +235,13 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     a.click()
     URL.revokeObjectURL(url)
   }, [displayContent, editorMode, name])
+
+  const handleImprovePrompt = useCallback(async () => {
+    setIsImproving(true)
+    const result = await mockImprovePrompt(systemPrompt)
+    setPromptSuggestion(result)
+    setIsImproving(false)
+  }, [systemPrompt])
 
   // Cmd+S / Ctrl+S — mesmo comportamento do botão Publish (UI-SPEC Pattern 7)
   useEffect(() => {
@@ -358,6 +377,59 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   placeholder="You are a helpful assistant..."
                   rows={4}
                 />
+                {systemPrompt.trim() !== '' && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="mt-1 gap-1.5"
+                    disabled={isImproving}
+                    onClick={handleImprovePrompt}
+                  >
+                    {isImproving ? (
+                      <>
+                        <Loader2 size={13} className="animate-spin" aria-hidden />
+                        Melhorando...
+                      </>
+                    ) : (
+                      'Melhorar prompt'
+                    )}
+                  </Button>
+                )}
+                {promptSuggestion !== null && (
+                  <div className="mt-2 rounded-lg border bg-muted/30 p-3 space-y-2">
+                    <p className="text-xs font-semibold text-foreground">Sugestão da IA</p>
+                    <pre className="text-xs text-muted-foreground whitespace-pre-wrap break-words">
+                      {promptSuggestion}
+                    </pre>
+                    <div className="flex gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() =>
+                          navigator.clipboard
+                            .writeText(promptSuggestion)
+                            .then(() => toast.success('Copiado'))
+                            .catch(() => toast.error('Falha ao copiar'))
+                        }
+                      >
+                        Copiar sugestão
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="default"
+                        size="sm"
+                        onClick={() => {
+                          setSystemPrompt(promptSuggestion)
+                          setPromptSuggestion(null)
+                        }}
+                      >
+                        Usar sugestão
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Tools */}
