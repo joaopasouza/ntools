@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Bot, LayoutDashboard, Play, Server } from 'lucide-react'
+import { Bot, LayoutDashboard, Play, Server, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
@@ -22,6 +22,7 @@ const topItems = [
 const platformItems = [
   { label: 'Agent Builder', href: '/agents', icon: Bot },
   { label: 'MCP Servers', href: '/mcp', icon: Server },
+  { label: 'Guardrails Hub', href: '/guardrails', icon: ShieldCheck },
   { label: 'Playground', href: '/playground', icon: Play },
 ] as const
 
