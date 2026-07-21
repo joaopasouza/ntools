@@ -43,7 +43,9 @@ export function McpCatalog() {
           <p className="text-sm text-muted-foreground mb-6">
             Add your first MCP server to connect tools to your agents.
           </p>
-          <AddServerDialog />
+          <p className="text-sm text-muted-foreground">
+            Use the <strong>+ Add Server</strong> button above to get started.
+          </p>
         </div>
       ) : filteredServers.length === 0 ? (
         /* Empty state filtrado — busca sem resultados */
