@@ -179,10 +179,16 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   ])
 
   const handleCopy = useCallback(() => {
+    if (!navigator.clipboard) {
+      toast.error('Clipboard not available in this context')
+      return
+    }
     navigator.clipboard.writeText(displayContent).then(() => {
       toast.success('Copied to clipboard')
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
+    }).catch(() => {
+      toast.error('Failed to copy to clipboard')
     })
   }, [displayContent])
 
