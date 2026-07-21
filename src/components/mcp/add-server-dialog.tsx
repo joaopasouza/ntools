@@ -86,7 +86,7 @@ export function AddServerDialog() {
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (!next) resetForm() }}>
       <DialogTrigger render={<Button />}>+ Add Server</DialogTrigger>
 
       <DialogContent className="max-w-md" showCloseButton={false}>
