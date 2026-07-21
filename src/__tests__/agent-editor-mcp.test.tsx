@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAgentStore } from '@/stores/use-agent-store'
@@ -16,6 +16,11 @@ vi.mock('next/navigation', () => ({
 // Mock sonner para evitar erros de importação em AgentEditorClient.
 vi.mock('sonner', () => ({
   toast: { success: vi.fn(), error: vi.fn() },
+}))
+
+// Mock ConnectServerDialog para isolar o editor do dialog de conexão.
+vi.mock('@/components/mcp/connect-server-dialog', () => ({
+  ConnectServerDialog: () => <button type="button">Connect Server</button>,
 }))
 
 const testAgent: Agent = {
@@ -91,9 +96,25 @@ describe('AgentEditorClient — MCP section', () => {
     expect(screen.queryByText('GitHub MCP')).not.toBeInTheDocument()
   })
 
-  it('(6) seção é read-only: sem botões de conectar ou desconectar (D-11)', () => {
+  it('(6) modo edição: exibe botão "Connect Server" no cabeçalho da seção MCP', () => {
     render(<AgentEditorClient agentId="agent-001" />)
-    expect(screen.queryByRole('button', { name: /connect/i })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /disconnect/i })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Connect Server' })).toBeInTheDocument()
+  })
+
+  it('(7) modo criação: NÃO exibe botão "Connect Server"', () => {
+    render(<AgentEditorClient />)
+    expect(screen.queryByRole('button', { name: 'Connect Server' })).not.toBeInTheDocument()
+  })
+
+  it('(8) modo edição com server conectado: exibe botão Disconnect para o server', () => {
+    render(<AgentEditorClient agentId="agent-001" />)
+    expect(screen.getByRole('button', { name: /disconnect github mcp/i })).toBeInTheDocument()
+  })
+
+  it('(9) clicar Disconnect chama disconnectAgentFromServer com args corretos', () => {
+    const disconnectSpy = vi.spyOn(useMcpStore.getState(), 'disconnectAgentFromServer')
+    render(<AgentEditorClient agentId="agent-001" />)
+    fireEvent.click(screen.getByRole('button', { name: /disconnect github mcp/i }))
+    expect(disconnectSpy).toHaveBeenCalledWith('server-001', 'agent-001')
   })
 })

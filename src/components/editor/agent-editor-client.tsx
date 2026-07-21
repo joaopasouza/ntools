@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Check, ChevronLeft, Copy, Download } from 'lucide-react'
+import { Check, ChevronLeft, Copy, Download, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -41,6 +41,7 @@ import type { AgentStatus } from '@/types/agent'
 import { TagInput } from '@/components/ui/tag-input'
 import { Separator } from '@/components/ui/separator'
 import { McpStatusBadge } from '@/components/mcp/mcp-status-badge'
+import { ConnectServerDialog } from '@/components/mcp/connect-server-dialog'
 import { CodeEditor } from './code-editor'
 import { YamlJsonToggle } from './yaml-json-toggle'
 
@@ -62,12 +63,17 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   // Seletor retorna referência estável (o próprio array do store); filtragem em useMemo
   // para evitar re-render infinito (Zustand v5 usa Object.is — filter sempre cria novo array).
   const mcpServers = useMcpStore((s) => s.servers)
+  const disconnectAgentFromServer = useMcpStore((s) => s.disconnectAgentFromServer)
   const connectedServers = useMemo(
     () =>
       isCreateMode
         ? []
         : mcpServers.filter((server) => server.connectedAgents.includes(agentId!)),
     [isCreateMode, mcpServers, agentId]
+  )
+  const connectedServerIds = useMemo(
+    () => connectedServers.map((s) => s.id),
+    [connectedServers]
   )
 
   // D-07: redirect silencioso para /agents quando agente não encontrado (apenas modo edição)
@@ -377,15 +383,20 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                 </Select>
               </div>
 
-              {/* Connected MCP Servers — read-only (MCP-05, D-11) */}
+              {/* Connected MCP Servers (MCP-05, D-gl1) */}
               <Separator className="my-4" />
               <div>
-                <h2 className="text-sm font-semibold text-foreground mb-1">
-                  Connected MCP Servers
-                </h2>
-                <p className="text-xs text-muted-foreground mb-3">
-                  Read-only. Manage connections from the MCP catalog.
-                </p>
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="text-sm font-semibold text-foreground">
+                    Connected MCP Servers
+                  </h2>
+                  {!isCreateMode && (
+                    <ConnectServerDialog
+                      agentId={agentId!}
+                      connectedServerIds={connectedServerIds}
+                    />
+                  )}
+                </div>
                 {connectedServers.length === 0 ? (
                   <p className="text-xs text-muted-foreground">
                     No MCP servers connected.
@@ -405,6 +416,14 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                         >
                           View details
                         </Link>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={`Disconnect ${server.name}`}
+                          onClick={() => disconnectAgentFromServer(server.id, agentId!)}
+                        >
+                          <Trash2 size={14} aria-hidden />
+                        </Button>
                       </li>
                     ))}
                   </ul>
