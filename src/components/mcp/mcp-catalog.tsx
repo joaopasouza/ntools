@@ -1,10 +1,10 @@
 'use client'
 // src/components/mcp/mcp-catalog.tsx
-// Grid catalog da página /mcp: busca, empty states, trigger "+ Add Server".
+// Grid catalog da página /mcp: busca, empty states, AddServerDialog.
 // Espelha a estrutura de agents-list.tsx.
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { AddServerDialog } from '@/components/mcp/add-server-dialog'
 import { McpCard } from '@/components/mcp/mcp-card'
 import { useMcpStore } from '@/stores/use-mcp-store'
 
@@ -18,10 +18,10 @@ export function McpCatalog() {
 
   return (
     <div>
-      {/* Page header: título + CTA primário (D-03 placeholder — AddServerDialog entra na Task 2) */}
+      {/* Page header: título + CTA primário (D-03) */}
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-2xl font-semibold text-foreground">MCP Servers</h1>
-        <Button>+ Add Server</Button>
+        <AddServerDialog />
       </div>
 
       {/* Toolbar de busca — visível apenas quando há servidores */}
@@ -43,7 +43,7 @@ export function McpCatalog() {
           <p className="text-sm text-muted-foreground mb-6">
             Add your first MCP server to connect tools to your agents.
           </p>
-          <Button>+ Add Server</Button>
+          <AddServerDialog />
         </div>
       ) : filteredServers.length === 0 ? (
         /* Empty state filtrado — busca sem resultados */

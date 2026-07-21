@@ -81,11 +81,12 @@ describe('AddServerDialog', () => {
   })
 
   it('Type selector offers HTTP (value http) and STDIO (value stdio), default http (D-07)', () => {
-    const { container } = render(<AddServerDialog />)
+    render(<AddServerDialog />)
     openDialog()
-    // Valor padrão do Select via [data-slot=select-value] — padrão do projeto (Phase 02.1 decision)
-    const selectValues = container.querySelectorAll('[data-slot="select-value"]')
-    // O seletor de tipo deve estar presente e com valor padrão 'http'
+    // Dialog renderiza via portal — usar document.querySelectorAll, não container
+    // Padrão confirmado na Phase 02.1: [data-slot="select-value"] para valores de Select
+    const selectValues = document.querySelectorAll('[data-slot="select-value"]')
+    // O seletor de tipo deve estar presente e com valor padrão 'http' (valor raw, não label)
     const typeSelectValue = Array.from(selectValues).find(
       (el) => el.textContent?.trim() === 'http' || el.textContent?.trim() === 'HTTP'
     )
