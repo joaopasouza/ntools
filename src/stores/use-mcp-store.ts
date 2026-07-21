@@ -34,6 +34,7 @@ export const useMcpStore = create<McpState>()(
     }),
     {
       name: 'ntools-mcp-store',
+      partialize: (state) => ({ servers: state.servers }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true)
       },
