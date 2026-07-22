@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: verifying
-stopped_at: Phase 4 UI-SPEC approved
-last_updated: "2026-07-21T02:38:07.127Z"
-last_activity: 2026-07-20 -- Phase 03-03 completed
+stopped_at: "Phase 04-03 complete — próxima: 04-04 (editor section MCP)"
+last_updated: "2026-07-21T03:58:58.561Z"
+last_activity: 2026-07-21 -- Phase 04 Plan 03 concluído (tabela ferramentas, ConnectAgentDialog, McpDetail, /mcp/[id])
 progress:
   total_phases: 7
-  completed_phases: 5
-  total_plans: 15
-  completed_plans: 15
-  percent: 71
+  completed_phases: 6
+  total_plans: 19
+  completed_plans: 19
+  percent: 86
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-19)
 
 **Core value:** Um dev técnico consegue criar e testar um agente completo (com ferramentas MCP conectadas) em uma única sessão, sem sair da plataforma.
-**Current focus:** Phase 03 — playground
+**Current focus:** Phase 04 — mcp-server-management
 
 ## Current Position
 
-Phase: 03 (playground) — COMPLETE
-Plan: 3 of 3 (todos os planos concluídos)
+Phase: 04 (mcp-server-management) — EXECUTING
+Plan: 4 of 4
 Status: Phase complete — ready for verification
-Last activity: 2026-07-20 -- Phase 03-03 completed
+Last activity: 2026-07-21 -- Phase 04 Plan 03 concluído (tabela ferramentas, ConnectAgentDialog, McpDetail, /mcp/[id])
 
-Progress: [██████████] 100% (15/15 planos — fase playground finalizada)
+Progress: [██████████] 84% (16/19 planos — fase MCP Plan 01 completo)
 
 ## Performance Metrics
 
@@ -69,6 +69,9 @@ Progress: [██████████] 100% (15/15 planos — fase playgroun
 | Phase 03-playground P01 | 11min | 3 tasks | 12 files |
 | Phase 03-playground P02 | 10min | 3 tasks | 8 files |
 | Phase 03-playground P03 | 11 | 3 tasks | 7 files |
+| Phase 04-mcp-server-management P02 | 18 | 2 tasks | 7 files |
+| Phase 04-mcp-server-management P03 | 25 | 3 tasks | 10 files |
+| Phase 04-mcp-server-management P04 | 5 | 1 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -117,6 +120,17 @@ Recent decisions affecting current work:
 - [Phase 03-03]: TraceStepCard usa local useState para isOpen — nunca Zustand (Pitfall 6: re-renders de streaming não resetam cards individuais)
 - [Phase 03-03]: AlertDialogTrigger sem asChild — Base UI usa className com buttonVariants() direto para estilizar como botão
 - [Phase 03-03]: clearConversation chamada diretamente no header via usePlaygroundStore.getState() — sem prop drilling
+- [Phase 04-01]: Dialog shadcn usa @base-ui/react/dialog (não Radix) — Assumption A1 confirmada pela CLI
+- [Phase 04-01]: useMcpStore sem "use client": módulo puro, mesmo padrão use-agent-store
+- [Phase 04-01]: connectAgentToServer dedup inline: !s.connectedAgents.includes(agentId) antes de append (D-09/Pitfall 5)
+- [Phase 04-01]: MockDataBootstrap dois useEffect independentes (agents + servers) com guard .length === 0
+- [Phase 04-01]: McpStatusBadge runtime guard: lookup indexado + fallback slate (T-04-01), animate-pulse via span wrapper para connecting
+- [Phase ?]: Dialog portal em testes: document.querySelectorAll para [data-slot=select-value] em vez de container — portal renderiza fora do container React Testing Library
+- [Phase 04-03]: ToolsTable usa local useState por linha (ToolRow) — padrão TraceStepCard confirmado; nunca Zustand para estado de UI local
+- [Phase 04-03]: AvatarSquare extraído para /components/ui/ — componente de UI puro compartilhado; agent-card.tsx importa sem regressão
+- [Phase 04-03]: McpDetail recebe serverId como prop (não useParams) — testável sem mock adicional
+- [Phase 04-03]: getAllByText para badges McpStatusBadge: badge aparece no header E no info grid (duas ocorrências corretas)
+- [Phase ?]: [Phase 04-04]: Cross-store filter via useMemo — seletor retorna s.servers (ref estável); filtro em useMemo evita re-render infinito Object.is com arrays do filter no Zustand v5
 
 ### Pending Todos
 
@@ -127,6 +141,12 @@ None yet.
 - Phase 3: Verify @assistant-ui/react current mock runtime API before planning (research flags confidence as MEDIUM-HIGH)
 - Phase 2: Confirm @uiw/react-codemirror v4.25.x + @codemirror/lang-yaml compatibility before wiring the editor
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260721-gl1 | Seção MCP interativa no editor de agente (connect/disconnect) | 2026-07-21 | 60377b6 | [260721-gl1-adicionar-conex-o-de-mcp-servers-diretam](./quick/260721-gl1-adicionar-conex-o-de-mcp-servers-diretam/) |
+
 ## Deferred Items
 
 | Category | Item | Status | Deferred At |
@@ -135,6 +155,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-21T02:38:07.105Z
-Stopped at: Phase 4 UI-SPEC approved
-Resume file: .planning/phases/04-mcp-server-management/04-UI-SPEC.md
+Last session: 2026-07-21T03:58:30.698Z
+Stopped at: Phase 04-03 complete — próxima: 04-04 (editor section MCP)
+Resume file: .planning/phases/04-mcp-server-management/04-04-PLAN.md

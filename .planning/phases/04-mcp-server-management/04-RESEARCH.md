@@ -638,17 +638,19 @@ const connectedServers = useMcpStore((s) =>
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **AvatarSquare: extrair ou duplicar?**
    - What we know: `AvatarSquare` está em `agent-card.tsx` sem export; a UI-SPEC do Connect to Agent Dialog referencia `AvatarSquare size-7` para listar agentes.
    - What's unclear: O planner precisa decidir se extrai `AvatarSquare` para `src/components/ui/avatar-square.tsx` (reutilizável) ou duplica a função no dialog.
    - Recommendation: Extrair para componente compartilhado — é usado em agent-card, e agora será necessário em connect-agent-dialog. Extrair no Plan 1 (junto com tipos e store).
+   - **RESOLVED:** Plan 03 Task 2 extrai `AvatarSquare` para `src/components/ui/avatar-square.tsx`.
 
 2. **MockDataBootstrap: onde está exatamente?**
    - What we know: Referenciado no STATE.md como "client component no dashboard layout". O guard `agents.length === 0` está documentado.
    - What's unclear: Caminho exato do arquivo.
    - Recommendation: O planner deve localizar com `find src -name "MockDataBootstrap*"` e estender o arquivo existente.
+   - **RESOLVED:** Plan 01 Task 3 referencia `src/components/dashboard/mock-data-bootstrap.tsx`.
 
 ---
 

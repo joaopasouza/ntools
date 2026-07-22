@@ -13,12 +13,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Check, ChevronLeft, Copy, Download } from 'lucide-react'
+import { Check, ChevronLeft, Copy, Download, Loader2, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
+import { MarkdownEditor } from './markdown-editor'
 import { Label } from '@/components/ui/label'
 import {
   Select,
@@ -29,6 +29,8 @@ import {
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import { useAgentStore } from '@/stores/use-agent-store'
+import { useMcpStore } from '@/stores/use-mcp-store'
+import { useGuardrailsStore } from '@/stores/use-guardrails-store'
 import { agentToYaml, convertContent } from '@/lib/editor/yaml-parser'
 import type { EditorMode } from '@/lib/editor/yaml-parser'
 import {
@@ -38,8 +40,23 @@ import {
 import type { AgentFormValues } from '@/lib/editor/agent-form'
 import type { AgentStatus } from '@/types/agent'
 import { TagInput } from '@/components/ui/tag-input'
+import { Separator } from '@/components/ui/separator'
+import { McpStatusBadge } from '@/components/mcp/mcp-status-badge'
+import { ConnectServerDialog } from '@/components/mcp/connect-server-dialog'
+import { ConnectGuardrailDialog } from '@/components/guardrails/connect-guardrail-dialog'
+import { GuardrailCategoryBadge } from '@/components/guardrails/guardrail-category-badge'
 import { CodeEditor } from './code-editor'
 import { YamlJsonToggle } from './yaml-json-toggle'
+
+async function mockImprovePrompt(text: string): Promise<string> {
+  await new Promise((resolve) => setTimeout(resolve, 1500))
+  const role =
+    text
+      .split('\n')[0]
+      .replace(/^(you are|act as|you're)\s+/i, '')
+      .trim() || 'an AI assistant'
+  return `# Role\nYou are ${role}.\n\n## Core Responsibilities\n- ${text.slice(0, 80).replace(/\n/g, ' ')}...\n- Provide accurate, helpful, and contextually appropriate responses\n- Maintain consistency and professionalism in all interactions\n\n## Guidelines\n- Always verify information before providing answers\n- Ask clarifying questions when the request is ambiguous\n- Adapt communication style to the user's level of expertise\n\n## Constraints\n- Do not make up information or hallucinate facts\n- Stay within your defined scope and capabilities\n- Maintain user privacy and data confidentiality`
+}
 
 export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const router = useRouter()
@@ -54,6 +71,46 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const updateAgent = useAgentStore((s) => s.updateAgent)
   const addAgent = useAgentStore((s) => s.addAgent)
   const hasHydrated = useAgentStore((s) => s._hasHydrated)
+
+  // Cross-store read (MCP-05, D-11): servidores MCP conectados ao agente sendo editado.
+  // Seletor retorna referência estável (o próprio array do store); filtragem em useMemo
+  // para evitar re-render infinito (Zustand v5 usa Object.is — filter sempre cria novo array).
+  const mcpServers = useMcpStore((s) => s.servers)
+  const connectAgentToServer = useMcpStore((s) => s.connectAgentToServer)
+  const disconnectAgentFromServer = useMcpStore((s) => s.disconnectAgentFromServer)
+
+  // Servidores pendentes em create mode — conectados ao agente após addAgent
+  const [pendingServerIds, setPendingServerIds] = useState<string[]>([])
+
+  // Guardrails store selectors
+  const guardrailsFromStore = useGuardrailsStore((s) => s.guardrails)
+  const connectAgentToGuardrail = useGuardrailsStore((s) => s.connectAgentToGuardrail)
+  const disconnectAgentFromGuardrail = useGuardrailsStore((s) => s.disconnectAgentFromGuardrail)
+  const [pendingGuardrailIds, setPendingGuardrailIds] = useState<string[]>([])
+
+  const connectedServers = useMemo(
+    () =>
+      isCreateMode
+        ? mcpServers.filter((s) => pendingServerIds.includes(s.id))
+        : mcpServers.filter((server) => server.connectedAgents.includes(agentId!)),
+    [isCreateMode, mcpServers, agentId, pendingServerIds]
+  )
+  const connectedServerIds = useMemo(
+    () => connectedServers.map((s) => s.id),
+    [connectedServers]
+  )
+
+  const connectedGuardrails = useMemo(
+    () =>
+      isCreateMode
+        ? guardrailsFromStore.filter((g) => pendingGuardrailIds.includes(g.id))
+        : guardrailsFromStore.filter((g) => g.connectedAgents.includes(agentId!)),
+    [isCreateMode, guardrailsFromStore, agentId, pendingGuardrailIds]
+  )
+  const connectedGuardrailIds = useMemo(
+    () => connectedGuardrails.map((g) => g.id),
+    [connectedGuardrails]
+  )
 
   // D-07: redirect silencioso para /agents quando agente não encontrado (apenas modo edição)
   useEffect(() => {
@@ -73,6 +130,8 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
   const [status, setStatus] = useState<AgentStatus>('draft')
   const [editorMode, setEditorMode] = useState<EditorMode>('yaml')
   const [copied, setCopied] = useState(false)
+  const [isImproving, setIsImproving] = useState(false)
+  const [promptSuggestion, setPromptSuggestion] = useState<string | null>(null)
 
   // Inicialização única: em edição, preenche do agente salvo; em criação, mantém defaults
   const initialized = useRef(false)
@@ -119,11 +178,19 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
       toolsInput: toolsInput.join(', '),
       status,
     }
-    const generatedYaml = agentToYaml(formToAgentFields(values))
+    const fields = formToAgentFields(values)
+    const extended: Record<string, unknown> = { ...fields }
+    if (connectedGuardrails.length > 0) {
+      extended.guardrails = connectedGuardrails.map((g) => g.rule)
+    }
+    if (connectedServers.length > 0) {
+      extended.mcp = connectedServers.map((s) => s.endpoint)
+    }
+    const generatedYaml = agentToYaml(extended)
     if (editorMode === 'yaml') return generatedYaml
     const jsonResult = convertContent(generatedYaml, 'yaml', 'json')
     return jsonResult.ok ? jsonResult.value : generatedYaml
-  }, [name, model, systemPrompt, toolsInput, status, editorMode])
+  }, [name, model, systemPrompt, toolsInput, status, editorMode, connectedServers, connectedGuardrails])
 
   // ────────────────────────────────────────────────────────────────────────────
   // Publish handler
@@ -147,6 +214,8 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     } else {
       const newId = crypto.randomUUID()
       addAgent({ id: newId, ...fields, createdAt: new Date().toISOString() })
+      pendingServerIds.forEach((sId) => connectAgentToServer(sId, newId))
+      pendingGuardrailIds.forEach((gId) => connectAgentToGuardrail(gId, newId))
       toast.success('Agent created successfully')
       router.replace(`/agents/edit?id=${newId}`)
     }
@@ -161,13 +230,23 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     updateAgent,
     addAgent,
     router,
+    pendingServerIds,
+    connectAgentToServer,
+    pendingGuardrailIds,
+    connectAgentToGuardrail,
   ])
 
   const handleCopy = useCallback(() => {
+    if (!navigator.clipboard) {
+      toast.error('Clipboard not available in this context')
+      return
+    }
     navigator.clipboard.writeText(displayContent).then(() => {
       toast.success('Copied to clipboard')
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
+    }).catch(() => {
+      toast.error('Failed to copy to clipboard')
     })
   }, [displayContent])
 
@@ -183,6 +262,13 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
     a.click()
     URL.revokeObjectURL(url)
   }, [displayContent, editorMode, name])
+
+  const handleImprovePrompt = useCallback(async () => {
+    setIsImproving(true)
+    const result = await mockImprovePrompt(systemPrompt)
+    setPromptSuggestion(result)
+    setIsImproving(false)
+  }, [systemPrompt])
 
   // Cmd+S / Ctrl+S — mesmo comportamento do botão Publish (UI-SPEC Pattern 7)
   useEffect(() => {
@@ -311,13 +397,65 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                 >
                   System Prompt
                 </Label>
-                <Textarea
+                <MarkdownEditor
                   id="agent-system-prompt"
                   value={systemPrompt}
-                  onChange={(e) => setSystemPrompt(e.target.value)}
+                  onChange={setSystemPrompt}
                   placeholder="You are a helpful assistant..."
-                  rows={4}
                 />
+                {systemPrompt.trim() !== '' && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="mt-1 gap-1.5"
+                    disabled={isImproving}
+                    onClick={handleImprovePrompt}
+                  >
+                    {isImproving ? (
+                      <>
+                        <Loader2 size={13} className="animate-spin" aria-hidden />
+                        Melhorando...
+                      </>
+                    ) : (
+                      'Melhorar prompt'
+                    )}
+                  </Button>
+                )}
+                {promptSuggestion !== null && (
+                  <div className="mt-2 rounded-lg border bg-muted/30 p-3 space-y-2">
+                    <p className="text-xs font-semibold text-foreground">Sugestão da IA</p>
+                    <pre className="text-xs text-muted-foreground whitespace-pre-wrap break-words">
+                      {promptSuggestion}
+                    </pre>
+                    <div className="flex gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() =>
+                          navigator.clipboard
+                            .writeText(promptSuggestion)
+                            .then(() => toast.success('Copiado'))
+                            .catch(() => toast.error('Falha ao copiar'))
+                        }
+                      >
+                        Copiar sugestão
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="default"
+                        size="sm"
+                        onClick={() => {
+                          setSystemPrompt(promptSuggestion)
+                          setPromptSuggestion(null)
+                        }}
+                      >
+                        Usar sugestão
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Tools */}
@@ -355,6 +493,112 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   </SelectContent>
                 </Select>
               </div>
+
+              {/* Connected MCP Servers (MCP-05, D-gl1) */}
+              <Separator className="my-4" />
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="text-sm font-semibold text-foreground">
+                    Connected MCP Servers
+                  </h2>
+                  <ConnectServerDialog
+                    connectedServerIds={connectedServerIds}
+                    onConnect={(serverId) => {
+                      if (isCreateMode) {
+                        setPendingServerIds((prev) => [...prev, serverId])
+                      } else {
+                        connectAgentToServer(serverId, agentId!)
+                      }
+                    }}
+                  />
+                </div>
+                {connectedServers.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">
+                    No MCP servers connected.
+                  </p>
+                ) : (
+                  <ul>
+                    {connectedServers.map((server) => (
+                      <li
+                        key={server.id}
+                        className="flex items-center gap-2 py-2"
+                      >
+                        <span className="text-sm">{server.name}</span>
+                        <McpStatusBadge status={server.status} />
+                        <Link
+                          href={`/mcp/${server.id}`}
+                          className="text-xs text-primary hover:underline ml-auto"
+                        >
+                          View details
+                        </Link>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={`Disconnect ${server.name}`}
+                          onClick={() => {
+                            if (isCreateMode) {
+                              setPendingServerIds((prev) => prev.filter((id) => id !== server.id))
+                            } else {
+                              disconnectAgentFromServer(server.id, agentId!)
+                            }
+                          }}
+                        >
+                          <Trash2 size={14} aria-hidden />
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              {/* Guardrails */}
+              <Separator className="my-4" />
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="text-sm font-semibold text-foreground">
+                    Guardrails
+                  </h2>
+                  <ConnectGuardrailDialog
+                    connectedGuardrailIds={connectedGuardrailIds}
+                    onConnect={(guardrailId) => {
+                      if (isCreateMode) {
+                        setPendingGuardrailIds((prev) => [...prev, guardrailId])
+                      } else {
+                        connectAgentToGuardrail(guardrailId, agentId!)
+                      }
+                    }}
+                  />
+                </div>
+                {connectedGuardrails.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">No guardrails applied.</p>
+                ) : (
+                  <ul>
+                    {connectedGuardrails.map((guardrail) => (
+                      <li key={guardrail.id} className="flex items-center gap-2 py-2">
+                        <span className="text-sm">{guardrail.name}</span>
+                        <GuardrailCategoryBadge category={guardrail.category} />
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="ml-auto"
+                          aria-label={`Remove ${guardrail.name}`}
+                          onClick={() => {
+                            if (isCreateMode) {
+                              setPendingGuardrailIds((prev) =>
+                                prev.filter((id) => id !== guardrail.id)
+                              )
+                            } else {
+                              disconnectAgentFromGuardrail(guardrail.id, agentId!)
+                            }
+                          }}
+                        >
+                          <Trash2 size={14} aria-hidden />
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
           </div>
         </Panel>
@@ -381,6 +625,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   onClick={handleCopy}
                   title="Copy"
                   aria-label="Copy to clipboard"
+                  disabled={isCreateMode || isDirty}
                 >
                   {copied ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />}
                 </Button>
@@ -391,6 +636,7 @@ export default function AgentEditorClient({ agentId }: { agentId?: string }) {
                   onClick={handleDownload}
                   title="Download"
                   aria-label="Download file"
+                  disabled={isCreateMode || isDirty}
                 >
                   <Download size={13} aria-hidden />
                 </Button>

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'ntools',
+  title: 'Agent Platform',
   description: 'Agent Platform — create, configure, and operate conversational agents',
 }
 
@@ -42,7 +42,7 @@ export default function RootLayout({
           - attribute="class"   → next-themes adds class="dark" to <html>
           - disableTransitionOnChange → prevents animated flash on hydration
         */}
-        <ThemeProvider attribute="class" forcedTheme="dark" disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           {children}
           <Toaster position="bottom-right" />
         </ThemeProvider>

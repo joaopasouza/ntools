@@ -99,7 +99,7 @@ export function convertContent(
  * Strips id and createdAt — these are not user-editable and must not appear in the
  * editor (they are set by the platform, not the developer).
  */
-export function agentToYaml(agent: Partial<Agent>): string {
-  const { id: _id, createdAt: _createdAt, ...editableFields } = agent as Agent
+export function agentToYaml(agent: Record<string, unknown>): string {
+  const { id: _id, createdAt: _createdAt, ...editableFields } = agent
   return yaml.dump(editableFields)
 }

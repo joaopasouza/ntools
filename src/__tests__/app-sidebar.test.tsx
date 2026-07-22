@@ -28,13 +28,14 @@ describe('AppSidebar', () => {
     vi.resetAllMocks()
   })
 
-  it('renders all four nav labels', () => {
+  it('renders all nav labels', () => {
     vi.mocked(usePathname).mockReturnValue('/')
     renderSidebar()
     expect(screen.getByText('Dashboard')).toBeInTheDocument()
-    expect(screen.getByText('Agent Editor')).toBeInTheDocument()
-    expect(screen.getByText('Playground')).toBeInTheDocument()
+    expect(screen.getByText('Agent Builder')).toBeInTheDocument()
     expect(screen.getByText('MCP Servers')).toBeInTheDocument()
+    expect(screen.getByText('Guardrails Hub')).toBeInTheDocument()
+    expect(screen.getByText('Playground')).toBeInTheDocument()
     expect(screen.queryByText('Concierge')).not.toBeInTheDocument()
   })
 
@@ -46,12 +47,12 @@ describe('AppSidebar', () => {
     expect(activeItems[0]).toHaveTextContent('Dashboard')
   })
 
-  it('marks Agent Editor active and Dashboard inactive when pathname is "/agents"', () => {
+  it('marks Agent Builder active and Dashboard inactive when pathname is "/agents"', () => {
     vi.mocked(usePathname).mockReturnValue('/agents')
     renderSidebar()
     const activeItems = document.querySelectorAll('[aria-current="page"]')
     expect(activeItems).toHaveLength(1)
-    expect(activeItems[0]).toHaveTextContent('Agent Editor')
+    expect(activeItems[0]).toHaveTextContent('Agent Builder')
     // Dashboard must NOT carry aria-current
     const allAriaCurrentLinks = Array.from(document.querySelectorAll('[aria-current]'))
     const dashboardActive = allAriaCurrentLinks.filter((el) =>

@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2.1: Editor Form Redesign** *(INSERTED)* - Substituir editor YAML livre por formulário estruturado no painel esquerdo; painel direito exibe YAML/JSON gerado automaticamente (somente leitura) (completed 2026-07-19)
 - [x] **Phase 2.2: Agent List UX** *(INSERTED)* - Avatar com iniciais no card de agente; busca por nome e filtro por status na lista (completed 2026-07-19)
 - [x] **Phase 3: Playground** - Chat interface with simulated streaming, trace panel, token metrics (completed 2026-07-20)
-- [ ] **Phase 4: MCP Server Management** - Server catalog, tool inspection, add custom server, connect to agent
+- [x] **Phase 4: MCP Server Management** - Server catalog, tool inspection, add custom server, connect to agent (completed 2026-07-21)
 - [ ] **Phase 5: Concierge Templates** - Template catalog with domain filter, YAML preview, create-from-template
 
 ## Phase Details
@@ -151,7 +151,14 @@ Plans:
   4. Dev can connect a server to an agent via a modal agent picker; the connection appears on the server detail page
   5. Server detail page lists all agents currently connected to that server
 
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+
+- [x] 04-01-PLAN.md — Foundation (Wave 1): shadcn dialog, MCP types, mock catalog (D-02), useMcpStore, shared status badge, platform-layout seeding + store tests (MCP-01/02/04)
+- [x] 04-02-PLAN.md — Catalog slice /mcp (Wave 2): card grid + search + empty states + Add Server dialog (MCP-01/02, D-01/03/07/08)
+- [x] 04-03-PLAN.md — Detail slice /mcp/[id] (Wave 2): expandable tools table, Connect to Agent dialog, detail page + AvatarSquare extraction (MCP-03/04/05, D-05/06/10)
+- [x] 04-04-PLAN.md — Editor section (Wave 2): read-only Connected MCP Servers list in the agent editor (MCP-05, D-11)
+
 **UI hint**: yes
 
 ### Phase 5: Concierge Templates
@@ -182,5 +189,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2.1. Editor Form Redesign | 3/3 | Complete   | 2026-07-19 |
 | 2.2. Agent List UX | 1/1 | Complete    | 2026-07-19 |
 | 3. Playground | 3/3 | Complete   | 2026-07-20 |
-| 4. MCP Server Management | 0/TBD | Not started | - |
+| 4. MCP Server Management | 4/4 | Complete   | 2026-07-21 |
 | 5. Concierge Templates | 0/TBD | Not started | - |
